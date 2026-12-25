@@ -1893,7 +1893,7 @@
        14. FOOTER MINIMALIS
        ========================================================= */
     .site-footer {
-      background-color: var(--color-mist);
+      background-color: var(--color-white);
       border-top: 1px solid var(--color-light-gray);
       padding-block: 48px 28px;
     }
@@ -2301,6 +2301,549 @@
     }
 
     /* =========================================================
+       18B. SECTION TESTIMONI (#testimoni)
+       Menggunakan tepat 6 warna brand & ikon love (hati) SVG inline.
+       ========================================================= */
+    .testimonial-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .testimonial-form-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: var(--shadow-md);
+      max-width: 860px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .testimonial-form-head {
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(203, 210, 217, 0.55);
+    }
+
+    .testimonial-form-head h3 {
+      font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-form-head p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .testimonial-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .testimonial-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      margin-bottom: 10px;
+    }
+
+    .testimonial-field-hint {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Rating 1-5 Ikon Love (Hati SVG Inline) */
+    .love-rating-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .love-rating-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .love-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transition: background-color 0.18s ease, transform 0.18s var(--ease-smooth);
+    }
+
+    .love-btn:hover {
+      background-color: rgba(200, 223, 242, 0.28);
+    }
+
+    .love-btn:active {
+      transform: scale(0.92);
+    }
+
+    .love-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: rgba(82, 96, 109, 0.4);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition:
+        fill 0.18s var(--ease-smooth),
+        stroke 0.18s var(--ease-smooth),
+        transform 0.22s var(--ease-smooth);
+    }
+
+    .love-rating-group.is-hovering .love-btn svg {
+      fill: none;
+      stroke: rgba(82, 96, 109, 0.4);
+    }
+
+    .love-rating-group.is-hovering .love-btn.is-hover svg,
+    .love-rating-group:not(.is-hovering) .love-btn.is-active svg {
+      fill: var(--color-ice-blue);
+      stroke: var(--color-slate-gray);
+    }
+
+    .love-btn.is-pop svg {
+      animation: lovePop 0.28s var(--ease-smooth);
+    }
+
+    @keyframes lovePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+
+    .love-rating-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-mist);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      line-height: 1.25;
+    }
+
+    /* Quick-Select Chips Suggest Testimoni */
+    .suggest-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .suggest-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-mist);
+      color: var(--color-slate-gray);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: left;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.18s var(--ease-smooth);
+    }
+
+    .suggest-chip:hover {
+      border-color: var(--color-ice-blue);
+      background-color: rgba(200, 223, 242, 0.34);
+    }
+
+    .suggest-chip:active {
+      transform: scale(0.97);
+    }
+
+    .suggest-chip.is-active {
+      background-color: var(--color-powder-blue);
+      border-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      font-weight: 600;
+    }
+
+    /* Textarea & Penghitung Karakter */
+    .textarea-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .char-counter {
+      margin-left: auto;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .char-counter.is-limit {
+      color: var(--color-slate-gray);
+      font-weight: 700;
+    }
+
+    /* Input Pendukung Opsional */
+    .testimonial-optional-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .field-select {
+      width: 100%;
+      padding: 11px 38px 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      font-size: 0.92rem;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-select:focus {
+      outline: none;
+      border-color: var(--color-ice-blue);
+      box-shadow: 0 0 0 3px rgba(167, 199, 231, 0.3);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    /* Pesan Validasi Inline Halus */
+    .testimonial-error {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: var(--color-mist);
+      border: 1px solid var(--color-slate-gray);
+      color: var(--color-slate-gray);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .testimonial-error.is-visible {
+      display: flex;
+    }
+
+    .testimonial-error svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Tombol Aksi & Catatan */
+    .testimonial-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .testimonial-disclaimer {
+      font-size: 0.79rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px solid rgba(203, 210, 217, 0.6);
+    }
+
+    /* Ringkasan Rating & Hasil Testimoni */
+    .testimonial-results {
+      max-width: 980px;
+      width: 100%;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .testimonial-summary-bar {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .summary-score-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .summary-score-num {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--color-slate-gray);
+      line-height: 1;
+    }
+
+    .summary-love-row,
+    .card-love-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .love-svg-sm {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .summary-review-count {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Empty State Minimalis */
+    .testimonial-empty {
+      background-color: var(--color-white);
+      border: 1px dashed var(--color-light-gray);
+      border-radius: var(--radius-lg);
+      padding: 36px 22px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testimonial-empty svg {
+      width: 32px;
+      height: 32px;
+      color: var(--color-light-gray);
+    }
+
+    /* Grid Kartu Testimoni */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      transition:
+        transform 0.25s var(--ease-smooth),
+        border-color 0.25s var(--ease-smooth),
+        box-shadow 0.25s var(--ease-smooth);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .testimonial-card.is-new {
+      animation: testimonialFadeIn 0.42s var(--ease-smooth) forwards;
+    }
+
+    @keyframes testimonialFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .testimonial-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .testimonial-card__rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-rating-text {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+    }
+
+    .testimonial-delete-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-mist);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.3;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .testimonial-delete-btn:hover {
+      background-color: var(--color-white);
+      border-color: var(--color-slate-gray);
+      color: var(--color-slate-gray);
+    }
+
+    .testimonial-card__text {
+      font-size: 0.93rem;
+      color: var(--color-slate-gray);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .testimonial-card__foot {
+      padding-top: 12px;
+      border-top: 1px solid rgba(203, 210, 217, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .testimonial-author {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .testimonial-author__name {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      overflow-wrap: anywhere;
+    }
+
+    .testimonial-author__campus {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .testimonial-meta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .testimonial-service-badge {
+      font-size: 0.7rem;
+      padding: 3px 10px;
+    }
+
+    .testimonial-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 520px) {
+      .testimonial-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 680px) {
+      .testimonial-optional-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    /* =========================================================
        19. AKSESIBILITAS: PREFERS-REDUCED-MOTION
        Mematikan animasi bagi pengguna yang sensitif terhadap gerak.
        ========================================================= */
@@ -2317,9 +2860,11 @@
         transition-duration: 0.01ms !important;
       }
 
-      .reveal {
+      .reveal,
+      .testimonial-card.is-new {
         opacity: 1 !important;
         transform: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -3274,10 +3819,208 @@
         </div>
       </div>
     </section>
+
+    <!-- =======================================================
+         I. SECTION TESTIMONI (#testimoni)
+         Konfigurasi suggest & testimoni permanen berada di SITE_CONFIG.
+         ======================================================= -->
+    <section class="section section--mist" id="testimoni">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Testimoni</span>
+          <h2 class="section-title">Cerita &amp; Pengalaman Mahasiswa</h2>
+          <p class="section-subtitle">
+            Sudah pernah merapikan dokumen atau menyusun draf bersama SHUMON REVISION?
+            Bagikan pengalamanmu untuk membantu teman-teman farmasi &amp; PKPA lainnya.
+          </p>
+        </div>
+
+        <div class="testimonial-stack">
+          <!-- Kartu Form Input Testimoni -->
+          <div class="testimonial-form-card reveal" data-delay="60">
+            <div class="testimonial-form-head">
+              <h3>Tulis Testimonimu</h3>
+              <p>Pilih rating ikon love, klik saran kalimat cepat bila perlu, lalu ceritakan pengalamanmu.</p>
+            </div>
+
+            <form class="testimonial-form" id="testimonialForm" novalidate>
+              <!-- Rating 1-5 Ikon LOVE (Hati SVG Inline) -->
+              <div>
+                <div class="testimonial-field-label">
+                  <span>Rating Pengalaman</span>
+                  <span class="testimonial-field-hint">Wajib pilih 1–5 love</span>
+                </div>
+                <div class="love-rating-wrap">
+                  <div
+                    class="love-rating-group"
+                    id="loveRatingGroup"
+                    role="radiogroup"
+                    aria-label="Beri rating 1 sampai 5 love"
+                  >
+                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="1 love" data-love-value="1">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="2 love" data-love-value="2">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="3 love" data-love-value="3">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="4 love" data-love-value="4">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="love-btn is-active" role="radio" aria-checked="true" aria-label="5 love" data-love-value="5">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <span class="love-rating-label" id="loveRatingLabel" aria-live="polite">5/5 — Puas banget!</span>
+                </div>
+              </div>
+
+              <!-- Quick-Select Chips Suggest Testimoni -->
+              <div>
+                <div class="testimonial-field-label">
+                  <span>Pilih Saran Cepat</span>
+                  <span class="testimonial-field-hint">Opsional, klik untuk menambah/menghapus</span>
+                </div>
+                <div class="suggest-chips" id="testimonialSuggestChips" role="group" aria-label="Pilihan kalimat cepat testimoni"></div>
+              </div>
+
+              <!-- Textarea Testimoni -->
+              <div>
+                <div class="testimonial-field-label">
+                  <label for="testimonialText">Ceritakan Pengalamanmu</label>
+                  <span class="testimonial-field-hint">Minimal 5 karakter</span>
+                </div>
+                <textarea
+                  id="testimonialText"
+                  class="field-textarea"
+                  rows="3"
+                  maxlength="300"
+                  placeholder="Ceritakan pengalamanmu menggunakan layanan SHUMON REVISION..."
+                ></textarea>
+                <div class="textarea-meta">
+                  <span>Boleh gabungkan saran cepat dengan ceritamu sendiri.</span>
+                  <span class="char-counter" id="testimonialCharCounter">0/300</span>
+                </div>
+              </div>
+
+              <!-- Input Pendukung Opsional -->
+              <div class="testimonial-optional-grid">
+                <div>
+                  <label for="testimonialName" class="field-label">Nama / Panggilan (opsional)</label>
+                  <input
+                    type="text"
+                    id="testimonialName"
+                    class="field-input"
+                    maxlength="60"
+                    placeholder="Mis. Salsa"
+                    autocomplete="name"
+                  />
+                </div>
+                <div>
+                  <label for="testimonialCampus" class="field-label">Kampus / Stase (opsional)</label>
+                  <input
+                    type="text"
+                    id="testimonialCampus"
+                    class="field-input"
+                    maxlength="80"
+                    placeholder="Mis. PKPA Apotek"
+                  />
+                </div>
+                <div>
+                  <label for="testimonialService" class="field-label">Layanan (opsional)</label>
+                  <div class="select-wrap">
+                    <select id="testimonialService" class="field-select">
+                      <option value="">Pilih layanan (opsional)</option>
+                      <option value="Shumon Anti-Stres Pack">Shumon Anti-Stres Pack</option>
+                      <option value="Formatting Choice">Formatting Choice</option>
+                      <option value="Shumon Full-Draft Pack">Shumon Full-Draft Pack</option>
+                      <option value="Flexible Choice">Flexible Choice</option>
+                    </select>
+                    <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pesan Validasi Inline -->
+              <div class="testimonial-error" id="testimonialError" role="alert" aria-live="polite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="testimonialErrorText"></span>
+              </div>
+
+              <!-- Tombol Aksi -->
+              <div class="testimonial-actions">
+                <button type="submit" class="btn btn--primary" id="testimonialSubmitBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                  <span>Kirim Testimoni</span>
+                </button>
+
+                <a
+                  href="https://wa.me/6281385503574"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                  id="testimonialWaBtn"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>Kirim ke Admin WA</span>
+                </a>
+              </div>
+
+              <p class="testimonial-disclaimer">
+                Testimoni yang dikirim langsung tampil di perangkat ini. Klik 'Kirim ke Admin WA' agar ulasanmu juga bisa ditampilkan untuk semua pengunjung.
+              </p>
+            </form>
+          </div>
+
+          <!-- Ringkasan Rating & Daftar Kartu Testimoni -->
+          <div class="testimonial-results reveal" data-delay="120">
+            <div class="testimonial-summary-bar" id="testimonialSummaryBar">
+              <div class="summary-score-group">
+                <span class="summary-score-num" id="testimonialAvgScore">0.0 / 5</span>
+                <span class="summary-love-row" id="testimonialSummaryLoves" aria-hidden="true"></span>
+              </div>
+              <span class="summary-review-count" id="testimonialTotalCount">0 ulasan</span>
+            </div>
+
+            <div class="testimonial-empty" id="testimonialEmptyState">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <p>Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!</p>
+            </div>
+
+            <div class="testimonial-grid" id="testimonialGrid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
-       I. FOOTER MINIMALIS
+       J. FOOTER MINIMALIS
        ========================================================= -->
   <footer class="site-footer">
     <div class="container">
@@ -3322,6 +4065,7 @@
             <li><a href="#kalkulator">Estimasi Biaya</a></li>
             <li><a href="#snk">Syarat &amp; Ketentuan</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
           </ul>
         </div>
 
@@ -3354,7 +4098,7 @@
   </footer>
 
   <!-- =========================================================
-       J. FLOATING WHATSAPP BUTTON (MUNCUl SETELAH HERO)
+       K. FLOATING WHATSAPP BUTTON (MUNCUl SETELAH HERO)
        ========================================================= -->
   <div class="wa-float" id="waFloat">
     <span class="wa-float__tooltip" aria-hidden="true">Chat Admin</span>
@@ -3429,7 +4173,7 @@
         { label: 'Estimasi Biaya', href: '#kalkulator' },
         { label: 'Syarat & Ketentuan', href: '#snk' },
         { label: 'FAQ', href: '#faq' },
-        { label: '[Placeholder Testimoni]', href: '#placeholder-1', placeholder: true },
+        { label: 'Testimoni', href: '#testimoni' },
         { label: '[Placeholder Akun Instagram — Edit Link]', href: '#placeholder-3', placeholder: true }
       ],
 
@@ -3439,6 +4183,34 @@
          --------------------------------------------------------- */
       socials: [
         { label: '[Placeholder Instagram — Edit Link]', href: '#placeholder-ig', placeholder: true },
+      ],
+
+      /* ---------------------------------------------------------
+         SARAN KALIMAT CEPAT TESTIMONI (Suggest Chips)
+         --------------------------------------------------------- */
+      testimonialSuggestions: [
+        'Pengerjaan cepat',
+        'Hasil rapi',
+        'Puas banget',
+        'Admin fast respon',
+        'Sesuai panduan kampus',
+        'Daftar isi & penomoran langsung beres',
+        'Typo & italic bersih',
+        'Revisi sabar & ramah',
+        'Sangat membantu deadline',
+        'Harga transparan & sepadan',
+        'Bakal repeat order!'
+      ],
+
+      /* ---------------------------------------------------------
+         TESTIMONI PERMANEN (Mudah Diedit Langsung di GitHub)
+         Tambahkan ulasan asli agar tampil untuk semua pengunjung.
+         Pilihan service: 'Shumon Anti-Stres Pack' | 'Formatting Choice' | 'Shumon Full-Draft Pack' | 'Flexible Choice'
+         Format date: 'YYYY-MM-DD'
+         --------------------------------------------------------- */
+      testimonials: [
+        // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' },
+        // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' }
       ],
 
       /* ---------------------------------------------------------
@@ -4320,6 +5092,629 @@
     }
 
     /* =========================================================
+       8B. SECTION TESTIMONI (RATING LOVE, CHIPS, LOCALSTORAGE & WA)
+       Seluruh teks input user dirender dengan textContent (aman dari XSS).
+       ========================================================= */
+    function initTestimonials() {
+      const form = document.getElementById('testimonialForm');
+      const loveGroup = document.getElementById('loveRatingGroup');
+      const loveButtons = Array.from(document.querySelectorAll('#loveRatingGroup .love-btn'));
+      const loveLabel = document.getElementById('loveRatingLabel');
+      const chipsContainer = document.getElementById('testimonialSuggestChips');
+      const textInput = document.getElementById('testimonialText');
+      const charCounter = document.getElementById('testimonialCharCounter');
+      const nameInput = document.getElementById('testimonialName');
+      const campusInput = document.getElementById('testimonialCampus');
+      const serviceSelect = document.getElementById('testimonialService');
+      const errorBox = document.getElementById('testimonialError');
+      const errorText = document.getElementById('testimonialErrorText');
+      const waBtn = document.getElementById('testimonialWaBtn');
+
+      const avgScoreEl = document.getElementById('testimonialAvgScore');
+      const summaryLovesEl = document.getElementById('testimonialSummaryLoves');
+      const totalCountEl = document.getElementById('testimonialTotalCount');
+      const emptyStateEl = document.getElementById('testimonialEmptyState');
+      const gridEl = document.getElementById('testimonialGrid');
+
+      if (!form || !loveGroup || !chipsContainer || !textInput || !gridEl) return;
+
+      const STORAGE_KEY = 'shumon_revision_testimonials_v1';
+      const MAX_CHARS = 300;
+      const MIN_CHARS = 5;
+      const LOVE_PATH_D =
+        'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
+      const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const RATING_LABELS = {
+        0: 'Pilih rating (1–5 love)',
+        1: '1/5 — Kurang puas',
+        2: '2/5 — Perlu peningkatan',
+        3: '3/5 — Cukup baik',
+        4: '4/5 — Sangat baik',
+        5: '5/5 — Puas banget!'
+      };
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      let selectedRating = 5;
+      let hoverRating = 0;
+      let lastAddedId = null;
+      let localTestimonials = loadLocalTestimonials();
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function getTodayIsoDate() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatIndonesianDate(dateStr) {
+        if (typeof dateStr !== 'string') return '';
+        const trimmed = dateStr.trim();
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+        if (!match) return trimmed;
+        const year = match[1];
+        const monthIndex = parseInt(match[2], 10) - 1;
+        const day = parseInt(match[3], 10);
+        if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > 31) return trimmed;
+        return `${day} ${ID_MONTHS[monthIndex]} ${year}`;
+      }
+
+      function getSortTimestamp(item) {
+        if (typeof item.createdAt === 'number' && Number.isFinite(item.createdAt)) {
+          return item.createdAt;
+        }
+        if (typeof item.date === 'string') {
+          const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date.trim());
+          if (match) {
+            return new Date(parseInt(match[1], 10), parseInt(match[2], 10) - 1, parseInt(match[3], 10)).getTime();
+          }
+        }
+        return 0;
+      }
+
+      function sanitizeRating(val) {
+        const num = parseInt(val, 10);
+        if (!Number.isFinite(num)) return 0;
+        return Math.min(5, Math.max(1, num));
+      }
+
+      function loadLocalTestimonials() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
+            .map((item, idx) => ({
+              id: typeof item.id === 'string' && item.id ? item.id : `local_legacy_${idx}`,
+              name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Mahasiswa Farmasi',
+              campus: typeof item.campus === 'string' ? item.campus.trim() : '',
+              service: typeof item.service === 'string' ? item.service.trim() : '',
+              rating: sanitizeRating(item.rating) || 5,
+              text: item.text.trim(),
+              date: typeof item.date === 'string' && item.date.trim() ? item.date.trim() : getTodayIsoDate(),
+              createdAt: typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) ? item.createdAt : getSortTimestamp(item)
+            }));
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveLocalTestimonials(list) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function showError(message) {
+        if (!errorBox || !errorText) return;
+        errorText.textContent = message;
+        errorBox.classList.add('is-visible');
+      }
+
+      function clearError() {
+        if (!errorBox || !errorText) return;
+        errorText.textContent = '';
+        errorBox.classList.remove('is-visible');
+      }
+
+      function updateCharCounter() {
+        if (!charCounter) return;
+        const len = textInput.value.length;
+        charCounter.textContent = `${len}/${MAX_CHARS}`;
+        charCounter.classList.toggle('is-limit', len >= MAX_CHARS);
+      }
+
+      function updateLoveUi(popTargetValue = 0) {
+        const isHovering = hoverRating > 0;
+        const activeLabelValue = isHovering ? hoverRating : selectedRating;
+
+        loveGroup.classList.toggle('is-hovering', isHovering);
+
+        loveButtons.forEach((btn) => {
+          const val = parseInt(btn.dataset.loveValue, 10);
+          btn.classList.toggle('is-active', val <= selectedRating);
+          btn.classList.toggle('is-hover', isHovering && val <= hoverRating);
+          btn.setAttribute('aria-checked', String(val === selectedRating));
+
+          if (popTargetValue > 0 && val === popTargetValue && !prefersReducedMotion) {
+            btn.classList.remove('is-pop');
+            void btn.offsetWidth;
+            btn.classList.add('is-pop');
+          }
+        });
+
+        if (loveLabel) {
+          loveLabel.textContent = RATING_LABELS[activeLabelValue] || RATING_LABELS[0];
+        }
+      }
+
+      function setRating(value, withPop = false) {
+        selectedRating = Math.min(5, Math.max(0, parseInt(value, 10) || 0));
+        updateLoveUi(withPop ? selectedRating : 0);
+        if (selectedRating >= 1 && textInput.value.trim().length >= MIN_CHARS) {
+          clearError();
+        }
+        updateWaLink();
+      }
+
+      // Render ikon love kecil (penuh, sebagian untuk rata-rata, atau outline)
+      function createSmallLoveSvg(fillFraction, gradientId) {
+        const pct = Math.round(Math.max(0, Math.min(1, fillFraction)) * 100);
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '17');
+        svg.setAttribute('height', '17');
+        svg.setAttribute('class', 'love-svg-sm');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', LOVE_PATH_D);
+        path.setAttribute('stroke-width', '1.9');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+
+        if (pct >= 98) {
+          path.setAttribute('fill', '#A7C7E7');
+          path.setAttribute('stroke', '#52606D');
+        } else if (pct <= 2 || !gradientId) {
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'rgba(82, 96, 109, 0.4)');
+        } else {
+          const defs = document.createElementNS(SVG_NS, 'defs');
+          const grad = document.createElementNS(SVG_NS, 'linearGradient');
+          grad.setAttribute('id', gradientId);
+          grad.setAttribute('x1', '0%');
+          grad.setAttribute('y1', '0%');
+          grad.setAttribute('x2', '100%');
+          grad.setAttribute('y2', '0%');
+
+          const stop1 = document.createElementNS(SVG_NS, 'stop');
+          stop1.setAttribute('offset', `${pct}%`);
+          stop1.setAttribute('stop-color', '#A7C7E7');
+
+          const stop2 = document.createElementNS(SVG_NS, 'stop');
+          stop2.setAttribute('offset', `${pct}%`);
+          stop2.setAttribute('stop-color', '#FFFFFF');
+          stop2.setAttribute('stop-opacity', '0');
+
+          grad.appendChild(stop1);
+          grad.appendChild(stop2);
+          defs.appendChild(grad);
+          svg.appendChild(defs);
+
+          path.setAttribute('fill', `url(#${gradientId})`);
+          path.setAttribute('stroke', '#52606D');
+        }
+
+        svg.appendChild(path);
+        return svg;
+      }
+
+      // Suggest Chips: Deteksi, Tambah & Hapus Kalimat Cepat Tanpa Merusak Teks Manual
+      function hasPhrase(text, phrase) {
+        const pattern = new RegExp(`(^|[\\s,;.!?()])${escapeRegExp(phrase)}($|[\\s,;.!?()])`, 'i');
+        return pattern.test(text);
+      }
+
+      function removePhraseFromText(text, phrase) {
+        const escaped = escapeRegExp(phrase);
+        let result = text.replace(new RegExp(`(^|[,;])\\s*${escaped}(?=\\s*([,;]|$))`, 'gi'), '');
+        if (result === text) {
+          result = text.replace(new RegExp(`${escaped}\\s*,\\s*`, 'gi'), '');
+        }
+        if (result === text) {
+          result = text.replace(new RegExp(`\\s*${escaped}`, 'gi'), '');
+        }
+        result = result
+          .replace(/\s*,\s*,\s*/g, ', ')
+          .replace(/^\s*[,;]\s*/, '')
+          .replace(/\s*[,;]\s*$/, '')
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\s+([.!?,;])/g, '$1')
+          .trim();
+        return result;
+      }
+
+      function appendPhraseToText(text, phrase) {
+        const trimmed = text.trim();
+        if (!trimmed) return phrase;
+        if (/[.!?]$/.test(trimmed)) return `${trimmed} ${phrase}`;
+        if (/[,;]$/.test(trimmed)) return `${trimmed} ${phrase}`;
+        return `${trimmed}, ${phrase}`;
+      }
+
+      function syncChipStates() {
+        const currentText = textInput.value;
+        chipsContainer.querySelectorAll('.suggest-chip').forEach((chip) => {
+          const phrase = chip.dataset.phrase || '';
+          const active = phrase ? hasPhrase(currentText, phrase) : false;
+          chip.classList.toggle('is-active', active);
+          chip.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function renderSuggestChips() {
+        chipsContainer.innerHTML = '';
+        const suggestions = Array.isArray(SITE_CONFIG.testimonialSuggestions)
+          ? SITE_CONFIG.testimonialSuggestions
+          : [];
+
+        suggestions.forEach((phrase) => {
+          if (typeof phrase !== 'string' || !phrase.trim()) return;
+          const cleanPhrase = phrase.trim();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggest-chip';
+          btn.dataset.phrase = cleanPhrase;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = cleanPhrase;
+
+          btn.addEventListener('click', () => {
+            const currentText = textInput.value;
+            if (hasPhrase(currentText, cleanPhrase)) {
+              textInput.value = removePhraseFromText(currentText, cleanPhrase);
+              clearError();
+            } else {
+              const nextText = appendPhraseToText(currentText, cleanPhrase);
+              if (nextText.length > MAX_CHARS) {
+                showError(`Maksimal ${MAX_CHARS} karakter. Kurangi sebagian teks sebelum menambahkan saran lain.`);
+                return;
+              }
+              textInput.value = nextText;
+              clearError();
+            }
+            updateCharCounter();
+            syncChipStates();
+            updateWaLink();
+          });
+
+          chipsContainer.appendChild(btn);
+        });
+      }
+
+      function buildTestimonialWaMessage() {
+        const name = nameInput.value.trim() || 'Mahasiswa Farmasi';
+        const campus = campusInput.value.trim();
+        const service = serviceSelect.value.trim();
+        const text = textInput.value.trim();
+        const ratingValue = selectedRating >= 1 && selectedRating <= 5 ? selectedRating : 0;
+
+        const lines = [
+          'Halo Admin SHUMON REVISION, berikut testimoni saya untuk layanan Anda:',
+          '',
+          `• Nama: ${name}`
+        ];
+        if (campus) lines.push(`• Kampus / Stase: ${campus}`);
+        if (service) lines.push(`• Layanan: ${service}`);
+        lines.push(`• Rating: ${ratingValue}/5 love`);
+        lines.push(`• Testimoni: ${text}`);
+        lines.push('');
+        lines.push('Terima kasih! Boleh ditampilkan di website SHUMON REVISION.');
+        return lines.join('\n');
+      }
+
+      function updateWaLink() {
+        if (!waBtn) return;
+        waBtn.setAttribute('href', buildWhatsAppUrl(buildTestimonialWaMessage()));
+      }
+
+      function validateForm() {
+        const text = textInput.value.trim();
+        if (selectedRating < 1 || selectedRating > 5) {
+          showError('Yuk pilih rating 1 sampai 5 love terlebih dahulu.');
+          if (loveButtons[0]) loveButtons[0].focus();
+          return false;
+        }
+        if (text.length < MIN_CHARS) {
+          showError(`Tuliskan testimoni minimal ${MIN_CHARS} karakter terlebih dahulu ya.`);
+          textInput.focus();
+          return false;
+        }
+        clearError();
+        return true;
+      }
+
+      function getAllTestimonials() {
+        const configItems = Array.isArray(SITE_CONFIG.testimonials)
+          ? SITE_CONFIG.testimonials
+              .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
+              .map((item, idx) => ({
+                id: `config_${idx}`,
+                name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Mahasiswa Farmasi',
+                campus: typeof item.campus === 'string' ? item.campus.trim() : '',
+                service: typeof item.service === 'string' ? item.service.trim() : '',
+                rating: sanitizeRating(item.rating) || 5,
+                text: item.text.trim(),
+                date: typeof item.date === 'string' ? item.date.trim() : '',
+                source: 'config',
+                sortKey: getSortTimestamp(item),
+                orderTie: idx
+              }))
+          : [];
+
+        const localItems = localTestimonials.map((item, idx) => ({
+          id: item.id,
+          name: item.name,
+          campus: item.campus,
+          service: item.service,
+          rating: item.rating,
+          text: item.text,
+          date: item.date,
+          source: 'local',
+          sortKey: getSortTimestamp(item),
+          orderTie: 100000 + idx
+        }));
+
+        return [...localItems, ...configItems].sort((a, b) => {
+          if (b.sortKey !== a.sortKey) return b.sortKey - a.sortKey;
+          return b.orderTie - a.orderTie;
+        });
+      }
+
+      function renderTestimonials() {
+        const items = getAllTestimonials();
+        const total = items.length;
+        const avg = total > 0 ? items.reduce((sum, item) => sum + item.rating, 0) / total : 0;
+
+        if (avgScoreEl) {
+          avgScoreEl.textContent = total > 0 ? `${avg.toFixed(1)} / 5` : '0.0 / 5';
+        }
+        if (totalCountEl) {
+          totalCountEl.textContent = `${total} ulasan`;
+        }
+        if (summaryLovesEl) {
+          summaryLovesEl.innerHTML = '';
+          for (let i = 1; i <= 5; i += 1) {
+            const fraction = total > 0 ? avg - (i - 1) : 0;
+            summaryLovesEl.appendChild(createSmallLoveSvg(fraction, `summaryLoveGrad${i}`));
+          }
+        }
+
+        gridEl.innerHTML = '';
+
+        if (total === 0) {
+          if (emptyStateEl) emptyStateEl.style.display = 'flex';
+          gridEl.style.display = 'none';
+          lastAddedId = null;
+          return;
+        }
+
+        if (emptyStateEl) emptyStateEl.style.display = 'none';
+        gridEl.style.display = 'grid';
+
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'testimonial-card' + (item.id === lastAddedId ? ' is-new' : '');
+
+          // Baris atas: 5 ikon love + label X/5 + tombol hapus khusus data localStorage
+          const topRow = document.createElement('div');
+          topRow.className = 'testimonial-card__top';
+
+          const ratingWrap = document.createElement('div');
+          ratingWrap.className = 'testimonial-card__rating';
+          ratingWrap.setAttribute('aria-label', `Rating ${item.rating} dari 5 love`);
+
+          const loveRow = document.createElement('span');
+          loveRow.className = 'card-love-row';
+          loveRow.setAttribute('aria-hidden', 'true');
+          for (let i = 1; i <= 5; i += 1) {
+            loveRow.appendChild(createSmallLoveSvg(i <= item.rating ? 1 : 0, null));
+          }
+
+          const ratingText = document.createElement('span');
+          ratingText.className = 'card-rating-text';
+          ratingText.textContent = `${item.rating}/5`;
+
+          ratingWrap.appendChild(loveRow);
+          ratingWrap.appendChild(ratingText);
+          topRow.appendChild(ratingWrap);
+
+          if (item.source === 'local') {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'testimonial-delete-btn';
+            deleteBtn.setAttribute('aria-label', 'Hapus testimoni ini dari perangkat');
+            deleteBtn.textContent = 'Hapus';
+            deleteBtn.addEventListener('click', () => {
+              localTestimonials = localTestimonials.filter((entry) => entry.id !== item.id);
+              saveLocalTestimonials(localTestimonials);
+              renderTestimonials();
+              showToast('Testimoni dihapus dari perangkat ini.');
+            });
+            topRow.appendChild(deleteBtn);
+          }
+
+          // Isi testimoni (aman dari XSS via textContent)
+          const bodyText = document.createElement('p');
+          bodyText.className = 'testimonial-card__text';
+          bodyText.textContent = item.text;
+
+          // Footer kartu: Nama, Kampus/Stase, Badge Layanan, Tanggal
+          const foot = document.createElement('div');
+          foot.className = 'testimonial-card__foot';
+
+          const author = document.createElement('div');
+          author.className = 'testimonial-author';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'testimonial-author__name';
+          nameEl.textContent = item.name;
+          author.appendChild(nameEl);
+
+          if (item.campus) {
+            const campusEl = document.createElement('span');
+            campusEl.className = 'testimonial-author__campus';
+            campusEl.textContent = item.campus;
+            author.appendChild(campusEl);
+          }
+
+          const metaRight = document.createElement('div');
+          metaRight.className = 'testimonial-meta-right';
+
+          if (item.service) {
+            const badgeEl = document.createElement('span');
+            badgeEl.className = 'badge badge--soft testimonial-service-badge';
+            badgeEl.textContent = item.service;
+            metaRight.appendChild(badgeEl);
+          }
+
+          const formattedDate = formatIndonesianDate(item.date);
+          if (formattedDate) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'testimonial-date';
+            dateEl.textContent = formattedDate;
+            metaRight.appendChild(dateEl);
+          }
+
+          foot.appendChild(author);
+          foot.appendChild(metaRight);
+
+          card.appendChild(topRow);
+          card.appendChild(bodyText);
+          card.appendChild(foot);
+          gridEl.appendChild(card);
+        });
+
+        lastAddedId = null;
+      }
+
+      // Event listener rating love interaktif (klik, hover, keyboard panah)
+      loveButtons.forEach((btn, idx) => {
+        const val = parseInt(btn.dataset.loveValue, 10);
+
+        btn.addEventListener('click', () => {
+          setRating(val, true);
+        });
+
+        btn.addEventListener('mouseenter', () => {
+          hoverRating = val;
+          updateLoveUi(0);
+        });
+
+        btn.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const nextIdx = Math.min(loveButtons.length - 1, idx + 1);
+            setRating(nextIdx + 1, true);
+            loveButtons[nextIdx].focus();
+          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            const prevIdx = Math.max(0, idx - 1);
+            setRating(prevIdx + 1, true);
+            loveButtons[prevIdx].focus();
+          }
+        });
+      });
+
+      loveGroup.addEventListener('mouseleave', () => {
+        hoverRating = 0;
+        updateLoveUi(0);
+      });
+
+      // Sinkronisasi textarea, chip, karakter, & link WA
+      textInput.addEventListener('input', () => {
+        if (textInput.value.length > MAX_CHARS) {
+          textInput.value = textInput.value.slice(0, MAX_CHARS);
+        }
+        updateCharCounter();
+        syncChipStates();
+        if (textInput.value.trim().length >= MIN_CHARS && selectedRating >= 1) {
+          clearError();
+        }
+        updateWaLink();
+      });
+
+      [nameInput, campusInput, serviceSelect].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', updateWaLink);
+        el.addEventListener('change', updateWaLink);
+      });
+
+      // Validasi saat klik Kirim ke Admin WA
+      if (waBtn) {
+        waBtn.addEventListener('click', (event) => {
+          if (!validateForm()) {
+            event.preventDefault();
+            return;
+          }
+          updateWaLink();
+        });
+      }
+
+      // Submit Form Testimoni -> simpan ke localStorage & tampilkan di urutan teratas
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!validateForm()) return;
+
+        const newItem = {
+          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name: nameInput.value.trim() || 'Mahasiswa Farmasi',
+          campus: campusInput.value.trim(),
+          service: serviceSelect.value.trim(),
+          rating: selectedRating,
+          text: textInput.value.trim(),
+          date: getTodayIsoDate(),
+          createdAt: Date.now()
+        };
+
+        localTestimonials = [newItem, ...localTestimonials];
+        saveLocalTestimonials(localTestimonials);
+        lastAddedId = newItem.id;
+        renderTestimonials();
+
+        // Reset form ke kondisi awal bersih
+        form.reset();
+        selectedRating = 5;
+        hoverRating = 0;
+        updateLoveUi(0);
+        updateCharCounter();
+        syncChipStates();
+        clearError();
+        updateWaLink();
+
+        showToast('Terima kasih! Testimonimu berhasil ditambahkan.');
+      });
+
+      // Inisialisasi awal
+      renderSuggestChips();
+      updateLoveUi(0);
+      updateCharCounter();
+      syncChipStates();
+      updateWaLink();
+      renderTestimonials();
+    }
+
+    /* =========================================================
        9. ANIMASI REVEAL BERTAHAP (IntersectionObserver)
        ========================================================= */
     function initScrollReveal() {
@@ -4365,6 +5760,7 @@
       initCalculator();
       initFaq();
       initLightbox();
+      initTestimonials();
       initScrollReveal();
     });
   </script>
