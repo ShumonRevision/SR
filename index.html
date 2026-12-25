@@ -5216,7 +5216,7 @@ if (socialList) {
             .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
             .map((item, idx) => ({
               id: typeof item.id === 'string' && item.id ? item.id : `local_legacy_${idx}`,
-              name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Mahasiswa Farmasi',
+              name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
               campus: typeof item.campus === 'string' ? item.campus.trim() : '',
               service: typeof item.service === 'string' ? item.service.trim() : '',
               rating: sanitizeRating(item.rating) || 5,
@@ -5474,7 +5474,7 @@ if (socialList) {
               .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
               .map((item, idx) => ({
                 id: `config_${idx}`,
-                name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Mahasiswa Farmasi',
+                name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
                 campus: typeof item.campus === 'string' ? item.campus.trim() : '',
                 service: typeof item.service === 'string' ? item.service.trim() : '',
                 rating: sanitizeRating(item.rating) || 5,
@@ -5702,7 +5702,7 @@ if (socialList) {
 
         const newItem = {
           id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name: nameInput.value.trim() || 'Mahasiswa Farmasi',
+          name: nameInput.value.trim() || 'Shumon Cust',
           campus: campusInput.value.trim(),
           service: serviceSelect.value.trim(),
           rating: selectedRating,
