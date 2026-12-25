@@ -2867,6 +2867,22 @@
         animation: none !important;
       }
     }
+    #footerSocialLinks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#footerSocialLinks a.btn--soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
   </style>
 </head>
 <body>
@@ -4381,22 +4397,29 @@
 
       // Link Sosial Media di Footer
       const socialList = document.getElementById('footerSocialLinks');
-      if (socialList) {
-        socialList.innerHTML = '';
-        SITE_CONFIG.socials.forEach((soc) => {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = soc.href;
-          a.textContent = soc.label;
-          if (soc.placeholder) a.dataset.placeholderLink = 'true';
-          if (soc.external) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          li.appendChild(a);
-          socialList.appendChild(li);
-        });
-      }
+if (socialList) {
+  socialList.innerHTML = '';
+  SITE_CONFIG.socials.forEach((s) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = s.href;
+    a.className = 'btn btn--soft'; 
+
+    const icon = s.label.toLowerCase().includes('instagram')
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`
+      : '';
+
+    a.innerHTML = `${icon}<span>${s.label}</span>`;
+
+    if (s.external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    
+    li.appendChild(a);
+    socialList.appendChild(li);
+  });
+}
 
       // Render Baris Harga Anti-Stres Pack
       const antiStresContainer = document.getElementById('antiStresTiers');
