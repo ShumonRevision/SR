@@ -2867,6 +2867,22 @@
         animation: none !important;
       }
     }
+    #footerSocialLinks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#footerSocialLinks a.btn--soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
   </style>
 </head>
 <body>
@@ -3199,7 +3215,7 @@
               <div class="tier-list" id="antiStresTiers" aria-label="Daftar harga berjenjang Shumon Anti-Stres Pack"></div>
 
               <p class="price-note">
-                Lebih hemat dibanding ambil satuan (total 7 layanan satuan = Rp 100.000).
+                Lebih hemat dibanding ambil satuan.
               </p>
 
               <p class="price-subhead">Apa saja yang didapat:</p>
@@ -4156,7 +4172,7 @@
       brandName: 'SHUMON REVISION',
       slogan: 'Rapi Formatnya, Tuntas Tugasnya.',
       whatsappNumber: '6281385503574', // Format internasional tanpa tanda + atau spasi
-      whatsappDisplay: '+62 813-8550-3574',
+      whatsappDisplay: 'WA Shumon Revision',
       defaultWaGreeting:
         'Halo Admin SHUMON REVISION, saya ingin berkonsultasi mengenai layanan perapian dokumen / penyusunan draf farmasi & PKPA.',
 
@@ -4164,7 +4180,7 @@
          MENU Shumon (Mudah Diedit)
          - Untuk membuka tab pricelist tertentu, tambahkan tab: 'formatting' atau 'draft'.
          - Untuk placeholder, ganti label, href, dan ubah placeholder: false.
-         - Jika link ke situs luar (Instagram/Portofolio), tambahkan external: true.
+         - Jika link ke situs luar (Instagram), tambahkan external: true.
          --------------------------------------------------------- */
       navMenu: [
         { label: 'Beranda', href: '#hero' },
@@ -4174,17 +4190,17 @@
         { label: 'Syarat & Ketentuan', href: '#snk' },
         { label: 'FAQ', href: '#faq' },
         { label: 'Testimoni', href: '#testimoni' },
-        { label: '[Placeholder Akun Instagram — Edit Link]', href: '#placeholder-3', placeholder: true }
+        { label: 'Kritik & Saran', href: 'mailto:shumonrevision@gmail.com', placeholder: false, external: true }
       ],
 
       /* ---------------------------------------------------------
          LINK SOSIAL MEDIA FOOTER (Placeholder Mudah Diedit)
          Ganti href dengan URL akun asli Anda, mis: "https://instagram.com/shumonrevision"
          --------------------------------------------------------- */
-      socials: [
-        { label: '[Placeholder Instagram — Edit Link]', href: '#placeholder-ig', placeholder: true },
-      ],
-
+    socials: [
+  { label: 'IG Shumon Revision', href: 'https://www.instagram.com/shumonrevision', placeholder: false, external: true }
+],
+      
       /* ---------------------------------------------------------
          SARAN KALIMAT CEPAT TESTIMONI (Suggest Chips)
          --------------------------------------------------------- */
@@ -4260,11 +4276,12 @@
 
         // Flexible Choice (Penyusunan Draf Satuan)
         flexibleChoice: [
-          { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
-          { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
-          { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
-          { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
-        ]
+  { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
+  { id: 'revisi-isi', name: 'Revisi Isi', type: 'range', min: 2000, max: 6000, display: 'Rp 2.000 – Rp 6.000 / Hal' },
+  { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
+  { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
+  { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
+]
       }
     };
 
@@ -4380,22 +4397,29 @@
 
       // Link Sosial Media di Footer
       const socialList = document.getElementById('footerSocialLinks');
-      if (socialList) {
-        socialList.innerHTML = '';
-        SITE_CONFIG.socials.forEach((soc) => {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = soc.href;
-          a.textContent = soc.label;
-          if (soc.placeholder) a.dataset.placeholderLink = 'true';
-          if (soc.external) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          li.appendChild(a);
-          socialList.appendChild(li);
-        });
-      }
+if (socialList) {
+  socialList.innerHTML = '';
+  SITE_CONFIG.socials.forEach((s) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = s.href;
+    a.className = 'btn btn--soft'; 
+
+  const icon = (s.label.toLowerCase().includes('instagram') || (s.href && s.href.toLowerCase().includes('instagram.com')))
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`
+      : '';
+
+    a.innerHTML = `${icon}<span>${s.label}</span>`;
+
+    if (s.external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    
+    li.appendChild(a);
+    socialList.appendChild(li);
+  });
+}
 
       // Render Baris Harga Anti-Stres Pack
       const antiStresContainer = document.getElementById('antiStresTiers');
