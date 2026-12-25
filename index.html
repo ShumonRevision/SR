@@ -1,0 +1,4388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================
+       META SEO DASAR & OPEN GRAPH
+       Edit deskripsi dan judul sesuai kebutuhan promosi Anda.
+       ========================================================= -->
+  <title>SHUMON REVISION — Rapi Formatnya, Tuntas Tugasnya.</title>
+  <meta
+    name="description"
+    content="Layanan perapian dokumen akademik dan penyusunan draf laporan wahana/stase khusus mahasiswa farmasi & PKPA. Strict pedoman kampus, bayar di akhir via QRIS, gratis revisi minor s.d. ACC."
+  />
+  <meta name="theme-color" content="#A7C7E7" />
+
+  <!-- Open Graph (Pratinjau tautan saat dibagikan ke WhatsApp / Medsos) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="SHUMON REVISION — Rapi Formatnya, Tuntas Tugasnya." />
+  <meta
+    property="og:description"
+    content="Formatting • Revisi • Penyusunan Draf khusus mahasiswa farmasi & PKPA. Sesuai buku panduan resmi kampus, pembayaran praktis di akhir via QRIS."
+  />
+  <!-- Ganti jika sudah mengunggah banner pratinjau -->
+  <meta property="og:image" content="assets/logo.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       1. VARIABEL WARNA & SISTEM DESAIN (:root)
+       Tepat menggunakan 6 warna brand SHUMON REVISION.
+       ========================================================= */
+    :root {
+      /* 6 Warna Brand Utama */
+      --color-white: #FFFFFF;
+      --color-mist: #F4F6F8;
+      --color-ice-blue: #A7C7E7;
+      --color-powder-blue: #C8DFF2;
+      --color-light-gray: #CBD2D9;
+      --color-slate-gray: #52606D;
+
+      /* Variasi Transparansi Berbasis 6 Warna Brand (Aksesibilitas & Bayangan Lembut) */
+      --text-primary: #52606D;
+      --text-secondary: rgba(82, 96, 109, 0.78);
+      --text-muted: rgba(82, 96, 109, 0.68);
+      --border-soft: rgba(203, 210, 217, 0.85);
+      --shadow-sm: 0 4px 14px rgba(82, 96, 109, 0.05);
+      --shadow-md: 0 10px 30px rgba(82, 96, 109, 0.08);
+      --shadow-lg: 0 18px 44px rgba(82, 96, 109, 0.11);
+      --shadow-accent: 0 12px 30px rgba(167, 199, 231, 0.34);
+
+      /* Tipografi */
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Radius, Spasi & Layout */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --header-height: 72px;
+      --container-max: 1120px;
+
+      /* Kurva Animasi */
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================
+       2. RESET DASAR & AKSESIBILITAS
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--color-white);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.drawer-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-slate-gray);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    /* Focus Ring Ramah Keyboard */
+    :focus-visible {
+      outline: 2.5px solid var(--color-slate-gray);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Skip Link Aksesibilitas */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      background: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Container & Section Utility */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    .section {
+      padding-block: clamp(64px, 8vw, 96px);
+      position: relative;
+      scroll-margin-top: calc(var(--header-height) + 12px);
+    }
+
+    .section--white {
+      background-color: var(--color-white);
+    }
+
+    .section--mist {
+      background-color: var(--color-mist);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto clamp(36px, 5vw, 52px);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-slate-gray);
+      background-color: var(--color-powder-blue);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       3. TOMBOL & BADGE
+       Seluruh teks di atas #A7C7E7 / #C8DFF2 menggunakan #52606D bold/semibold.
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition:
+        transform 0.22s var(--ease-smooth),
+        background-color 0.22s var(--ease-smooth),
+        border-color 0.22s var(--ease-smooth),
+        box-shadow 0.22s var(--ease-smooth);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn--primary {
+      background-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      border: 1.5px solid var(--color-ice-blue);
+      box-shadow: var(--shadow-accent);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-powder-blue);
+      border-color: var(--color-ice-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(167, 199, 231, 0.42);
+    }
+
+    .btn--outline {
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      border: 1.5px solid var(--color-light-gray);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn--soft {
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      border: 1.5px solid transparent;
+    }
+
+    .btn--soft:hover {
+      background-color: var(--color-ice-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn--block {
+      width: 100%;
+    }
+
+    .btn--sm {
+      min-height: 40px;
+      padding: 8px 18px;
+      font-size: 0.875rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--color-slate-gray);
+      background-color: var(--color-ice-blue);
+      white-space: nowrap;
+    }
+
+    .badge--soft {
+      background-color: var(--color-powder-blue);
+    }
+
+    .badge--outline {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-light-gray);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       4. TOP SCROLL PROGRESS BAR
+       ========================================================= */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1200;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--color-ice-blue);
+      transform-origin: left center;
+      will-change: width;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================
+       5. STICKY HEADER & BRAND LOGO (DENGAN FALLBACK ELEGAN)
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid transparent;
+      transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-soft);
+      box-shadow: 0 4px 20px rgba(82, 96, 109, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* mix-blend-mode: multiply membuat latar putih sketsa logo menyatu bersih */
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+      mix-blend-mode: multiply;
+      display: none;
+    }
+
+    .brand-logo.is-loaded {
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-slate-gray);
+    }
+
+    .brand-logo-wrap.has-image .brand-logo-fallback {
+      display: none;
+    }
+
+    .brand-logo-wrap.has-image {
+      border-color: rgba(203, 210, 217, 0.55);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--color-slate-gray);
+    }
+
+    .brand-tagline-mini {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: none;
+    }
+
+    /* Tombol Menu Shumon (3 garis beranimasi menjadi X) */
+    .Shumon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-white);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+      z-index: 1120;
+    }
+
+    .Shumon-btn:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+    }
+
+    .Shumon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .Shumon-line {
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--color-slate-gray);
+      transition: transform 0.3s var(--ease-smooth), opacity 0.2s ease, width 0.25s ease;
+      transform-origin: center;
+    }
+
+    .Shumon-btn.is-active .Shumon-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .Shumon-btn.is-active .Shumon-line:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .Shumon-btn.is-active .Shumon-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* =========================================================
+       6. DRAWER MENU Shumon (SLIDE-IN DARI KANAN)
+       ========================================================= */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background-color: rgba(82, 96, 109, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease-smooth), visibility 0.3s var(--ease-smooth);
+    }
+
+    .drawer-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      z-index: 1110;
+      background-color: var(--color-white);
+      border-left: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px 24px;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-smooth);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-slate-gray);
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-slate-gray);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-close:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+    }
+
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+
+    .drawer-nav li {
+      opacity: 0;
+      transform: translateX(14px);
+      transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth);
+    }
+
+    .drawer.is-open .drawer-nav li {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--color-slate-gray);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .drawer-link:hover {
+      background-color: var(--color-mist);
+      transform: translateX(2px);
+    }
+
+    .drawer-link.is-placeholder {
+      color: var(--text-secondary);
+      border: 1px dashed var(--color-light-gray);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .drawer-link.is-placeholder:hover {
+      border-color: var(--color-ice-blue);
+      background-color: rgba(200, 223, 242, 0.22);
+    }
+
+    .drawer-link-arrow {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .drawer-foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 12px;
+    }
+
+    .drawer-foot-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       7. HERO SECTION
+       Minimalis bersih dengan grid & bentuk lembut beraksen #C8DFF2
+       ========================================================= */
+    .hero {
+      position: relative;
+      background-color: var(--color-white);
+      padding-block: clamp(56px, 9vw, 108px) clamp(52px, 7vw, 84px);
+      overflow: hidden;
+    }
+
+    /* Grid garis halus beraksen #C8DFF2 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(200, 223, 242, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 223, 242, 0.28) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, var(--color-slate-gray) 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 42%, var(--color-slate-gray) 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Bentuk dekoratif geometris tipis & blob lembut mengambang pelan */
+    .hero-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 223, 242, 0.42) 0%, rgba(200, 223, 242, 0) 70%);
+    }
+
+    .hero-blob--one {
+      width: clamp(260px, 42vw, 480px);
+      height: clamp(260px, 42vw, 480px);
+      top: -120px;
+      right: -100px;
+      animation: heroFloat 11s ease-in-out infinite;
+    }
+
+    .hero-blob--two {
+      width: clamp(220px, 34vw, 380px);
+      height: clamp(220px, 34vw, 380px);
+      bottom: -110px;
+      left: -80px;
+      animation: heroFloatAlt 13s ease-in-out infinite;
+    }
+
+    .hero-ring {
+      position: absolute;
+      border: 1px solid rgba(167, 199, 231, 0.45);
+      border-radius: 28px;
+      display: none;
+    }
+
+    .hero-ring--left {
+      width: 96px;
+      height: 96px;
+      top: 22%;
+      left: 6%;
+      transform: rotate(14deg);
+      animation: heroFloat 9.5s ease-in-out infinite;
+    }
+
+    .hero-ring--right {
+      width: 72px;
+      height: 72px;
+      bottom: 22%;
+      right: 8%;
+      border-radius: 50%;
+      border-style: dashed;
+      animation: heroFloatAlt 12s ease-in-out infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(167, 199, 231, 0.2);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-slate-gray);
+      opacity: 0.72;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-pillars {
+      font-family: var(--font-heading);
+      font-size: clamp(0.84rem, 1.8vw, 0.96rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.14rem);
+      color: var(--text-secondary);
+      max-width: 610px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 420px;
+      margin: 0 auto 34px;
+    }
+
+    /* 3 Micro-Highlight Ringkas (Tanpa kotak penuh) */
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(203, 210, 217, 0.6);
+    }
+
+    .hero-highlight-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--color-slate-gray);
+    }
+
+    .hero-highlight-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--color-slate-gray);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(14deg); }
+      50% { transform: translateY(-12px) rotate(17deg); }
+    }
+
+    @keyframes heroFloatAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* =========================================================
+       8. SECTION KEUNGGULAN (#keunggulan)
+       ========================================================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition:
+        transform 0.28s var(--ease-smooth),
+        border-color 0.28s var(--ease-smooth),
+        box-shadow 0.28s var(--ease-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       9. SECTION PRICELIST INTERAKTIF (#pricelist)
+       Toggle Tab + Sliding Pill Indicator
+       ========================================================= */
+    .tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .tabs {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-mist);
+      border: 1px solid var(--border-soft);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      border-radius: var(--radius-pill);
+      background-color: var(--color-ice-blue);
+      box-shadow: 0 4px 12px rgba(167, 199, 231, 0.35);
+      transition: transform 0.36s var(--ease-smooth), width 0.36s var(--ease-smooth);
+      z-index: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: color 0.25s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--color-slate-gray);
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+      animation: panelFadeIn 0.38s var(--ease-smooth) forwards;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 32px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition:
+        transform 0.28s var(--ease-smooth),
+        border-color 0.28s var(--ease-smooth),
+        box-shadow 0.28s var(--ease-smooth);
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card--featured {
+      border: 1.5px solid var(--color-ice-blue);
+      box-shadow: 0 12px 34px rgba(167, 199, 231, 0.24);
+      background: linear-gradient(180deg, rgba(200, 223, 242, 0.14) 0%, var(--color-white) 34%);
+    }
+
+    .price-card__badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .price-card__title {
+      font-size: clamp(1.25rem, 2.5vw, 1.48rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .price-card__desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Tabel/Baris Harga Berjenjang (Anti-Stres Pack) */
+    .tier-list {
+      background-color: var(--color-mist);
+      border: 1px solid rgba(203, 210, 217, 0.7);
+      border-radius: var(--radius-md);
+      padding: 6px 16px;
+      margin-bottom: 10px;
+    }
+
+    .tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--color-light-gray);
+      font-size: 0.93rem;
+    }
+
+    .tier-row:last-child {
+      border-bottom: none;
+    }
+
+    .tier-label {
+      color: var(--color-slate-gray);
+      font-weight: 500;
+    }
+
+    .tier-price {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      color: var(--color-slate-gray);
+      white-space: nowrap;
+    }
+
+    /* Blok Harga Utama Full-Draft Pack */
+    .hero-price-box {
+      background-color: var(--color-mist);
+      border: 1px solid rgba(203, 210, 217, 0.7);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+
+    .hero-price-box__label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .hero-price-box__value {
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 3vw, 1.8rem);
+      font-weight: 800;
+      color: var(--color-slate-gray);
+    }
+
+    .hero-price-box__unit {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .price-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .price-subhead {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-slate-gray);
+      margin-bottom: 10px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.91rem;
+      color: var(--color-slate-gray);
+      line-height: 1.5;
+    }
+
+    .check-icon {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .check-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .benefit-box {
+      background-color: rgba(200, 223, 242, 0.25);
+      border: 1px solid rgba(167, 199, 231, 0.55);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .benefit-box .check-list {
+      margin-bottom: 0;
+    }
+
+    .benefit-box .check-icon {
+      background-color: var(--color-ice-blue);
+    }
+
+    /* Daftar Satuan (Formatting Choice / Flexible Choice) */
+    .alacarte-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .alacarte-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 2px;
+      border-bottom: 1px solid var(--color-light-gray);
+      font-size: 0.94rem;
+    }
+
+    .alacarte-row:last-child {
+      border-bottom: none;
+    }
+
+    .alacarte-name {
+      font-weight: 500;
+      color: var(--color-slate-gray);
+    }
+
+    .alacarte-price {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .price-card__foot {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Link Opsional Galeri Gambar Pricelist Asli */
+    .pricelist-gallery-trigger {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .text-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-slate-gray);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--color-light-gray);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .text-link-btn:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+    }
+
+    .text-link-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =========================================================
+       10. SECTION KALKULATOR ESTIMASI BIAYA (#kalkulator)
+       ========================================================= */
+    .calc-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .calc-form {
+      padding: clamp(22px, 4vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .calc-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      margin-bottom: 10px;
+    }
+
+    .calc-group-hint {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Radio Pills Pilihan Layanan */
+    .service-pills {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .pill-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--color-white);
+      cursor: pointer;
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .pill-option:hover {
+      border-color: var(--color-ice-blue);
+    }
+
+    .pill-option.is-selected {
+      border-color: var(--color-ice-blue);
+      background-color: rgba(200, 223, 242, 0.26);
+      box-shadow: 0 4px 14px rgba(167, 199, 231, 0.2);
+    }
+
+    .pill-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill-option__main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill-option__title {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+    }
+
+    .pill-option__meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .pill-radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--color-light-gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .pill-option.is-selected .pill-radio-dot {
+      border-color: var(--color-slate-gray);
+      background-color: var(--color-ice-blue);
+    }
+
+    .pill-option.is-selected .pill-radio-dot::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-slate-gray);
+    }
+
+    /* Checklist Formatting Choice & Sub-pilihan Flexible Choice */
+    .calc-conditional {
+      background-color: var(--color-mist);
+      border: 1px solid rgba(203, 210, 217, 0.72);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+      animation: panelFadeIn 0.28s var(--ease-smooth);
+    }
+
+    .calc-conditional.is-visible {
+      display: block;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--color-ice-blue);
+    }
+
+    .check-item.is-checked {
+      border-color: var(--color-ice-blue);
+      background-color: rgba(200, 223, 242, 0.25);
+    }
+
+    .check-item__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--color-slate-gray);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item__price {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--color-slate-gray);
+      white-space: nowrap;
+    }
+
+    .calc-tip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: rgba(200, 223, 242, 0.35);
+      border: 1px solid rgba(167, 199, 231, 0.65);
+      font-size: 0.8rem;
+      color: var(--color-slate-gray);
+      line-height: 1.5;
+      display: none;
+    }
+
+    .calc-tip.is-visible {
+      display: block;
+    }
+
+    /* Input Jumlah Halaman */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 240px;
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stepper-btn:hover {
+      background-color: var(--color-powder-blue);
+      border-color: var(--color-ice-blue);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--color-ice-blue);
+      box-shadow: 0 0 0 3px rgba(167, 199, 231, 0.3);
+    }
+
+    .field-input--center {
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    .optional-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* Speed Toggle */
+    .speed-pills {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .speed-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Output Box Estimasi Total */
+    .calc-summary {
+      background-color: rgba(200, 223, 242, 0.18);
+      border-top: 1px solid var(--border-soft);
+      padding: clamp(24px, 4vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .summary-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .summary-details {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(203, 210, 217, 0.55);
+    }
+
+    .summary-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .summary-row__label {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .summary-row__value {
+      font-weight: 600;
+      color: var(--color-slate-gray);
+      text-align: right;
+    }
+
+    .summary-total-box {
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-ice-blue);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: background-color 0.3s ease, transform 0.25s var(--ease-smooth);
+    }
+
+    .summary-total-box.is-updated {
+      background-color: rgba(200, 223, 242, 0.42);
+      transform: scale(1.015);
+    }
+
+    .summary-total-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .summary-total-amount {
+      font-family: var(--font-heading);
+      font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+      font-weight: 800;
+      color: var(--color-slate-gray);
+      line-height: 1.15;
+    }
+
+    .summary-total-sub {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .summary-assurance {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .summary-assurance svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       11. SECTION ALUR PEMESANAN (#alur)
+       Vertikal rapi di mobile, 4 kolom horizontal di desktop
+       ========================================================= */
+    .steps-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    /* Garis konektor tipis vertikal di mobile */
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 24px;
+      bottom: 24px;
+      width: 1px;
+      background-color: var(--color-light-gray);
+      z-index: 0;
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--color-ice-blue);
+      border: 4px solid var(--color-white);
+      box-shadow: 0 0 0 1px var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body {
+      padding-top: 4px;
+    }
+
+    .step-body h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       12. SECTION SYARAT & KETENTUAN (#snk)
+       ========================================================= */
+    .snk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .snk-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.28s var(--ease-smooth),
+        border-color 0.28s var(--ease-smooth),
+        box-shadow 0.28s var(--ease-smooth);
+    }
+
+    .snk-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .snk-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .snk-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .snk-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .snk-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .snk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.92rem;
+      color: var(--color-slate-gray);
+      margin-bottom: 12px;
+    }
+
+    .snk-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.55;
+    }
+
+    .snk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-ice-blue);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .snk-footnote {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(203, 210, 217, 0.6);
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       13. SECTION FAQ ACCORDION (#faq)
+       Transisi mulus menggunakan CSS grid-template-rows
+       ========================================================= */
+    .faq-list {
+      max-width: 780px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .faq-item:hover,
+    .faq-item.is-open {
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      line-height: 1.4;
+    }
+
+    .faq-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--color-mist);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-smooth), background-color 0.25s ease;
+    }
+
+    .faq-chevron svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+      background-color: var(--color-powder-blue);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-smooth);
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel__inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       14. FOOTER MINIMALIS
+       ========================================================= */
+    .site-footer {
+      background-color: var(--color-mist);
+      border-top: 1px solid var(--color-light-gray);
+      padding-block: 48px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 320px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-slate-gray);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      width: fit-content;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-slate-gray);
+      transform: translateX(2px);
+    }
+
+    .footer-social-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(203, 210, 217, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* =========================================================
+       15. FLOATING WHATSAPP BUTTON
+       ========================================================= */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px) scale(0.92);
+      transition:
+        opacity 0.3s var(--ease-smooth),
+        visibility 0.3s var(--ease-smooth),
+        transform 0.3s var(--ease-smooth);
+    }
+
+    .wa-float.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .wa-float__tooltip {
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+
+    .wa-float:hover .wa-float__tooltip,
+    .wa-float:focus-within .wa-float__tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .wa-float__btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      border: 1.5px solid var(--color-white);
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.22s ease, transform 0.22s var(--ease-smooth);
+    }
+
+    .wa-float__btn:hover {
+      background-color: var(--color-powder-blue);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .wa-float__btn:active {
+      transform: scale(0.95);
+    }
+
+    .wa-float__btn svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* =========================================================
+       16. LIGHTBOX MODAL GAMBAR PRICELIST ASLI
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background-color: rgba(82, 96, 109, 0.45);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.28s var(--ease-smooth);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px 0;
+    }
+
+    .modal-tab-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-tab-btn.is-active {
+      background-color: var(--color-ice-blue);
+      border-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 20px 22px;
+      overflow-y: auto;
+    }
+
+    .lightbox-stage {
+      background-color: var(--color-mist);
+      border: 1px dashed var(--color-light-gray);
+      border-radius: var(--radius-md);
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .lightbox-stage img {
+      max-height: 60vh;
+      width: auto;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lightbox-placeholder {
+      max-width: 380px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .lightbox-placeholder code {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--color-slate-gray);
+    }
+
+    /* Toast Notifikasi Halus untuk Placeholder Menu */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 1500;
+      background-color: var(--color-slate-gray);
+      color: var(--color-white);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-smooth), visibility 0.25s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================
+       17. ANIMASI REVEAL SAAT SCROLL (IntersectionObserver)
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.6s var(--ease-smooth),
+        transform 0.6s var(--ease-smooth);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       18. RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
+       ========================================================= */
+    @media (min-width: 520px) {
+      .brand-tagline-mini {
+        display: block;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        max-width: none;
+      }
+
+      .optional-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .checklist-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .speed-pills {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .service-pills {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+
+      .hero-ring {
+        display: block;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .snk-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* Alur Pemesanan berubah menjadi horizontal 4 kolom di tablet/desktop */
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .steps-grid::before {
+        left: 12.5%;
+        right: 12.5%;
+        top: 23px;
+        bottom: auto;
+        width: auto;
+        height: 1px;
+      }
+
+      .step-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .pricing-grid {
+        grid-template-columns: 1.12fr 1fr;
+        gap: 26px;
+      }
+
+      .calc-card {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+
+      .calc-summary {
+        border-top: none;
+        border-left: 1px solid var(--border-soft);
+      }
+    }
+
+    /* =========================================================
+       19. AKSESIBILITAS: PREFERS-REDUCED-MOTION
+       Mematikan animasi bagi pengguna yang sensitif terhadap gerak.
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- =========================================================
+       A. TOP SCROLL PROGRESS BAR
+       ========================================================= -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- =========================================================
+       HEADER STICKY & TOMBOL MENU Shumon
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="SHUMON REVISION — Beranda">
+        <span class="brand-logo-wrap" data-logo-wrap>
+          <!-- Simpan logo Anda di folder assets/logo.png -->
+          <img
+            src="assets/logo.png"
+            alt="Logo SHUMON REVISION"
+            class="brand-logo"
+            width="40"
+            height="40"
+          />
+          <!-- Fallback SVG minimalis bila file assets/logo.png belum tersedia -->
+          <span class="brand-logo-fallback" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12.5" cy="14" r="8.5"></circle>
+              <circle cx="10" cy="12.8" r="1.2"></circle>
+              <circle cx="15" cy="12.8" r="1.2"></circle>
+              <path d="M9.8 17c1.4 1.2 4 1.2 5.4 0"></path>
+              <path d="M20.5 7.5l4-2.5 1.5 2.4-4.5 11.6-3.2 2.2.2-3.8z"></path>
+            </svg>
+          </span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SHUMON REVISION</span>
+          <span class="brand-tagline-mini">Formatting • Revisi • Penyusunan Draf</span>
+        </span>
+      </a>
+
+      <!-- Tombol Shumon Menu -->
+      <button
+        type="button"
+        class="Shumon-btn"
+        id="ShumonBtn"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+      >
+        <span class="Shumon-line" aria-hidden="true"></span>
+        <span class="Shumon-line" aria-hidden="true"></span>
+        <span class="Shumon-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Overlay & Drawer Slide-in Menu Shumon -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+  <aside
+    class="drawer"
+    id="navDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu Navigasi"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <span class="drawer-title">Menu Navigasi</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu navigasi">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- EDIT MENU Shumon DI SINI
+         Daftar menu di bawah dirender otomatis dari konfigurasi SITE_CONFIG.navMenu
+         di bagian <script> paling bawah agar Anda cukup mengedit satu tempat saja. -->
+    <nav aria-label="Navigasi Utama">
+      <ul class="drawer-nav" id="drawerNavList"></ul>
+    </nav>
+
+    <div class="drawer-foot">
+      <a
+        href="https://wa.me/6281385503574"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary btn--block"
+        data-wa-quick
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Pesan via WhatsApp</span>
+      </a>
+      <p class="drawer-foot-note">Bayar di akhir via QRIS • Gratis revisi minor s.d. ACC</p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       KONTEN UTAMA
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- =======================================================
+         B. HERO SECTION (#hero)
+         ======================================================= -->
+    <section class="hero" id="hero">
+      <div class="hero-decor" aria-hidden="true">
+        <div class="hero-blob hero-blob--one"></div>
+        <div class="hero-blob hero-blob--two"></div>
+        <div class="hero-ring hero-ring--left"></div>
+        <div class="hero-ring hero-ring--right"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-badge reveal">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          Khusus Mahasiswa Farmasi &amp; PKPA
+        </span>
+
+        <h1 class="hero-title reveal" data-delay="60">
+          Rapi Formatnya, Tuntas Tugasnya.
+        </h1>
+
+        <p class="hero-pillars reveal" data-delay="110">
+          Formatting &bull; Revisi &bull; Penyusunan Draf
+        </p>
+
+        <p class="hero-subtitle reveal" data-delay="160">
+          Solusi perapian dokumen akademik dan penyusunan draf laporan wahana/stase
+          yang disesuaikan ketat dengan buku panduan resmi kampus.
+        </p>
+
+        <div class="hero-actions reveal" data-delay="220">
+          <a href="#pricelist" class="btn btn--primary">
+            <span>Lihat Pricelist</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+
+          <a
+            href="https://wa.me/6281385503574"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+            data-wa-quick
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Konsultasi WhatsApp</span>
+          </a>
+        </div>
+
+        <ul class="hero-highlights reveal" data-delay="280" aria-label="Keunggulan singkat">
+          <li class="hero-highlight-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <polyline points="9 15 11 17 15 13"></polyline>
+            </svg>
+            <span>Sesuai Pedoman Kampus</span>
+          </li>
+          <li class="hero-highlight-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 19v2"></path>
+            </svg>
+            <span>Bayar di Akhir via QRIS</span>
+          </li>
+          <li class="hero-highlight-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Gratis Revisi Minor s.d. ACC</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         C. SECTION KEUNGGULAN / MENGAPA SHUMON (#keunggulan)
+         ======================================================= -->
+    <section class="section section--mist" id="keunggulan">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Mengapa SHUMON REVISION</span>
+          <h2 class="section-title">Tenang Hadapi Deadline, Fokus ke Substansi</h2>
+          <p class="section-subtitle">
+            Dirancang khusus untuk kebutuhan laporan praktikum, laporan stase/wahana PKPA,
+            tugas khusus, hingga leaflet edukasi mahasiswa farmasi.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal" data-delay="0">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <line x1="9" y1="7" x2="16" y2="7"></line>
+                <line x1="9" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>Strict Pedoman Kampus</h3>
+              <p>Penulisan, margin, &amp; sitasi mengikuti buku panduan resmi.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal" data-delay="80">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Bersih Typo &amp; Sitasi Rapi</h3>
+              <p>Cek italic istilah asing/medis, bold, serta penomoran otomatis.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal" data-delay="160">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+                <polyline points="8 15 10 15"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3>Transparan &amp; Bayar di Akhir</h3>
+              <p>Pengerjaan selesai dulu, baru pembayaran praktis via QRIS.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal" data-delay="240">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Revisi Minor sampai ACC</h3>
+              <p>Bebas klaim perbaikan minor penulisan hingga ACC dosen/preseptor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         D. SECTION PRICELIST INTERAKTIF (#pricelist)
+         Isi harga dan daftar dirender dinamis dari SITE_CONFIG.
+         ======================================================= -->
+    <section class="section section--white" id="pricelist">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Pricelist Transparan</span>
+          <h2 class="section-title">Pilih Layanan Sesuai Kebutuhanmu</h2>
+          <p class="section-subtitle">
+            Tersedia paket perapian dokumen siap kumpul maupun pendampingan penyusunan draf
+            dari data mentah. Semua harga jelas di awal tanpa biaya tersembunyi.
+          </p>
+        </div>
+
+        <!-- Toggle Tab Interaktif dengan Indikator Sliding Halus -->
+        <div class="tabs-wrap reveal" data-delay="60">
+          <div class="tabs" role="tablist" aria-label="Kategori layanan SHUMON REVISION">
+            <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              id="tabBtnFormatting"
+              aria-selected="true"
+              aria-controls="panelFormatting"
+              data-tab="formatting"
+            >
+              Formatting Dokumen
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              id="tabBtnDraft"
+              aria-selected="false"
+              aria-controls="panelDraft"
+              data-tab="draft"
+            >
+              Penyusunan Draf
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL TAB 1: FORMATTING DOKUMEN -->
+        <div
+          class="tab-panel is-active"
+          id="panelFormatting"
+          role="tabpanel"
+          aria-labelledby="tabBtnFormatting"
+        >
+          <div class="pricing-grid">
+            <!-- Kartu Unggulan: Shumon Anti-Stres Pack -->
+            <article class="price-card price-card--featured reveal" data-delay="0">
+              <div class="price-card__badges">
+                <span class="badge">Best Deal</span>
+                <span class="badge badge--outline">Paling Diminati</span>
+              </div>
+              <h3 class="price-card__title">Shumon Anti-Stres Pack</h3>
+              <p class="price-card__desc">
+                Paket lengkap perapian dokumen Word (.docx) agar langsung siap kumpul dan sesuai panduan.
+              </p>
+
+              <!-- Diisi otomatis dari SITE_CONFIG.pricing.antiStresBrackets -->
+              <div class="tier-list" id="antiStresTiers" aria-label="Daftar harga berjenjang Shumon Anti-Stres Pack"></div>
+
+              <p class="price-note">
+                Lebih hemat dibanding ambil satuan (total 7 layanan satuan = Rp 100.000).
+              </p>
+
+              <p class="price-subhead">Apa saja yang didapat:</p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span>Daftar Isi, Gambar, Tabel, &amp; Lampiran (Otomatis).</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span>Atur halaman kombinasi Romawi &amp; Angka sesuai panduan.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span>Perapihan Margin, Spasi, Paragraf, &amp; Justify.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span>Cek tulisan <em>italic</em> (istilah asing/medis), <strong>bold</strong>, &amp; bersih typo.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span>Dipastikan strict sesuai buku panduan resmi kampus.</span>
+                </li>
+              </ul>
+
+              <div class="benefit-box">
+                <p class="price-subhead" style="margin-bottom: 8px;">Keuntungan:</p>
+                <ul class="check-list">
+                  <li>
+                    <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                    <span><strong>Gratis Revisi:</strong> Bebas klaim perbaikan minor penulisan sampai acc dosen/preseptor.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="price-card__foot">
+                <button type="button" class="btn btn--primary btn--block" data-select-service="anti-stres">
+                  Pilih Anti-Stres Pack
+                </button>
+              </div>
+            </article>
+
+            <!-- Kartu Satuan: Formatting Choice -->
+            <article class="price-card reveal" data-delay="100">
+              <div class="price-card__badges">
+                <span class="badge badge--soft">Menu Satuan</span>
+              </div>
+              <h3 class="price-card__title">Formatting Choice</h3>
+              <p class="price-card__desc">
+                Pilih bagian tertentu saja yang ingin dirapikan pada file dokumenmu.
+              </p>
+
+              <!-- Diisi otomatis dari SITE_CONFIG.pricing.formattingChoice -->
+              <ul class="alacarte-list" id="formattingChoiceList" aria-label="Daftar harga Formatting Choice"></ul>
+
+              <div class="price-card__foot">
+                <button type="button" class="btn btn--outline btn--block" data-select-service="formatting-choice">
+                  Pesan Formatting Satuan
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL TAB 2: PENYUSUNAN DRAF -->
+        <div
+          class="tab-panel"
+          id="panelDraft"
+          role="tabpanel"
+          aria-labelledby="tabBtnDraft"
+        >
+          <div class="pricing-grid">
+            <!-- Kartu Unggulan: Shumon Full-Draft Pack -->
+            <article class="price-card price-card--featured">
+              <div class="price-card__badges">
+                <span class="badge">Best Value</span>
+                <span class="badge badge--outline">*Slot Terbatas</span>
+              </div>
+              <h3 class="price-card__title">Shumon Full-Draft Pack</h3>
+              <p class="price-card__desc">
+                Pendampingan penyusunan draf laporan utuh dari data mentah hingga siap kumpul.
+              </p>
+
+              <div class="hero-price-box">
+                <div class="hero-price-box__label">All Wahana / Stase</div>
+                <div class="hero-price-box__value">
+                  <span id="fullDraftRateDisplay">Rp 5.000</span>
+                  <span class="hero-price-box__unit">/ Hal</span>
+                </div>
+              </div>
+
+              <p class="price-note">
+                Lebih hemat Rp 1.000/hal dibanding menu Isi per BAB.
+              </p>
+
+              <p class="price-subhead">Apa saja yang didapat:</p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span><strong>Penyusunan Lengkap dari 0:</strong> Olah data mentah menjadi laporan utuh.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span><strong>Basis Literatur &amp; Regulasi:</strong> Analisis didukung jurnal &amp; aturan kefarmasian terbaru.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span><strong>FREE Formatting Siap Kumpul:</strong> Otomatisasi daftar isi, penomoran Romawi-Angka, margin, italic/bold, &amp; bersih typo.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                  <span><strong>Strict Pedoman Kampus:</strong> Penulisan &amp; sitasi disesuaikan 100% dengan buku panduan resmi.</span>
+                </li>
+              </ul>
+
+              <div class="benefit-box">
+                <p class="price-subhead" style="margin-bottom: 8px;">Keuntungan:</p>
+                <ul class="check-list">
+                  <li>
+                    <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                    <span><strong>Gratis Revisi:</strong> Bebas klaim perbaikan minor penulisan sampai acc dosen/preseptor.</span>
+                  </li>
+                  <li>
+                    <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>
+                    <span><strong>FREE Konsultasi &amp; Pendampingan Portofolio</strong> selama masa stase PKPA berlangsung.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="price-card__foot">
+                <button type="button" class="btn btn--primary btn--block" data-select-service="full-draft">
+                  Cek Slot Full-Draft Pack
+                </button>
+              </div>
+            </article>
+
+            <!-- Kartu Satuan: Flexible Choice -->
+            <article class="price-card">
+              <div class="price-card__badges">
+                <span class="badge badge--soft">Menu Satuan</span>
+              </div>
+              <h3 class="price-card__title">Flexible Choice</h3>
+              <p class="price-card__desc">
+                Solusi terukur untuk BAB tertentu, tugas khusus wahana, atau media edukasi farmasi.
+              </p>
+
+              <!-- Diisi otomatis dari SITE_CONFIG.pricing.flexibleChoice -->
+              <ul class="alacarte-list" id="flexibleChoiceList" aria-label="Daftar harga Flexible Choice"></ul>
+
+              <div class="price-card__foot">
+                <button type="button" class="btn btn--outline btn--block" data-select-service="flexible-choice">
+                  Konsultasi Flexible Choice
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- OPSIONAL: TOMBOL LIHAT GAMBAR PRICELIST ASLI
+             Hapus blok div.pricelist-gallery-trigger ini jika tidak diperlukan,
+             atau atur daftar path gambar di SITE_CONFIG.pricelistGallery. -->
+        <div class="pricelist-gallery-trigger reveal" data-delay="100">
+          <button type="button" class="text-link-btn" id="openLightboxBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Lihat gambar pricelist asli</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         E. SECTION KALKULATOR ESTIMASI BIAYA & PESAN WA (#kalkulator)
+         ======================================================= -->
+    <section class="section section--mist" id="kalkulator">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Simulasi Instan</span>
+          <h2 class="section-title">Kalkulator Estimasi Biaya</h2>
+          <p class="section-subtitle">
+            Hitung perkiraan biaya secara otomatis, lalu kirim rincian pesananmu
+            langsung ke WhatsApp admin tanpa perlu mengetik ulang.
+          </p>
+        </div>
+
+        <div class="calc-card reveal" data-delay="80">
+          <!-- KOLOM KIRI: INPUT KALKULATOR -->
+          <form class="calc-form" id="calcForm" onsubmit="return false;" novalidate>
+            <!-- 1. Pilih Layanan -->
+            <div>
+              <div class="calc-group-label">
+                <span>1. Pilih Layanan</span>
+                <span class="calc-group-hint">Wajib pilih satu</span>
+              </div>
+              <div class="service-pills" role="radiogroup" aria-label="Pilih layanan">
+                <label class="pill-option is-selected" data-service-label="anti-stres">
+                  <input type="radio" name="serviceType" value="anti-stres" checked />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Shumon Anti-Stres Pack</span>
+                    <span class="pill-option__meta">Rp 600–800 / hal</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+
+                <label class="pill-option" data-service-label="formatting-choice">
+                  <input type="radio" name="serviceType" value="formatting-choice" />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Formatting Choice</span>
+                    <span class="pill-option__meta">Pilih item satuan</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+
+                <label class="pill-option" data-service-label="full-draft">
+                  <input type="radio" name="serviceType" value="full-draft" />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Shumon Full-Draft Pack</span>
+                    <span class="pill-option__meta">Rp 5.000 / hal &bull; *Slot Terbatas</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+
+                <label class="pill-option" data-service-label="flexible-choice">
+                  <input type="radio" name="serviceType" value="flexible-choice" />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Flexible Choice</span>
+                    <span class="pill-option__meta">Per BAB / Tugas Khusus / Leaflet</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2A. Checklist 7 Item Formatting Choice (kondisional) -->
+            <div class="calc-conditional" id="formattingChecklistWrap">
+              <div class="calc-group-label">
+                <span>Pilih Item Formatting Satuan</span>
+                <span class="calc-group-hint" id="checkedCountHint">0 dipilih</span>
+              </div>
+              <div class="checklist-grid" id="formattingChecklist"></div>
+              <p class="calc-tip" id="antiStresTip">
+                Tips hemat: Total pilihan satuanmu sudah cukup besar. Untuk dokumen hingga 100 halaman,
+                <strong>Shumon Anti-Stres Pack</strong> hanya Rp 800/hal (maks. Rp 80.000) dan sudah mencakup semuanya!
+              </p>
+            </div>
+
+            <!-- 2B. Sub-pilihan Flexible Choice (kondisional) -->
+            <div class="calc-conditional" id="flexibleOptionsWrap">
+              <div class="calc-group-label">
+                <span>Pilih Menu Flexible Choice</span>
+              </div>
+              <div class="checklist-grid" id="flexibleRadioList" role="radiogroup" aria-label="Pilihan menu Flexible Choice"></div>
+            </div>
+
+            <!-- 2C. Input Jumlah Halaman (aktif hanya untuk layanan per halaman) -->
+            <div class="calc-conditional is-visible" id="pageCountWrap">
+              <div class="calc-group-label">
+                <label for="pageCountInput">2. Jumlah Halaman</label>
+                <span class="calc-group-hint" id="activeBracketHint">Bracket &le; 100 hal</span>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="pageMinusBtn" aria-label="Kurangi halaman">&minus;</button>
+                <input
+                  type="number"
+                  id="pageCountInput"
+                  class="field-input field-input--center"
+                  min="1"
+                  max="1000"
+                  step="1"
+                  value="60"
+                  inputmode="numeric"
+                />
+                <button type="button" class="stepper-btn" id="pagePlusBtn" aria-label="Tambah halaman">+</button>
+              </div>
+            </div>
+
+            <!-- 3. Kecepatan Pengerjaan -->
+            <div>
+              <div class="calc-group-label">
+                <span>3. Kecepatan Pengerjaan</span>
+              </div>
+              <div class="speed-pills" role="radiogroup" aria-label="Pilih kecepatan pengerjaan">
+                <label class="pill-option is-selected" data-speed-label="standar">
+                  <input type="radio" name="speedType" value="standar" checked />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Standar (&plusmn;24 jam)</span>
+                    <span class="pill-option__meta">+Rp 0</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+
+                <label class="pill-option" data-speed-label="ekspres">
+                  <input type="radio" name="speedType" value="ekspres" />
+                  <span class="pill-option__main">
+                    <span class="pill-option__title">Ekspres (3–6 jam)</span>
+                    <span class="pill-option__meta">+Rp 10.000</span>
+                  </span>
+                  <span class="pill-radio-dot" aria-hidden="true"></span>
+                </label>
+              </div>
+              <p class="speed-note">
+                *Untuk layanan Penyusunan Draf / Tugas Khusus, estimasi waktu final dikonfirmasi sesuai slot &amp; kompleksitas.
+              </p>
+            </div>
+
+            <!-- 4. Informasi Tambahan (Opsional) -->
+            <div>
+              <div class="calc-group-label">
+                <span>4. Informasi Tambahan</span>
+                <span class="calc-group-hint">Opsional</span>
+              </div>
+              <div class="optional-grid">
+                <div>
+                  <label for="customerName" class="field-label">Nama / Panggilan</label>
+                  <input type="text" id="customerName" class="field-input" placeholder="Mis. Rina" autocomplete="given-name" />
+                </div>
+                <div>
+                  <label for="customerCampus" class="field-label">Kampus / Stase</label>
+                  <input type="text" id="customerCampus" class="field-input" placeholder="Mis. PKPA Rumah Sakit" />
+                </div>
+              </div>
+              <div style="margin-top: 12px;">
+                <label for="customerNote" class="field-label">Catatan Singkat</label>
+                <textarea
+                  id="customerNote"
+                  class="field-textarea"
+                  placeholder="Mis. Butuh sesuai panduan Universitas X"
+                ></textarea>
+              </div>
+            </div>
+          </form>
+
+          <!-- KOLOM KANAN: RINGKASAN & OUTPUT ESTIMASI -->
+          <div class="calc-summary">
+            <div class="summary-top">
+              <span class="summary-eyebrow">Ringkasan Estimasi</span>
+
+              <div class="summary-details">
+                <div class="summary-row">
+                  <span class="summary-row__label">Layanan</span>
+                  <span class="summary-row__value" id="summaryService">Shumon Anti-Stres Pack</span>
+                </div>
+                <div class="summary-row" id="summaryDetailRow">
+                  <span class="summary-row__label">Rincian</span>
+                  <span class="summary-row__value" id="summaryDetail">60 hal &times; Rp 800/hal</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-row__label">Kecepatan</span>
+                  <span class="summary-row__value" id="summarySpeed">Standar (&plusmn;24 jam)</span>
+                </div>
+              </div>
+
+              <div class="summary-total-box" id="summaryTotalBox" aria-live="polite">
+                <div class="summary-total-label">Estimasi Total Biaya</div>
+                <div class="summary-total-amount" id="summaryTotalAmount">Rp 48.000</div>
+                <p class="summary-total-sub" id="summaryTotalSub">
+                  Tarif otomatis Rp 800/hal (ketentuan &le; 100 halaman).
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <a
+                href="https://wa.me/6281385503574"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary btn--block"
+                id="waEstimateBtn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Kirim Estimasi ke WhatsApp</span>
+              </a>
+              <p class="summary-assurance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Belum perlu bayar sekarang — pembayaran via QRIS di akhir.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         F. SECTION ALUR PEMESANAN (#alur)
+         ======================================================= -->
+    <section class="section section--white" id="alur">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Cara Pemesanan</span>
+          <h2 class="section-title">4 Langkah Praktis Sampai Dokumen Siap Kumpul</h2>
+          <p class="section-subtitle">
+            Alur yang ringkas dan jelas, tanpa ribet—semua koordinasi langsung lewat WhatsApp.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item reveal" data-delay="0">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3>Kirim Dokumen &amp; Panduan</h3>
+              <p>Kirim file <code>.docx</code> atau brief/data mentah beserta buku panduan kampus via WA.</p>
+            </div>
+          </li>
+
+          <li class="step-item reveal" data-delay="90">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h3>Konfirmasi Estimasi &amp; Waktu</h3>
+              <p>Admin mengonfirmasi detail biaya, ketersediaan slot, serta target standar atau ekspres.</p>
+            </div>
+          </li>
+
+          <li class="step-item reveal" data-delay="180">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h3>Proses &amp; Preview Hasil</h3>
+              <p>Dokumen selesai dirapikan atau disusun, lalu hasilnya dikirim untuk kamu periksa terlebih dahulu.</p>
+            </div>
+          </li>
+
+          <li class="step-item reveal" data-delay="270">
+            <span class="step-number" aria-hidden="true">4</span>
+            <div class="step-body">
+              <h3>Bayar via QRIS &amp; Revisi Minor</h3>
+              <p>Pembayaran dilakukan di akhir setelah selesai, dilengkapi gratis revisi minor s.d. ACC.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         G. SECTION SYARAT & KETENTUAN (#snk)
+         ======================================================= -->
+    <section class="section section--mist" id="snk">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Syarat &amp; Ketentuan</span>
+          <h2 class="section-title">Ketentuan Singkat yang Jelas &amp; Adil</h2>
+          <p class="section-subtitle">
+            Supaya proses pengerjaan berjalan lancar dan hasilnya sesuai harapanmu.
+          </p>
+        </div>
+
+        <div class="snk-grid">
+          <article class="snk-card reveal" data-delay="0">
+            <div class="snk-card__head">
+              <span class="snk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Ketentuan Dokumen</h3>
+            </div>
+            <ul class="snk-list">
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span>Wajib mengirimkan dokumen dalam bentuk file Word (<strong>.docx</strong>) yang bisa diedit.</span>
+              </li>
+            </ul>
+            <p class="snk-footnote">
+              *Untuk layanan Penyusunan Draf dari nol / Leaflet, dapat dimulai dengan mengirim data mentah atau brief melalui WhatsApp.
+            </p>
+          </article>
+
+          <article class="snk-card reveal" data-delay="90">
+            <div class="snk-card__head">
+              <span class="snk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <h3>Waktu &amp; Estimasi Pengerjaan</h3>
+            </div>
+            <ul class="snk-list">
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span>Pengerjaan Standar: <strong>&plusmn; 24 jam</strong>.</span>
+              </li>
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span>Ekspres (3–6 jam): <strong>+Rp 10.000 (+10K)</strong>.</span>
+              </li>
+            </ul>
+            <p class="snk-footnote">
+              *Estimasi berlaku sesuai ketersediaan antrean; untuk Full-Draft Pack / Tugas Khusus akan dikonfirmasi saat pemesanan.
+            </p>
+          </article>
+
+          <article class="snk-card reveal" data-delay="180">
+            <div class="snk-card__head">
+              <span class="snk-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 19v2"></path>
+                </svg>
+              </span>
+              <h3>Pembayaran</h3>
+            </div>
+            <ul class="snk-list">
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span>Pembayaran dilakukan <strong>di akhir setelah pengerjaan selesai</strong>.</span>
+              </li>
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span>Pembayaran praktis via <strong>QRIS</strong>.</span>
+              </li>
+            </ul>
+            <p class="snk-footnote">
+              *Kode QRIS dikirim bersamaan dengan pratinjau hasil yang sudah selesai dikerjakan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         H. SECTION FAQ ACCORDION (#faq)
+         ======================================================= -->
+    <section class="section section--white" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+          <p class="section-subtitle">
+            Masih ada yang ingin dipastikan? Simak jawaban ringkas di bawah atau chat admin langsung.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal" data-delay="0">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-1">
+              <span>Apakah pembayaran benar-benar dilakukan di akhir?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-1" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Ya, benar. Pengerjaan dilakukan terlebih dahulu sampai selesai dan kamu menerima pratinjau hasilnya.
+                  Setelah semuanya sesuai, pembayaran dilakukan dengan praktis melalui QRIS.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" data-delay="60">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2">
+              <span>Apakah format pasti sesuai panduan kampus saya?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-2" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Ya, kami menyesuaikan margin, spasi, jenis huruf, penomoran Romawi-Angka, hingga gaya sitasi secara ketat.
+                  Cukup lampirkan buku panduan resmi kampus atau contoh format dari prodi saat melakukan pemesanan via WhatsApp.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" data-delay="120">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3">
+              <span>Apa maksud revisi minor gratis sampai ACC?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-3" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Artinya kamu bebas mengajukan perbaikan minor terkait kerapian format, salah ketik, spasi, italic istilah medis/asing,
+                  maupun penyesuaian kecil penulisan berdasarkan catatan dosen/preseptor tanpa biaya tambahan hingga ACC.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" data-delay="180">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4">
+              <span>Bagaimana jika file saya masih berantakan atau berupa data mentah?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-4" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Jika isi laporan sudah ada dalam file Word (.docx) dan hanya perlu dirapikan, pilih layanan <strong>Formatting</strong>.
+                  Namun apabila bahan masih berupa data mentah, catatan lapangan, atau brief awal, silakan pilih layanan <strong>Penyusunan Draf</strong>
+                  (<em>Shumon Full-Draft Pack</em> atau <em>Flexible Choice</em>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" data-delay="240">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-5">
+              <span>Apakah slot Shumon Full-Draft Pack selalu tersedia?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-5" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Slot kami batasi setiap periodenya agar kualitas kajian literatur, kerapian dokumen, dan pendampingan portofolio
+                  tetap maksimal. Kamu dapat langsung mengecek ketersediaan slot lewat tombol WhatsApp atau kalkulator di atas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       I. FOOTER MINIMALIS
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#hero" class="brand" aria-label="SHUMON REVISION">
+            <span class="brand-logo-wrap" data-logo-wrap>
+              <img
+                src="assets/logo.png"
+                alt="Logo SHUMON REVISION"
+                class="brand-logo"
+                width="40"
+                height="40"
+              />
+              <span class="brand-logo-fallback" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12.5" cy="14" r="8.5"></circle>
+                  <circle cx="10" cy="12.8" r="1.2"></circle>
+                  <circle cx="15" cy="12.8" r="1.2"></circle>
+                  <path d="M9.8 17c1.4 1.2 4 1.2 5.4 0"></path>
+                  <path d="M20.5 7.5l4-2.5 1.5 2.4-4.5 11.6-3.2 2.2.2-3.8z"></path>
+                </svg>
+              </span>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">SHUMON REVISION</span>
+              <span class="brand-tagline-mini" style="display:block;">Rapi Formatnya, Tuntas Tugasnya.</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Layanan perapian dokumen dan pendampingan penyusunan draf akademik profesional
+            khusus mahasiswa farmasi &amp; PKPA.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigasi Cepat</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#keunggulan">Mengapa SHUMON</a></li>
+            <li><a href="#pricelist">Pricelist</a></li>
+            <li><a href="#kalkulator">Estimasi Biaya</a></li>
+            <li><a href="#snk">Syarat &amp; Ketentuan</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Kontak &amp; Sosial Media</h3>
+          <a
+            href="https://wa.me/6281385503574"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--soft btn--sm"
+            data-wa-quick
+            style="margin-bottom: 14px;"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span id="footerWaDisplay">+62 813-8550-3574</span>
+          </a>
+
+          <!-- EDIT LINK SOSIAL MEDIA DI SITE_CONFIG.socials PADA BAGIAN <script> -->
+          <ul class="footer-links" id="footerSocialLinks"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> SHUMON REVISION. Seluruh hak cipta dilindungi.</p>
+        <p>Formatting &bull; Revisi &bull; Penyusunan Draf</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       J. FLOATING WHATSAPP BUTTON (MUNCUl SETELAH HERO)
+       ========================================================= -->
+  <div class="wa-float" id="waFloat">
+    <span class="wa-float__tooltip" aria-hidden="true">Chat Admin</span>
+    <a
+      href="https://wa.me/6281385503574"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="wa-float__btn"
+      data-wa-quick
+      aria-label="Chat Admin SHUMON REVISION via WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       MODAL LIGHTBOX GAMBAR PRICELIST ASLI
+       Path file mudah diubah pada SITE_CONFIG.pricelistGallery
+       ========================================================= -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Gambar Pricelist Asli</h3>
+        <button type="button" class="drawer-close" id="closeLightboxBtn" aria-label="Tutup pratinjau pricelist">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-tabs" id="lightboxTabs" role="tablist" aria-label="Pilih gambar pricelist"></div>
+      <div class="modal-body">
+        <div class="lightbox-stage" id="lightboxStage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT MURNI (VANILLA JS)
+       Seluruh pengaturan harga, kontak WA, menu Shumon & sosial media
+       dikumpulkan di satu blok SITE_CONFIG agar sangat mudah diedit.
+       ========================================================= -->
+  <script>
+    'use strict';
+
+    /* =========================================================
+       KONFIGURASI UTAMA WEBSITE — CUKUP EDIT BLOK INI SAJA
+       ========================================================= */
+    const SITE_CONFIG = {
+      brandName: 'SHUMON REVISION',
+      slogan: 'Rapi Formatnya, Tuntas Tugasnya.',
+      whatsappNumber: '6281385503574', // Format internasional tanpa tanda + atau spasi
+      whatsappDisplay: '+62 813-8550-3574',
+      defaultWaGreeting:
+        'Halo Admin SHUMON REVISION, saya ingin berkonsultasi mengenai layanan perapian dokumen / penyusunan draf farmasi & PKPA.',
+
+      /* ---------------------------------------------------------
+         MENU Shumon (Mudah Diedit)
+         - Untuk membuka tab pricelist tertentu, tambahkan tab: 'formatting' atau 'draft'.
+         - Untuk placeholder, ganti label, href, dan ubah placeholder: false.
+         - Jika link ke situs luar (Instagram/Portofolio), tambahkan external: true.
+         --------------------------------------------------------- */
+      navMenu: [
+        { label: 'Beranda', href: '#hero' },
+        { label: 'Layanan Formatting', href: '#pricelist', tab: 'formatting' },
+        { label: 'Layanan Penyusunan Draf', href: '#pricelist', tab: 'draft' },
+        { label: 'Estimasi Biaya', href: '#kalkulator' },
+        { label: 'Syarat & Ketentuan', href: '#snk' },
+        { label: 'FAQ', href: '#faq' },
+        { label: '[Placeholder Menu 1 — Edit Nama]', href: '#placeholder-1', placeholder: true },
+        { label: '[Placeholder Menu 2 — Edit Nama]', href: '#placeholder-2', placeholder: true },
+        { label: '[Placeholder Akun Instagram / Portofolio — Edit Link]', href: '#placeholder-3', placeholder: true }
+      ],
+
+      /* ---------------------------------------------------------
+         LINK SOSIAL MEDIA FOOTER (Placeholder Mudah Diedit)
+         Ganti href dengan URL akun asli Anda, mis: "https://instagram.com/shumonrevision"
+         --------------------------------------------------------- */
+      socials: [
+        { label: '[Placeholder Instagram — Edit Link]', href: '#placeholder-ig', placeholder: true },
+        { label: '[Placeholder Portofolio — Edit Link]', href: '#placeholder-portofolio', placeholder: true }
+      ],
+
+      /* ---------------------------------------------------------
+         GAMBAR PRICELIST ASLI (Untuk Modal Lightbox)
+         Taruh file gambar asli di folder assets/ atau hapus entri yang tidak dipakai.
+         --------------------------------------------------------- */
+      pricelistGallery: [
+        { label: 'Anti-Stres Pack', src: 'assets/pricelist-anti-stres.jpg' },
+        { label: 'Formatting Choice', src: 'assets/pricelist-formatting-choice.jpg' },
+        { label: 'Full-Draft Pack', src: 'assets/pricelist-full-draft.jpg' },
+        { label: 'Flexible Choice', src: 'assets/pricelist-flexible-choice.jpg' }
+      ],
+
+      /* ---------------------------------------------------------
+         KECEPATAN PENGERJAAN
+         --------------------------------------------------------- */
+      speeds: {
+        standar: { label: 'Standar (±24 jam)', extra: 0 },
+        ekspres: { label: 'Ekspres (3–6 jam)', extra: 10000 }
+      },
+
+      /* ---------------------------------------------------------
+         DAFTAR HARGA LENGKAP
+         Setiap perubahan angka di sini otomatis memperbarui Pricelist & Kalkulator.
+         --------------------------------------------------------- */
+      pricing: {
+        // Shumon Anti-Stres Pack (berjenjang per halaman)
+        antiStresBrackets: [
+          { min: 1, max: 100, rate: 800, label: '≤ 100 Halaman' },
+          { min: 101, max: 150, rate: 700, label: '101 – 150 Halaman' },
+          { min: 151, max: Infinity, rate: 600, label: '≥ 151 Halaman' }
+        ],
+
+        // 7 Item Satuan Formatting Choice
+        formattingChoice: [
+          { id: 'daftar-isi', name: 'Daftar Isi', price: 15000 },
+          { id: 'daftar-gambar', name: 'Daftar Gambar', price: 15000 },
+          { id: 'daftar-tabel', name: 'Daftar Tabel', price: 15000 },
+          { id: 'daftar-lampiran', name: 'Daftar Lampiran', price: 10000 },
+          { id: 'daftar-pustaka', name: 'Daftar Pustaka', price: 10000 },
+          { id: 'penomoran-halaman', name: 'Penomoran Halaman', price: 20000 },
+          { id: 'perbaiki-margin', name: 'Perbaiki Margin', price: 15000 }
+        ],
+
+        // Shumon Full-Draft Pack (All Wahana/Stase)
+        fullDraftRatePerPage: 5000,
+
+        // Flexible Choice (Penyusunan Draf Satuan)
+        flexibleChoice: [
+          { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
+          { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
+          { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
+          { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
+        ]
+      }
+    };
+
+    /* =========================================================
+       UTILITAS UMUM
+       ========================================================= */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatRupiah(amount) {
+      const safeAmount = Number.isFinite(amount) ? Math.round(amount) : 0;
+      return 'Rp ' + safeAmount.toLocaleString('id-ID');
+    }
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('toastNotice');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('is-show');
+      }, 3000);
+    }
+
+    /* =========================================================
+       1. LOGO LOADER DENGAN FALLBACK ELEGAN
+       Menghindari tampilan ikon gambar rusak sebelum assets/logo.png tersedia.
+       ========================================================= */
+    function initBrandLogos() {
+      const wraps = document.querySelectorAll('[data-logo-wrap]');
+      wraps.forEach((wrap) => {
+        const img = wrap.querySelector('.brand-logo');
+        if (!img) return;
+
+        const markLoaded = () => {
+          img.classList.add('is-loaded');
+          wrap.classList.add('has-image');
+        };
+
+        const markFailed = () => {
+          img.classList.remove('is-loaded');
+          wrap.classList.remove('has-image');
+        };
+
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', markFailed);
+
+        // Cek apabila gambar sudah selesai di-cache oleh browser
+        if (img.complete) {
+          if (img.naturalWidth > 0) {
+            markLoaded();
+          } else {
+            markFailed();
+          }
+        }
+      });
+    }
+
+    /* =========================================================
+       2. RENDER KONTEN DINAMIS DARI SITE_CONFIG
+       (Menu Shumon, Pricelist, Sosial Media, Kontak WA, Tahun)
+       ========================================================= */
+    function renderStaticConfig() {
+      // Tahun dinamis di footer
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Nomor WA tampilan di footer & link sapaan cepat
+      const footerWa = document.getElementById('footerWaDisplay');
+      if (footerWa) footerWa.textContent = SITE_CONFIG.whatsappDisplay;
+
+      const quickWaUrl = buildWhatsAppUrl(SITE_CONFIG.defaultWaGreeting);
+      document.querySelectorAll('[data-wa-quick]').forEach((el) => {
+        el.setAttribute('href', quickWaUrl);
+      });
+
+      // Menu Shumon
+      const drawerNavList = document.getElementById('drawerNavList');
+      if (drawerNavList) {
+        drawerNavList.innerHTML = '';
+        SITE_CONFIG.navMenu.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.style.transitionDelay = `${index * 32}ms`;
+
+          const a = document.createElement('a');
+          a.href = item.href;
+          a.className = 'drawer-link' + (item.placeholder ? ' is-placeholder' : '');
+          if (item.tab) a.dataset.openTab = item.tab;
+          if (item.placeholder) a.dataset.placeholderLink = 'true';
+          if (item.external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+
+          const span = document.createElement('span');
+          span.textContent = item.label;
+
+          a.appendChild(span);
+          a.insertAdjacentHTML(
+            'beforeend',
+            '<svg class="drawer-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>'
+          );
+
+          li.appendChild(a);
+          drawerNavList.appendChild(li);
+        });
+      }
+
+      // Link Sosial Media di Footer
+      const socialList = document.getElementById('footerSocialLinks');
+      if (socialList) {
+        socialList.innerHTML = '';
+        SITE_CONFIG.socials.forEach((soc) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = soc.href;
+          a.textContent = soc.label;
+          if (soc.placeholder) a.dataset.placeholderLink = 'true';
+          if (soc.external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          li.appendChild(a);
+          socialList.appendChild(li);
+        });
+      }
+
+      // Render Baris Harga Anti-Stres Pack
+      const antiStresContainer = document.getElementById('antiStresTiers');
+      if (antiStresContainer) {
+        antiStresContainer.innerHTML = '';
+        SITE_CONFIG.pricing.antiStresBrackets.forEach((tier) => {
+          const row = document.createElement('div');
+          row.className = 'tier-row';
+          row.innerHTML = `
+            <span class="tier-label">${tier.label}</span>
+            <span class="tier-price">${formatRupiah(tier.rate)} / Hal</span>
+          `;
+          antiStresContainer.appendChild(row);
+        });
+      }
+
+      // Render Kartu Formatting Choice
+      const formattingList = document.getElementById('formattingChoiceList');
+      if (formattingList) {
+        formattingList.innerHTML = '';
+        SITE_CONFIG.pricing.formattingChoice.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'alacarte-row';
+          li.innerHTML = `
+            <span class="alacarte-name">${item.name}</span>
+            <span class="alacarte-price">${formatRupiah(item.price)}</span>
+          `;
+          formattingList.appendChild(li);
+        });
+      }
+
+      // Render Tarif Full-Draft Pack
+      const fullDraftRateDisplay = document.getElementById('fullDraftRateDisplay');
+      if (fullDraftRateDisplay) {
+        fullDraftRateDisplay.textContent = formatRupiah(SITE_CONFIG.pricing.fullDraftRatePerPage);
+      }
+
+      // Render Kartu Flexible Choice
+      const flexibleList = document.getElementById('flexibleChoiceList');
+      if (flexibleList) {
+        flexibleList.innerHTML = '';
+        SITE_CONFIG.pricing.flexibleChoice.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'alacarte-row';
+          li.innerHTML = `
+            <span class="alacarte-name">${item.name}</span>
+            <span class="alacarte-price">${item.display}</span>
+          `;
+          flexibleList.appendChild(li);
+        });
+      }
+    }
+
+    /* =========================================================
+       3. SCROLL PROGRESS BAR, STICKY HEADER & FLOATING WA
+       ========================================================= */
+    function initScrollEffects() {
+      const progressBar = document.getElementById('scrollProgressBar');
+      const header = document.getElementById('siteHeader');
+      const waFloat = document.getElementById('waFloat');
+      const hero = document.getElementById('hero');
+
+      let ticking = false;
+
+      const updateOnScroll = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        if (progressBar) {
+          progressBar.style.width = `${progress.toFixed(2)}%`;
+        }
+
+        if (header) {
+          header.classList.toggle('is-scrolled', scrollTop > 16);
+        }
+
+        if (waFloat && hero) {
+          const heroTrigger = Math.max(220, hero.offsetHeight - 120);
+          waFloat.classList.toggle('is-visible', scrollTop > heroTrigger);
+        }
+
+        ticking = false;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateOnScroll);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateOnScroll, { passive: true });
+      updateOnScroll();
+    }
+
+    /* =========================================================
+       4. DRAWER MENU Shumon
+       Tutup via tombol X, overlay luar, klik tautan, atau Escape.
+       ========================================================= */
+    function initDrawer() {
+      const ShumonBtn = document.getElementById('ShumonBtn');
+      const drawer = document.getElementById('navDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const closeBtn = document.getElementById('drawerClose');
+
+      if (!ShumonBtn || !drawer || !overlay || !closeBtn) return;
+
+      const setOpen = (isOpen) => {
+        ShumonBtn.classList.toggle('is-active', isOpen);
+        ShumonBtn.setAttribute('aria-expanded', String(isOpen));
+        ShumonBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+
+        drawer.classList.toggle('is-open', isOpen);
+        drawer.setAttribute('aria-hidden', String(!isOpen));
+
+        overlay.classList.toggle('is-open', isOpen);
+        overlay.setAttribute('aria-hidden', String(!isOpen));
+
+        document.body.classList.toggle('drawer-open', isOpen);
+
+        if (isOpen) {
+          closeBtn.focus({ preventScroll: true });
+        } else {
+          ShumonBtn.focus({ preventScroll: true });
+        }
+      };
+
+      ShumonBtn.addEventListener('click', () => {
+        const isCurrentlyOpen = drawer.classList.contains('is-open');
+        setOpen(!isCurrentlyOpen);
+      });
+
+      closeBtn.addEventListener('click', () => setOpen(false));
+      overlay.addEventListener('click', () => setOpen(false));
+
+      drawer.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+        if (!link) return;
+
+        if (link.dataset.openTab && typeof window.__switchPricelistTab === 'function') {
+          window.__switchPricelistTab(link.dataset.openTab);
+        }
+
+        if (link.dataset.placeholderLink === 'true') {
+          event.preventDefault();
+          setOpen(false);
+          showToast('Menu placeholder — edit nama & link pada SITE_CONFIG.navMenu di index.html.');
+          return;
+        }
+
+        setOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+
+      // Delegasi placeholder link di footer
+      document.addEventListener('click', (event) => {
+        const el = event.target.closest('[data-placeholder-link="true"]');
+        if (el && !drawer.contains(el)) {
+          event.preventDefault();
+          showToast('Link sosial media placeholder — edit pada SITE_CONFIG.socials di index.html.');
+        }
+      });
+    }
+
+    /* =========================================================
+       5. TAB PRICELIST INTERAKTIF + SLIDING INDICATOR
+       ========================================================= */
+    function initPricelistTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const indicator = document.getElementById('tabIndicator');
+      const panelFormatting = document.getElementById('panelFormatting');
+      const panelDraft = document.getElementById('panelDraft');
+
+      if (!tabButtons.length || !indicator || !panelFormatting || !panelDraft) return;
+
+      const moveIndicator = (activeBtn) => {
+        if (!activeBtn) return;
+        indicator.style.width = `${activeBtn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
+      };
+
+      const switchTab = (tabName) => {
+        const targetTab = tabName === 'draft' ? 'draft' : 'formatting';
+
+        tabButtons.forEach((btn) => {
+          const isActive = btn.dataset.tab === targetTab;
+          btn.setAttribute('aria-selected', String(isActive));
+          if (isActive) moveIndicator(btn);
+        });
+
+        const showFormatting = targetTab === 'formatting';
+        panelFormatting.classList.toggle('is-active', showFormatting);
+        panelDraft.classList.toggle('is-active', !showFormatting);
+
+        // Pastikan elemen .reveal di dalam tab yang baru aktif langsung terlihat
+        const activePanel = showFormatting ? panelFormatting : panelDraft;
+        activePanel.querySelectorAll('.reveal').forEach((el) => {
+          el.classList.add('is-visible');
+        });
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      const recalcIndicator = () => {
+        const activeBtn = document.querySelector('.tab-btn[aria-selected="true"]');
+        if (activeBtn) moveIndicator(activeBtn);
+      };
+
+      window.addEventListener('resize', recalcIndicator, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(recalcIndicator);
+      }
+
+      // Posisi awal
+      switchTab('formatting');
+      requestAnimationFrame(recalcIndicator);
+
+      // Ekspos agar menu Shumon bisa langsung membuka tab yang sesuai
+      window.__switchPricelistTab = switchTab;
+    }
+
+    /* =========================================================
+       6. KALKULATOR ESTIMASI BIAYA & INTEGRASI WHATSAPP
+       ========================================================= */
+    function initCalculator() {
+      const form = document.getElementById('calcForm');
+      if (!form) return;
+
+      const formattingChecklist = document.getElementById('formattingChecklist');
+      const flexibleRadioList = document.getElementById('flexibleRadioList');
+
+      const formattingChecklistWrap = document.getElementById('formattingChecklistWrap');
+      const flexibleOptionsWrap = document.getElementById('flexibleOptionsWrap');
+      const pageCountWrap = document.getElementById('pageCountWrap');
+
+      const pageCountInput = document.getElementById('pageCountInput');
+      const pageMinusBtn = document.getElementById('pageMinusBtn');
+      const pagePlusBtn = document.getElementById('pagePlusBtn');
+      const activeBracketHint = document.getElementById('activeBracketHint');
+      const checkedCountHint = document.getElementById('checkedCountHint');
+      const antiStresTip = document.getElementById('antiStresTip');
+
+      const customerNameInput = document.getElementById('customerName');
+      const customerCampusInput = document.getElementById('customerCampus');
+      const customerNoteInput = document.getElementById('customerNote');
+
+      const summaryService = document.getElementById('summaryService');
+      const summaryDetailRow = document.getElementById('summaryDetailRow');
+      const summaryDetail = document.getElementById('summaryDetail');
+      const summarySpeed = document.getElementById('summarySpeed');
+      const summaryTotalBox = document.getElementById('summaryTotalBox');
+      const summaryTotalAmount = document.getElementById('summaryTotalAmount');
+      const summaryTotalSub = document.getElementById('summaryTotalSub');
+      const waEstimateBtn = document.getElementById('waEstimateBtn');
+
+      // Render Checklist 7 Item Formatting Choice
+      formattingChecklist.innerHTML = '';
+      SITE_CONFIG.pricing.formattingChoice.forEach((item, idx) => {
+        const label = document.createElement('label');
+        label.className = 'check-item' + (idx === 0 || idx === 5 ? ' is-checked' : '');
+        const isDefaultChecked = idx === 0 || idx === 5; // Contoh awal: Daftar Isi & Penomoran Halaman
+        label.innerHTML = `
+          <span class="check-item__left">
+            <input type="checkbox" name="formattingItems" value="${item.id}" ${isDefaultChecked ? 'checked' : ''} />
+            <span>${item.name}</span>
+          </span>
+          <span class="check-item__price">${formatRupiah(item.price)}</span>
+        `;
+        formattingChecklist.appendChild(label);
+      });
+
+      // Render Radio Sub-pilihan Flexible Choice
+      flexibleRadioList.innerHTML = '';
+      SITE_CONFIG.pricing.flexibleChoice.forEach((item, idx) => {
+        const label = document.createElement('label');
+        label.className = 'check-item' + (idx === 0 ? ' is-checked' : '');
+        label.innerHTML = `
+          <span class="check-item__left">
+            <input type="radio" name="flexibleOption" value="${item.id}" ${idx === 0 ? 'checked' : ''} />
+            <span>${item.name}</span>
+          </span>
+          <span class="check-item__price">${item.display}</span>
+        `;
+        flexibleRadioList.appendChild(label);
+      });
+
+      let lastRenderedAmount = null;
+      let animFrameId = null;
+
+      function animateTotalNumber(targetValue) {
+        if (prefersReducedMotion || lastRenderedAmount === null || lastRenderedAmount === targetValue) {
+          summaryTotalAmount.textContent = formatRupiah(targetValue);
+          lastRenderedAmount = targetValue;
+          return;
+        }
+
+        const startValue = lastRenderedAmount;
+        const duration = 260;
+        const startTime = performance.now();
+
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          // Ease-out cubic
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = startValue + (targetValue - startValue) * eased;
+          summaryTotalAmount.textContent = formatRupiah(current);
+
+          if (t < 1) {
+            animFrameId = requestAnimationFrame(step);
+          } else {
+            lastRenderedAmount = targetValue;
+            animFrameId = null;
+          }
+        };
+
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      let pulseTimer = null;
+      function pulseSummaryBox() {
+        if (prefersReducedMotion) return;
+        summaryTotalBox.classList.remove('is-updated');
+        void summaryTotalBox.offsetWidth; // trigger reflow ringan
+        summaryTotalBox.classList.add('is-updated');
+        clearTimeout(pulseTimer);
+        pulseTimer = setTimeout(() => {
+          summaryTotalBox.classList.remove('is-updated');
+        }, 280);
+      }
+
+      function getSanitizedPages() {
+        const parsed = parseInt(pageCountInput.value, 10);
+        if (!Number.isFinite(parsed) || parsed < 1) return 1;
+        return Math.min(1000, parsed);
+      }
+
+      function findAntiStresBracket(pages) {
+        return (
+          SITE_CONFIG.pricing.antiStresBrackets.find(
+            (b) => pages >= b.min && pages <= b.max
+          ) || SITE_CONFIG.pricing.antiStresBrackets[0]
+        );
+      }
+
+      function calculateAndRender(shouldPulse = true) {
+        const serviceType = (form.querySelector('input[name="serviceType"]:checked') || {}).value || 'anti-stres';
+        const speedKey = (form.querySelector('input[name="speedType"]:checked') || {}).value || 'standar';
+        const speedObj = SITE_CONFIG.speeds[speedKey] || SITE_CONFIG.speeds.standar;
+        const pages = getSanitizedPages();
+
+        // Highlight radio pill aktif
+        form.querySelectorAll('[data-service-label]').forEach((el) => {
+          el.classList.toggle('is-selected', el.dataset.serviceLabel === serviceType);
+        });
+        form.querySelectorAll('[data-speed-label]').forEach((el) => {
+          el.classList.toggle('is-selected', el.dataset.speedLabel === speedKey);
+        });
+
+        // Tampilkan blok kondisional sesuai layanan
+        const showFormattingChecklist = serviceType === 'formatting-choice';
+        const showFlexibleOptions = serviceType === 'flexible-choice';
+        formattingChecklistWrap.classList.toggle('is-visible', showFormattingChecklist);
+        flexibleOptionsWrap.classList.toggle('is-visible', showFlexibleOptions);
+
+        const selectedFlexId =
+          (form.querySelector('input[name="flexibleOption"]:checked') || {}).value || 'isi-per-bab';
+        const selectedFlexObj =
+          SITE_CONFIG.pricing.flexibleChoice.find((f) => f.id === selectedFlexId) ||
+          SITE_CONFIG.pricing.flexibleChoice[0];
+
+        // Sinkron highlight checkbox & radio sub-item
+        formattingChecklist.querySelectorAll('.check-item').forEach((lbl) => {
+          const cb = lbl.querySelector('input');
+          lbl.classList.toggle('is-checked', cb.checked);
+        });
+        flexibleRadioList.querySelectorAll('.check-item').forEach((lbl) => {
+          const rb = lbl.querySelector('input');
+          lbl.classList.toggle('is-checked', rb.checked);
+        });
+
+        // Aktifkan input halaman hanya untuk layanan per halaman
+        const needsPageInput =
+          serviceType === 'anti-stres' ||
+          serviceType === 'full-draft' ||
+          (serviceType === 'flexible-choice' && selectedFlexObj.type === 'per-page');
+        pageCountWrap.classList.toggle('is-visible', needsPageInput);
+
+        // Variabel output
+        let serviceLabel = '';
+        let detailText = '';
+        let pageInfoForWa = '';
+        let estimateTextForWa = '';
+        let subText = '';
+
+        if (serviceType === 'anti-stres') {
+          const bracket = findAntiStresBracket(pages);
+          const subtotal = pages * bracket.rate;
+          const total = subtotal + speedObj.extra;
+
+          serviceLabel = 'Shumon Anti-Stres Pack';
+          detailText = `${pages} hal × ${formatRupiah(bracket.rate)}/hal`;
+          activeBracketHint.textContent = `Bracket ${bracket.label}`;
+          pageInfoForWa = `${pages} halaman (${bracket.label})`;
+          estimateTextForWa = formatRupiah(total);
+          subText = `Tarif otomatis ${formatRupiah(bracket.rate)}/hal (${bracket.label})` +
+            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+
+          animateTotalNumber(total);
+        } else if (serviceType === 'formatting-choice') {
+          const checkedBoxes = Array.from(form.querySelectorAll('input[name="formattingItems"]:checked'));
+          const checkedItems = checkedBoxes
+            .map((cb) => SITE_CONFIG.pricing.formattingChoice.find((it) => it.id === cb.value))
+            .filter(Boolean);
+
+          const subtotal = checkedItems.reduce((sum, it) => sum + it.price, 0);
+          const total = checkedItems.length > 0 ? subtotal + speedObj.extra : 0;
+
+          checkedCountHint.textContent = `${checkedItems.length} dipilih`;
+          antiStresTip.classList.toggle('is-visible', subtotal >= 80000);
+
+          serviceLabel = 'Formatting Choice';
+          if (checkedItems.length > 0) {
+            detailText = checkedItems.map((it) => it.name).join(', ');
+            estimateTextForWa = formatRupiah(total);
+            subText = `${checkedItems.length} item satuan dipilih` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+          } else {
+            detailText = 'Belum ada item dipilih';
+            estimateTextForWa = 'Belum dipilih (konsultasi item via WA)';
+            subText = 'Pilih minimal 1 item layanan formatting di atas.';
+          }
+
+          animateTotalNumber(total);
+        } else if (serviceType === 'full-draft') {
+          const rate = SITE_CONFIG.pricing.fullDraftRatePerPage;
+          const subtotal = pages * rate;
+          const total = subtotal + speedObj.extra;
+
+          serviceLabel = 'Shumon Full-Draft Pack (*Slot Terbatas)';
+          detailText = `${pages} hal × ${formatRupiah(rate)}/hal`;
+          activeBracketHint.textContent = `${formatRupiah(rate)} / hal (All Wahana/Stase)`;
+          pageInfoForWa = `${pages} halaman`;
+          estimateTextForWa = formatRupiah(total);
+          subText = `Termasuk FREE formatting siap kumpul & konsultasi portofolio` +
+            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+
+          animateTotalNumber(total);
+        } else if (serviceType === 'flexible-choice') {
+          serviceLabel = `Flexible Choice — ${selectedFlexObj.name}`;
+
+          if (selectedFlexObj.type === 'per-page') {
+            const subtotal = pages * selectedFlexObj.rate;
+            const total = subtotal + speedObj.extra;
+
+            detailText = `${pages} hal × ${formatRupiah(selectedFlexObj.rate)}/hal`;
+            activeBracketHint.textContent = `${formatRupiah(selectedFlexObj.rate)} / hal`;
+            pageInfoForWa = `${pages} halaman`;
+            estimateTextForWa = formatRupiah(total);
+            subText = `Tarif menu Isi per BAB ${formatRupiah(selectedFlexObj.rate)}/hal` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+
+            animateTotalNumber(total);
+          } else if (selectedFlexObj.type === 'range') {
+            const minTotal = selectedFlexObj.min + speedObj.extra;
+            const maxTotal = selectedFlexObj.max + speedObj.extra;
+            const rangeDisplay = `${formatRupiah(minTotal)} – ${formatRupiah(maxTotal)}`;
+
+            detailText = 'Menyesuaikan tingkat kompleksitas tugas';
+            estimateTextForWa = rangeDisplay;
+            subText = 'Estimasi final dikonfirmasi admin setelah melihat brief/panduan' +
+              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)}).` : '.');
+
+            if (animFrameId) {
+              cancelAnimationFrame(animFrameId);
+              animFrameId = null;
+            }
+            summaryTotalAmount.textContent = rangeDisplay;
+            lastRenderedAmount = null;
+          } else {
+            const total = selectedFlexObj.price + speedObj.extra;
+
+            detailText = 'Harga tetap per paket media';
+            estimateTextForWa = formatRupiah(total);
+            subText = `Paket ${selectedFlexObj.name}` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+
+            animateTotalNumber(total);
+          }
+        }
+
+        // Render teks ringkasan
+        summaryService.textContent = serviceLabel;
+        summaryDetail.textContent = detailText;
+        summaryDetailRow.style.display = 'flex';
+        summarySpeed.textContent = speedObj.label;
+        summaryTotalSub.textContent = subText;
+
+        // Susun pesan WhatsApp terformat rapi
+        const customerName = customerNameInput.value.trim();
+        const customerCampus = customerCampusInput.value.trim();
+        const customerNote = customerNoteInput.value.trim();
+
+        const lines = [
+          'Halo Admin SHUMON REVISION, saya ingin berkonsultasi / memesan dengan rincian estimasi berikut:',
+          ''
+        ];
+        if (customerName) lines.push(`• Nama: ${customerName}`);
+        if (customerCampus) lines.push(`• Kampus / Stase: ${customerCampus}`);
+        lines.push(`• Layanan: ${serviceLabel}`);
+        if (pageInfoForWa) lines.push(`• Jumlah Halaman: ${pageInfoForWa}`);
+        if (serviceType === 'formatting-choice') lines.push(`• Item Terpilih: ${detailText}`);
+        lines.push(`• Kecepatan: ${speedObj.label}`);
+        lines.push(`• Estimasi Biaya: ${estimateTextForWa}`);
+        if (customerNote) lines.push(`• Catatan: ${customerNote}`);
+        lines.push('');
+        lines.push('Mohon informasi ketersediaan slot & langkah selanjutnya. Terima kasih!');
+
+        waEstimateBtn.setAttribute('href', buildWhatsAppUrl(lines.join('\n')));
+
+        if (shouldPulse) pulseSummaryBox();
+      }
+
+      // Event listener kalkulator
+      form.addEventListener('change', () => calculateAndRender(true));
+      pageCountInput.addEventListener('input', () => {
+        if (pageCountInput.value !== '') {
+          calculateAndRender(true);
+        }
+      });
+      pageCountInput.addEventListener('blur', () => {
+        pageCountInput.value = String(getSanitizedPages());
+        calculateAndRender(false);
+      });
+
+      pageMinusBtn.addEventListener('click', () => {
+        const nextVal = Math.max(1, getSanitizedPages() - 10);
+        pageCountInput.value = String(nextVal);
+        calculateAndRender(true);
+      });
+
+      pagePlusBtn.addEventListener('click', () => {
+        const nextVal = Math.min(1000, getSanitizedPages() + 10);
+        pageCountInput.value = String(nextVal);
+        calculateAndRender(true);
+      });
+
+      // Pembaruan link WA real-time saat mengetik kolom opsional (tanpa pulse berlebih)
+      [customerNameInput, customerCampusInput, customerNoteInput].forEach((inputEl) => {
+        inputEl.addEventListener('input', () => calculateAndRender(false));
+      });
+
+      // Tombol CTA di dalam kartu pricelist otomatis memilih paket & scroll ke kalkulator
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetService = btn.dataset.selectService;
+          const targetRadio = form.querySelector(`input[name="serviceType"][value="${targetService}"]`);
+          if (targetRadio) {
+            targetRadio.checked = true;
+            calculateAndRender(true);
+          }
+
+          const calcSection = document.getElementById('kalkulator');
+          if (calcSection) {
+            calcSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Render pertama
+      calculateAndRender(false);
+    }
+
+    /* =========================================================
+       7. FAQ ACCORDION HALUS
+       ========================================================= */
+    function initFaq() {
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+
+          // Tutup item lain agar tampilan tetap ringkas & lega
+          items.forEach((other) => {
+            if (other !== item) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.faq-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          item.classList.toggle('is-open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    }
+
+    /* =========================================================
+       8. LIGHTBOX MODAL GAMBAR PRICELIST ASLI
+       ========================================================= */
+    function initLightbox() {
+      const openBtn = document.getElementById('openLightboxBtn');
+      const modal = document.getElementById('lightboxModal');
+      const closeBtn = document.getElementById('closeLightboxBtn');
+      const tabsContainer = document.getElementById('lightboxTabs');
+      const stage = document.getElementById('lightboxStage');
+
+      if (!openBtn || !modal || !closeBtn || !tabsContainer || !stage) return;
+
+      let activeIndex = 0;
+
+      const renderStage = (idx) => {
+        activeIndex = idx;
+        const item = SITE_CONFIG.pricelistGallery[idx];
+        if (!item) return;
+
+        tabsContainer.querySelectorAll('.modal-tab-btn').forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        stage.innerHTML = '';
+
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = `Gambar pricelist asli ${item.label} — SHUMON REVISION`;
+
+        img.addEventListener('error', () => {
+          stage.innerHTML = `
+            <div class="lightbox-placeholder">
+              <strong>Gambar belum ditambahkan.</strong><br />
+              Simpan file pricelist asli Anda untuk <em>${item.label}</em> di path berikut agar tampil otomatis:
+              <br />
+              <code>${item.src}</code>
+            </div>
+          `;
+        });
+
+        stage.appendChild(img);
+      };
+
+      // Bangun tab gambar pricelist
+      tabsContainer.innerHTML = '';
+      SITE_CONFIG.pricelistGallery.forEach((entry, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.className = 'modal-tab-btn' + (idx === 0 ? ' is-active' : '');
+        btn.textContent = entry.label;
+        btn.addEventListener('click', () => renderStage(idx));
+        tabsContainer.appendChild(btn);
+      });
+
+      const setOpen = (isOpen) => {
+        modal.classList.toggle('is-open', isOpen);
+        modal.setAttribute('aria-hidden', String(!isOpen));
+        document.body.classList.toggle('modal-open', isOpen);
+        if (isOpen) {
+          renderStage(activeIndex);
+          closeBtn.focus({ preventScroll: true });
+        } else {
+          openBtn.focus({ preventScroll: true });
+        }
+      };
+
+      openBtn.addEventListener('click', () => setOpen(true));
+      closeBtn.addEventListener('click', () => setOpen(false));
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) setOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+    }
+
+    /* =========================================================
+       9. ANIMASI REVEAL BERTAHAP (IntersectionObserver)
+       ========================================================= */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!elements.length) return;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = parseInt(el.dataset.delay || '0', 10);
+            if (delay > 0) {
+              el.style.transitionDelay = `${delay}ms`;
+            }
+            el.classList.add('is-visible');
+            obs.unobserve(el);
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -32px 0px'
+        }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    /* =========================================================
+       INISIALISASI SAAT DOKUMEN SIAP
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStaticConfig();
+      initBrandLogos();
+      initScrollEffects();
+      initDrawer();
+      initPricelistTabs();
+      initCalculator();
+      initFaq();
+      initLightbox();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
