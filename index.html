@@ -2867,22 +2867,6 @@
         animation: none !important;
       }
     }
-    #footerSocialLinks {
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-#footerSocialLinks a.btn--soft {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
   </style>
 </head>
 <body>
@@ -3215,7 +3199,7 @@
               <div class="tier-list" id="antiStresTiers" aria-label="Daftar harga berjenjang Shumon Anti-Stres Pack"></div>
 
               <p class="price-note">
-                Lebih hemat dibanding ambil satuan.
+                Lebih hemat dibanding ambil satuan (total 7 layanan satuan = Rp 100.000).
               </p>
 
               <p class="price-subhead">Apa saja yang didapat:</p>
@@ -4172,7 +4156,7 @@
       brandName: 'SHUMON REVISION',
       slogan: 'Rapi Formatnya, Tuntas Tugasnya.',
       whatsappNumber: '6281385503574', // Format internasional tanpa tanda + atau spasi
-      whatsappDisplay: 'WA Shumon Revision',
+      whatsappDisplay: '+62 813-8550-3574',
       defaultWaGreeting:
         'Halo Admin SHUMON REVISION, saya ingin berkonsultasi mengenai layanan perapian dokumen / penyusunan draf farmasi & PKPA.',
 
@@ -4180,7 +4164,7 @@
          MENU Shumon (Mudah Diedit)
          - Untuk membuka tab pricelist tertentu, tambahkan tab: 'formatting' atau 'draft'.
          - Untuk placeholder, ganti label, href, dan ubah placeholder: false.
-         - Jika link ke situs luar (Instagram), tambahkan external: true.
+         - Jika link ke situs luar (Instagram/Portofolio), tambahkan external: true.
          --------------------------------------------------------- */
       navMenu: [
         { label: 'Beranda', href: '#hero' },
@@ -4190,17 +4174,17 @@
         { label: 'Syarat & Ketentuan', href: '#snk' },
         { label: 'FAQ', href: '#faq' },
         { label: 'Testimoni', href: '#testimoni' },
-        { label: 'Kritik & Saran', href: 'mailto:shumonrevision@gmail.com', placeholder: false, external: true }
+        { label: '[Placeholder Akun Instagram — Edit Link]', href: '#placeholder-3', placeholder: true }
       ],
 
       /* ---------------------------------------------------------
          LINK SOSIAL MEDIA FOOTER (Placeholder Mudah Diedit)
          Ganti href dengan URL akun asli Anda, mis: "https://instagram.com/shumonrevision"
          --------------------------------------------------------- */
-    socials: [
-  { label: 'IG Shumon Revision', href: 'https://www.instagram.com/shumonrevision', placeholder: false, external: true }
-],
-      
+      socials: [
+        { label: '[Placeholder Instagram — Edit Link]', href: '#placeholder-ig', placeholder: true },
+      ],
+
       /* ---------------------------------------------------------
          SARAN KALIMAT CEPAT TESTIMONI (Suggest Chips)
          --------------------------------------------------------- */
@@ -4224,8 +4208,10 @@
          Pilihan service: 'Shumon Anti-Stres Pack' | 'Formatting Choice' | 'Shumon Full-Draft Pack' | 'Flexible Choice'
          Format date: 'YYYY-MM-DD'
          --------------------------------------------------------- */
-   testimonialsApiUrl: 'https://script.google.com/macros/s/AKfycbz1lN36EKSp8hQzrSkek0deTdkwjvfcE6Y5x-wwpcw4ahnNbm7JJK4prZZNS-fkV5lH/exec',
-      testimonials: [],
+      testimonials: [
+        // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' },
+        // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' }
+      ],
 
       /* ---------------------------------------------------------
          GAMBAR PRICELIST ASLI (Untuk Modal Lightbox)
@@ -4274,12 +4260,11 @@
 
         // Flexible Choice (Penyusunan Draf Satuan)
         flexibleChoice: [
-  { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
-  { id: 'revisi-isi', name: 'Revisi Isi', type: 'range', min: 2000, max: 6000, display: 'Rp 2.000 – Rp 6.000 / Hal' },
-  { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
-  { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
-  { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
-]
+          { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
+          { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
+          { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
+          { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
+        ]
       }
     };
 
@@ -4395,29 +4380,22 @@
 
       // Link Sosial Media di Footer
       const socialList = document.getElementById('footerSocialLinks');
-if (socialList) {
-  socialList.innerHTML = '';
-  SITE_CONFIG.socials.forEach((s) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = s.href;
-    a.className = 'btn btn--soft'; 
-
-  const icon = (s.label.toLowerCase().includes('instagram') || (s.href && s.href.toLowerCase().includes('instagram.com')))
-      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`
-      : '';
-
-    a.innerHTML = `${icon}<span>${s.label}</span>`;
-
-    if (s.external) {
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-    }
-    
-    li.appendChild(a);
-    socialList.appendChild(li);
-  });
-}
+      if (socialList) {
+        socialList.innerHTML = '';
+        SITE_CONFIG.socials.forEach((soc) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = soc.href;
+          a.textContent = soc.label;
+          if (soc.placeholder) a.dataset.placeholderLink = 'true';
+          if (soc.external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          li.appendChild(a);
+          socialList.appendChild(li);
+        });
+      }
 
       // Render Baris Harga Anti-Stres Pack
       const antiStresContainer = document.getElementById('antiStresTiers');
@@ -5117,58 +5095,114 @@ if (socialList) {
        8B. SECTION TESTIMONI (RATING LOVE, CHIPS, LOCALSTORAGE & WA)
        Seluruh teks input user dirender dengan textContent (aman dari XSS).
        ========================================================= */
-function initTestimonials() {
-  // ... kode inisialisasi pilih hati & suggest chips (biarkan tetap) ...
-  const form = document.getElementById('testimonialForm');
-  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+    function initTestimonials() {
+      const form = document.getElementById('testimonialForm');
+      const loveGroup = document.getElementById('loveRatingGroup');
+      const loveButtons = Array.from(document.querySelectorAll('#loveRatingGroup .love-btn'));
+      const loveLabel = document.getElementById('loveRatingLabel');
+      const chipsContainer = document.getElementById('testimonialSuggestChips');
+      const textInput = document.getElementById('testimonialText');
+      const charCounter = document.getElementById('testimonialCharCounter');
+      const nameInput = document.getElementById('testimonialName');
+      const campusInput = document.getElementById('testimonialCampus');
+      const serviceSelect = document.getElementById('testimonialService');
+      const errorBox = document.getElementById('testimonialError');
+      const errorText = document.getElementById('testimonialErrorText');
+      const waBtn = document.getElementById('testimonialWaBtn');
 
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      // ... kode baca nilai & validasi name, service, rating, reviewText (biarkan tetap) ...
+      const avgScoreEl = document.getElementById('testimonialAvgScore');
+      const summaryLovesEl = document.getElementById('testimonialSummaryLoves');
+      const totalCountEl = document.getElementById('testimonialTotalCount');
+      const emptyStateEl = document.getElementById('testimonialEmptyState');
+      const gridEl = document.getElementById('testimonialGrid');
 
-      const apiUrl = (SITE_CONFIG.testimonialsApiUrl || '').trim();
-      const originalText = submitBtn ? submitBtn.textContent : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Mengirim...';
+      if (!form || !loveGroup || !chipsContainer || !textInput || !gridEl) return;
+
+      const STORAGE_KEY = 'shumon_revision_testimonials_v1';
+      const MAX_CHARS = 300;
+      const MIN_CHARS = 5;
+      const LOVE_PATH_D =
+        'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
+      const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const RATING_LABELS = {
+        0: 'Pilih rating (1–5 love)',
+        1: '1/5 — Kurang puas',
+        2: '2/5 — Perlu peningkatan',
+        3: '3/5 — Cukup baik',
+        4: '4/5 — Sangat baik',
+        5: '5/5 — Puas banget!'
+      };
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      let selectedRating = 5;
+      let hoverRating = 0;
+      let lastAddedId = null;
+      let localTestimonials = loadLocalTestimonials();
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       }
 
-      try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            name: name || 'Shumon Cust',
-            service,
-            rating,
-            text: reviewText
-          })
-        });
-        const data = await res.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || 'Gagal menyimpan ulasan.');
-        }
-
-        form.reset();
-        // (biarkan baris reset pilihan hati/rating yang sudah ada di file kamu)
-        await refreshTestimonials();
-        showToast('Terima kasih! Testimoni berhasil dikirim.');
-      } catch (err) {
-        console.error(err);
-        showToast('Testimoni gagal terkirim. Coba lagi ya.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
-        }
+      function getTodayIsoDate() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
       }
-    });
-  }
 
-  refreshTestimonials();
-}
-}
+      function formatIndonesianDate(dateStr) {
+        if (typeof dateStr !== 'string') return '';
+        const trimmed = dateStr.trim();
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+        if (!match) return trimmed;
+        const year = match[1];
+        const monthIndex = parseInt(match[2], 10) - 1;
+        const day = parseInt(match[3], 10);
+        if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > 31) return trimmed;
+        return `${day} ${ID_MONTHS[monthIndex]} ${year}`;
+      }
+
+      function getSortTimestamp(item) {
+        if (typeof item.createdAt === 'number' && Number.isFinite(item.createdAt)) {
+          return item.createdAt;
+        }
+        if (typeof item.date === 'string') {
+          const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date.trim());
+          if (match) {
+            return new Date(parseInt(match[1], 10), parseInt(match[2], 10) - 1, parseInt(match[3], 10)).getTime();
+          }
+        }
+        return 0;
+      }
+
+      function sanitizeRating(val) {
+        const num = parseInt(val, 10);
+        if (!Number.isFinite(num)) return 0;
+        return Math.min(5, Math.max(1, num));
+      }
+
+      function loadLocalTestimonials() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
+            .map((item, idx) => ({
+              id: typeof item.id === 'string' && item.id ? item.id : `local_legacy_${idx}`,
+              name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
+              campus: typeof item.campus === 'string' ? item.campus.trim() : '',
+              service: typeof item.service === 'string' ? item.service.trim() : '',
+              rating: sanitizeRating(item.rating) || 5,
+              text: item.text.trim(),
+              date: typeof item.date === 'string' && item.date.trim() ? item.date.trim() : getTodayIsoDate(),
+              createdAt: typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) ? item.createdAt : getSortTimestamp(item)
+            }));
+        } catch (err) {
+          return [];
+        }
       }
 
       function saveLocalTestimonials(list) {
@@ -5448,7 +5482,76 @@ function initTestimonials() {
       }
 
       function renderTestimonials() {
- 
+        const items = getAllTestimonials();
+        const total = items.length;
+        const avg = total > 0 ? items.reduce((sum, item) => sum + item.rating, 0) / total : 0;
+
+        if (avgScoreEl) {
+          avgScoreEl.textContent = total > 0 ? `${avg.toFixed(1)} / 5` : '0.0 / 5';
+        }
+        if (totalCountEl) {
+          totalCountEl.textContent = `${total} ulasan`;
+        }
+        if (summaryLovesEl) {
+          summaryLovesEl.innerHTML = '';
+          for (let i = 1; i <= 5; i += 1) {
+            const fraction = total > 0 ? avg - (i - 1) : 0;
+            summaryLovesEl.appendChild(createSmallLoveSvg(fraction, `summaryLoveGrad${i}`));
+          }
+        }
+
+        gridEl.innerHTML = '';
+
+        if (total === 0) {
+          if (emptyStateEl) emptyStateEl.style.display = 'flex';
+          gridEl.style.display = 'none';
+          lastAddedId = null;
+          return;
+        }
+
+        if (emptyStateEl) emptyStateEl.style.display = 'none';
+        gridEl.style.display = 'grid';
+
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'testimonial-card' + (item.id === lastAddedId ? ' is-new' : '');
+
+          // Baris atas: 5 ikon love + label X/5 + tombol hapus khusus data localStorage
+          const topRow = document.createElement('div');
+          topRow.className = 'testimonial-card__top';
+
+          const ratingWrap = document.createElement('div');
+          ratingWrap.className = 'testimonial-card__rating';
+          ratingWrap.setAttribute('aria-label', `Rating ${item.rating} dari 5 love`);
+
+          const loveRow = document.createElement('span');
+          loveRow.className = 'card-love-row';
+          loveRow.setAttribute('aria-hidden', 'true');
+          for (let i = 1; i <= 5; i += 1) {
+            loveRow.appendChild(createSmallLoveSvg(i <= item.rating ? 1 : 0, null));
+          }
+
+          const ratingText = document.createElement('span');
+          ratingText.className = 'card-rating-text';
+          ratingText.textContent = `${item.rating}/5`;
+
+          ratingWrap.appendChild(loveRow);
+          ratingWrap.appendChild(ratingText);
+          topRow.appendChild(ratingWrap);
+
+          if (item.source === 'local') {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'testimonial-delete-btn';
+            deleteBtn.setAttribute('aria-label', 'Hapus testimoni ini dari perangkat');
+            deleteBtn.textContent = 'Hapus';
+            deleteBtn.addEventListener('click', () => {
+              localTestimonials = localTestimonials.filter((entry) => entry.id !== item.id);
+              saveLocalTestimonials(localTestimonials);
+              renderTestimonials();
+              showToast('Testimoni dihapus dari perangkat ini.');
+            });
+            topRow.appendChild(deleteBtn);
           }
 
           // Isi testimoni (aman dari XSS via textContent)
