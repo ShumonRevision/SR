@@ -1579,11 +1579,12 @@
       border-bottom: 1px solid rgba(203, 210, 217, 0.55);
     }
 
-    .summary-row:last-child {
+.summary-row:last-child,
+    .summary-row--last {
       padding-bottom: 0;
       border-bottom: none;
     }
-
+    
     .summary-row__label {
       color: var(--text-secondary);
       flex-shrink: 0;
@@ -1628,6 +1629,90 @@
       color: var(--text-secondary);
       margin-top: 6px;
       line-height: 1.45;
+    }
+
+    /* Kode Promo & Tampilan Diskon di Kalkulator */
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .promo-input {
+      flex: 1 1 170px;
+      min-width: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .promo-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+
+    .promo-btn[hidden] {
+      display: none;
+    }
+
+    .promo-feedback {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--color-slate-gray);
+      background-color: var(--color-mist);
+      border: 1px solid var(--border-soft);
+    }
+
+    .promo-feedback.is-visible {
+      display: block;
+    }
+
+    .promo-feedback.is-success {
+      background-color: rgba(200, 223, 242, 0.35);
+      border-color: var(--color-ice-blue);
+    }
+
+    .promo-feedback.is-info {
+      background-color: var(--color-mist);
+      border-color: var(--color-light-gray);
+    }
+
+    .promo-feedback.is-error {
+      background-color: var(--color-mist);
+      border-color: var(--color-slate-gray);
+    }
+
+    .summary-discount-value {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .summary-total-original {
+      display: none;
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      margin-bottom: 2px;
+    }
+
+    .summary-total-original.is-visible {
+      display: block;
     }
 
     .summary-assurance {
@@ -2209,10 +2294,40 @@
       margin-bottom: 4px;
     }
 
-    .testimonial-form-head p {
+.testimonial-form-head p {
       font-size: 0.9rem;
       color: var(--text-secondary);
       line-height: 1.55;
+    }
+
+    .testimonial-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background-color: rgba(200, 223, 242, 0.28);
+      border: 1px solid rgba(167, 199, 231, 0.85);
+      color: var(--color-slate-gray);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .testimonial-callout svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--color-slate-gray);
+    }
+
+    .testimonial-callout p {
+      margin: 0;
+    }
+
+    .testimonial-callout strong {
+      font-weight: 700;
+      color: var(--color-slate-gray);
     }
 
     .testimonial-form {
@@ -3438,10 +3553,33 @@ Khusus Mahasiswa Profesi Apoteker
               </p>
             </div>
 
-            <!-- 4. Informasi Tambahan (Opsional) -->
+           <!-- 4. Kode Promo (Opsional) -->
             <div>
               <div class="calc-group-label">
-                <span>4. Informasi Tambahan</span>
+                <label for="promoCodeInput">4. Kode Promo</label>
+                <span class="calc-group-hint">Opsional</span>
+              </div>
+              <div class="promo-row">
+                <input
+                  type="text"
+                  id="promoCodeInput"
+                  class="field-input promo-input"
+                  maxlength="32"
+                  placeholder="Masukkan kode promo"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+                <button type="button" class="btn btn--soft promo-btn" id="promoApplyBtn">Terapkan</button>
+                <button type="button" class="btn btn--outline promo-btn" id="promoClearBtn" hidden>Hapus</button>
+              </div>
+              <p class="promo-feedback" id="promoFeedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <!-- 5. Informasi Tambahan (Opsional) -->
+            <div>
+              <div class="calc-group-label">
+                <span>5. Informasi Tambahan</span>
                 <span class="calc-group-hint">Opsional</span>
               </div>
               <div class="optional-grid">
@@ -3479,20 +3617,26 @@ Khusus Mahasiswa Profesi Apoteker
                   <span class="summary-row__label">Rincian</span>
                   <span class="summary-row__value" id="summaryDetail">60 hal &times; Rp 800/hal</span>
                 </div>
-                <div class="summary-row">
+               <div class="summary-row summary-row--last" id="summarySpeedRow">
                   <span class="summary-row__label">Kecepatan</span>
                   <span class="summary-row__value" id="summarySpeed">Standar (&plusmn;24 jam)</span>
+                </div>
+                <div class="summary-row" id="summaryDiscountRow" style="display: none;">
+                  <span class="summary-row__label" id="summaryDiscountLabel">Diskon</span>
+                  <span class="summary-row__value">
+                    <span class="summary-discount-value" id="summaryDiscountValue">-Rp 0</span>
+                  </span>
                 </div>
               </div>
 
               <div class="summary-total-box" id="summaryTotalBox" aria-live="polite">
                 <div class="summary-total-label">Estimasi Total Biaya</div>
+                <div class="summary-total-original" id="summaryTotalOriginal"></div>
                 <div class="summary-total-amount" id="summaryTotalAmount">Rp 48.000</div>
                 <p class="summary-total-sub" id="summaryTotalSub">
                   Tarif otomatis Rp 800/hal (ketentuan &le; 100 halaman).
                 </p>
               </div>
-            </div>
 
             <div>
               <a
@@ -3786,7 +3930,21 @@ Khusus Mahasiswa Profesi Apoteker
               <p>Pilih rating ikon love, klik saran kalimat cepat bila perlu, lalu ceritakan pengalamanmu.</p>
             </div>
 
-            <form class="testimonial-form" id="testimonialForm" novalidate>
+  <form class="testimonial-form" id="testimonialForm" novalidate>
+              <!-- Catatan Info / Callout Lembut -->
+              <div class="testimonial-callout" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p>
+                  Sudah selesai mengisi &amp; klik <strong>Kirim Testimoni</strong>? Lanjut klik tombol
+                  <strong>Kirim ke Admin WA</strong> di bawah untuk konfirmasi ulasanmu dan klaim diskon
+                  pesanan berikutnya. Gunakan nama panggilan/inisial jika ingin tetap anonim.
+                </p>
+              </div>
+
               <!-- Rating 1-5 Ikon LOVE (Hati SVG Inline) -->
               <div>
                 <div class="testimonial-field-label">
@@ -3932,8 +4090,8 @@ Khusus Mahasiswa Profesi Apoteker
                 </a>
               </div>
 
-             <p class="testimonial-disclaimer">
-                Testimoni yang kamu kirim akan disimpan ke database dan tampil otomatis untuk semua pengunjung di berbagai perangkat. Tombol 'Kirim ke Admin WA' bersifat opsional bila ingin menyapa admin langsung.
+  <p class="testimonial-disclaimer">
+                Testimoni yang kamu kirim akan disimpan ke database dan tampil otomatis untuk semua pengunjung di berbagai perangkat. Klik tombol 'Kirim ke Admin WA' setelah mengisi testimoni untuk konfirmasi ke admin dan klaim diskon.
               </p>
             </form>
           </div>
@@ -4178,11 +4336,27 @@ Khusus Mahasiswa Profesi Apoteker
       /* ---------------------------------------------------------
          KECEPATAN PENGERJAAN
          --------------------------------------------------------- */
-      speeds: {
+   speeds: {
         standar: { label: 'Standar (±24 jam)', extra: 0 },
         ekspres: { label: 'Ekspres (3–6 jam)', extra: 10000 }
       },
 
+      /* ---------------------------------------------------------
+         PENGATURAN DISKON (OPSI D: OTOMATIS GLOBAL + KODE PROMO)
+         - globalPercent: diskon otomatis semua layanan (0 = nonaktif).
+         - promoCodes: daftar kode promo dalam persen (%).
+           Contoh aktif: 'TESTI10': 10, 'PROMO15': 15
+         - Jika keduanya aktif, otomatis dipakai persentase PALING BESAR.
+         - Dihitung dari subtotal layanan (sebelum Ekspres) & dibulatkan
+           ke bawah ke kelipatan Rp 500.
+         --------------------------------------------------------- */
+      discounts: {
+        globalPercent: 0,
+        promoCodes: {
+          // 'TESTI10': 10
+        }
+      },
+      
       /* ---------------------------------------------------------
          DAFTAR HARGA LENGKAP
          Setiap perubahan angka di sini otomatis memperbarui Pricelist & Kalkulator.
@@ -4225,11 +4399,81 @@ Khusus Mahasiswa Profesi Apoteker
        ========================================================= */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function formatRupiah(amount) {
+ function formatRupiah(amount) {
       const safeAmount = Number.isFinite(amount) ? Math.round(amount) : 0;
       return 'Rp ' + safeAmount.toLocaleString('id-ID');
     }
 
+    function sanitizeDiscountPercent(val) {
+      const num = Number(val);
+      if (!Number.isFinite(num) || num <= 0) return 0;
+      return Math.min(100, num);
+    }
+
+    function formatPercentLabel(percent) {
+      const safe = sanitizeDiscountPercent(percent);
+      return Number.isInteger(safe) ? String(safe) : String(safe).replace('.', ',');
+    }
+
+    function applyDiscountToSubtotal(subtotal, percent) {
+      const safeSubtotal = Number.isFinite(subtotal) ? Math.max(0, subtotal) : 0;
+      const safePercent = sanitizeDiscountPercent(percent);
+      if (safeSubtotal <= 0 || safePercent <= 0) {
+        return { percent: 0, rawAfter: safeSubtotal, afterDiscount: safeSubtotal, saved: 0 };
+      }
+      // Koreksi presisi float sebelum pembulatan ke bawah kelipatan Rp 500
+      const rawAfter = Math.round((safeSubtotal * (100 - safePercent)) * 100) / 10000;
+      const afterDiscount = Math.max(0, Math.floor(rawAfter / 500) * 500);
+      const saved = Math.max(0, safeSubtotal - afterDiscount);
+      return { percent: safePercent, rawAfter, afterDiscount, saved };
+    }
+
+    function findPromoCodePercent(rawCode) {
+      const cleanCode = String(rawCode || '').trim().toUpperCase();
+      if (!cleanCode) return { code: '', percent: 0, found: false };
+      const map =
+        SITE_CONFIG.discounts &&
+        typeof SITE_CONFIG.discounts.promoCodes === 'object' &&
+        SITE_CONFIG.discounts.promoCodes
+          ? SITE_CONFIG.discounts.promoCodes
+          : {};
+      const matchedKey = Object.keys(map).find((k) => k.trim().toUpperCase() === cleanCode);
+      if (!matchedKey) return { code: cleanCode, percent: 0, found: false };
+      const pct = sanitizeDiscountPercent(map[matchedKey]);
+      return { code: cleanCode, percent: pct, found: pct > 0 };
+    }
+
+    function resolveActiveDiscount(appliedCode) {
+      const globalPercent = sanitizeDiscountPercent(
+        SITE_CONFIG.discounts && SITE_CONFIG.discounts.globalPercent
+      );
+      const promoInfo = appliedCode
+        ? findPromoCodePercent(appliedCode)
+        : { code: '', percent: 0, found: false };
+      const codePercent = promoInfo.found ? promoInfo.percent : 0;
+
+      // Aturan Opsi D: jika keduanya aktif, dipakai persentase paling besar
+      if (codePercent > globalPercent) {
+        return {
+          percent: codePercent,
+          source: 'code',
+          code: promoInfo.code,
+          globalPercent,
+          codePercent
+        };
+      }
+      if (globalPercent > 0) {
+        return {
+          percent: globalPercent,
+          source: 'global',
+          code: promoInfo.found ? promoInfo.code : '',
+          globalPercent,
+          codePercent
+        };
+      }
+      return { percent: 0, source: 'none', code: '', globalPercent: 0, codePercent: 0 };
+    }
+    
     function buildWhatsAppUrl(message) {
       return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
     }
@@ -4613,14 +4857,26 @@ if (socialList) {
       const customerCampusInput = document.getElementById('customerCampus');
       const customerNoteInput = document.getElementById('customerNote');
 
+    const promoCodeInput = document.getElementById('promoCodeInput');
+      const promoApplyBtn = document.getElementById('promoApplyBtn');
+      const promoClearBtn = document.getElementById('promoClearBtn');
+      const promoFeedback = document.getElementById('promoFeedback');
+
       const summaryService = document.getElementById('summaryService');
       const summaryDetailRow = document.getElementById('summaryDetailRow');
       const summaryDetail = document.getElementById('summaryDetail');
+      const summarySpeedRow = document.getElementById('summarySpeedRow');
       const summarySpeed = document.getElementById('summarySpeed');
+      const summaryDiscountRow = document.getElementById('summaryDiscountRow');
+      const summaryDiscountLabel = document.getElementById('summaryDiscountLabel');
+      const summaryDiscountValue = document.getElementById('summaryDiscountValue');
+      const summaryTotalOriginal = document.getElementById('summaryTotalOriginal');
       const summaryTotalBox = document.getElementById('summaryTotalBox');
       const summaryTotalAmount = document.getElementById('summaryTotalAmount');
       const summaryTotalSub = document.getElementById('summaryTotalSub');
       const waEstimateBtn = document.getElementById('waEstimateBtn');
+
+      let appliedPromoCode = '';
 
       // Render Checklist 7 Item Formatting Choice
       formattingChecklist.innerHTML = '';
@@ -4706,12 +4962,79 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
         return Math.min(1000, parsed);
       }
 
-      function findAntiStresBracket(pages) {
+     function findAntiStresBracket(pages) {
         return (
           SITE_CONFIG.pricing.antiStresBrackets.find(
             (b) => pages >= b.min && pages <= b.max
           ) || SITE_CONFIG.pricing.antiStresBrackets[0]
         );
+      }
+
+      function showPromoFeedback(message, type) {
+        if (!promoFeedback) return;
+        promoFeedback.textContent = message;
+        promoFeedback.className = 'promo-feedback is-visible is-' + (type || 'info');
+      }
+
+      function clearPromoFeedback() {
+        if (!promoFeedback) return;
+        promoFeedback.textContent = '';
+        promoFeedback.className = 'promo-feedback';
+      }
+
+      function handleApplyPromo() {
+        if (!promoCodeInput) return;
+        const raw = promoCodeInput.value.trim().toUpperCase();
+        promoCodeInput.value = raw;
+
+        if (!raw) {
+          if (appliedPromoCode) {
+            appliedPromoCode = '';
+            if (promoClearBtn) promoClearBtn.hidden = true;
+            clearPromoFeedback();
+            calculateAndRender(true);
+          } else {
+            showPromoFeedback('Masukkan kode promo terlebih dahulu.', 'info');
+          }
+          return;
+        }
+
+        const promoInfo = findPromoCodePercent(raw);
+        const globalPercent = sanitizeDiscountPercent(
+          SITE_CONFIG.discounts && SITE_CONFIG.discounts.globalPercent
+        );
+
+        if (!promoInfo.found) {
+          appliedPromoCode = '';
+          if (promoClearBtn) promoClearBtn.hidden = true;
+          showPromoFeedback(`Kode promo "${raw}" tidak ditemukan atau sedang tidak aktif.`, 'error');
+          calculateAndRender(true);
+          return;
+        }
+
+        appliedPromoCode = promoInfo.code;
+        if (promoClearBtn) promoClearBtn.hidden = false;
+
+        if (promoInfo.percent > globalPercent) {
+          showPromoFeedback(
+            `Kode ${promoInfo.code} diterapkan — diskon ${formatPercentLabel(promoInfo.percent)}% aktif pada subtotal layanan.`,
+            'success'
+          );
+        } else {
+          showPromoFeedback(
+            `Kode ${promoInfo.code} valid (${formatPercentLabel(promoInfo.percent)}%), namun promo otomatis ${formatPercentLabel(globalPercent)}% sama/lebih besar sehingga dipakai diskon ${formatPercentLabel(globalPercent)}%.`,
+            'info'
+          );
+        }
+        calculateAndRender(true);
+      }
+
+      function handleClearPromo() {
+        appliedPromoCode = '';
+        if (promoCodeInput) promoCodeInput.value = '';
+        if (promoClearBtn) promoClearBtn.hidden = true;
+        clearPromoFeedback();
+        calculateAndRender(true);
       }
 
       function calculateAndRender(shouldPulse = true) {
@@ -4758,27 +5081,77 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
             (selectedFlexObj.type === 'per-page' || selectedFlexObj.type === 'per-page-range'));
         pageCountWrap.classList.toggle('is-visible', needsPageInput);
 
+// Resolusi diskon aktif (Opsi D: pakai persentase paling besar)
+        const activeDiscount = resolveActiveDiscount(appliedPromoCode);
+        const pctLabel = formatPercentLabel(activeDiscount.percent);
+        const discountLabelText =
+          activeDiscount.source === 'code'
+            ? `Diskon (${pctLabel}% • ${activeDiscount.code})`
+            : `Diskon (${pctLabel}%)`;
+        const discountWaLabel =
+          activeDiscount.source === 'code'
+            ? `Diskon (${pctLabel}% - Kode ${activeDiscount.code})`
+            : `Diskon (${pctLabel}%)`;
+        const discountSubSuffix = ` • Diskon ${pctLabel}% dari subtotal (dibulatkan ke bawah kelipatan Rp 500).`;
+
         // Variabel output
         let serviceLabel = '';
         let detailText = '';
         let pageInfoForWa = '';
         let estimateTextForWa = '';
+        let originalTotalTextForWa = '';
+        let discountValueForWa = '';
+        let hasDiscount = false;
         let subText = '';
+
+        function applySingleDiscount(subtotal) {
+          const origTotal = subtotal + speedObj.extra;
+          const calc = applyDiscountToSubtotal(subtotal, activeDiscount.percent);
+          const finalTotal = calc.afterDiscount + speedObj.extra;
+          if (calc.percent > 0 && subtotal > 0) {
+            hasDiscount = true;
+            originalTotalTextForWa = formatRupiah(origTotal);
+            discountValueForWa = formatRupiah(calc.saved);
+          }
+          return { finalTotal };
+        }
+
+        function applyRangeDiscount(minSubtotal, maxSubtotal) {
+          const origMin = minSubtotal + speedObj.extra;
+          const origMax = maxSubtotal + speedObj.extra;
+          const minCalc = applyDiscountToSubtotal(minSubtotal, activeDiscount.percent);
+          const maxCalc = applyDiscountToSubtotal(maxSubtotal, activeDiscount.percent);
+          const finalMin = minCalc.afterDiscount + speedObj.extra;
+          const finalMax = maxCalc.afterDiscount + speedObj.extra;
+          const origRange = `${formatRupiah(origMin)} – ${formatRupiah(origMax)}`;
+          const finalRange = `${formatRupiah(finalMin)} – ${formatRupiah(finalMax)}`;
+          if (activeDiscount.percent > 0 && (minSubtotal > 0 || maxSubtotal > 0)) {
+            hasDiscount = true;
+            originalTotalTextForWa = origRange;
+            discountValueForWa =
+              minCalc.saved === maxCalc.saved
+                ? formatRupiah(minCalc.saved)
+                : `${formatRupiah(minCalc.saved)} – ${formatRupiah(maxCalc.saved)}`;
+          }
+          return { finalRange };
+        }
 
         if (serviceType === 'anti-stres') {
           const bracket = findAntiStresBracket(pages);
           const subtotal = pages * bracket.rate;
-          const total = subtotal + speedObj.extra;
+          const res = applySingleDiscount(subtotal);
 
           serviceLabel = 'Shumon Anti-Stres Pack';
           detailText = `${pages} hal × ${formatRupiah(bracket.rate)}/hal`;
           activeBracketHint.textContent = `Bracket ${bracket.label}`;
           pageInfoForWa = `${pages} halaman (${bracket.label})`;
-          estimateTextForWa = formatRupiah(total);
-          subText = `Tarif otomatis ${formatRupiah(bracket.rate)}/hal (${bracket.label})` +
-            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+          estimateTextForWa = formatRupiah(res.finalTotal);
+          subText =
+            `Tarif otomatis ${formatRupiah(bracket.rate)}/hal (${bracket.label})` +
+            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}` : '') +
+            (hasDiscount ? discountSubSuffix : '.');
 
-          animateTotalNumber(total);
+          animateTotalNumber(res.finalTotal);
         } else if (serviceType === 'formatting-choice') {
           const checkedBoxes = Array.from(form.querySelectorAll('input[name="formattingItems"]:checked'));
           const checkedItems = checkedBoxes
@@ -4786,96 +5159,106 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
             .filter(Boolean);
 
           const subtotal = checkedItems.reduce((sum, it) => sum + it.price, 0);
-          const total = checkedItems.length > 0 ? subtotal + speedObj.extra : 0;
-
           checkedCountHint.textContent = `${checkedItems.length} dipilih`;
           antiStresTip.classList.toggle('is-visible', subtotal >= 80000);
 
           serviceLabel = 'Formatting Choice';
           if (checkedItems.length > 0) {
+            const res = applySingleDiscount(subtotal);
             detailText = checkedItems.map((it) => it.name).join(', ');
-            estimateTextForWa = formatRupiah(total);
-            subText = `${checkedItems.length} item satuan dipilih` +
-              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+            estimateTextForWa = formatRupiah(res.finalTotal);
+            subText =
+              `${checkedItems.length} item satuan dipilih` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}` : '') +
+              (hasDiscount ? discountSubSuffix : '.');
+            animateTotalNumber(res.finalTotal);
           } else {
             detailText = 'Belum ada item dipilih';
             estimateTextForWa = 'Belum dipilih (konsultasi item via WA)';
             subText = 'Pilih minimal 1 item layanan formatting di atas.';
+            animateTotalNumber(0);
           }
-
-          animateTotalNumber(total);
         } else if (serviceType === 'full-draft') {
           const rate = SITE_CONFIG.pricing.fullDraftRatePerPage;
           const subtotal = pages * rate;
-          const total = subtotal + speedObj.extra;
+          const res = applySingleDiscount(subtotal);
 
           serviceLabel = 'Shumon Full-Draft Pack (*Slot Terbatas)';
           detailText = `${pages} hal × ${formatRupiah(rate)}/hal`;
           activeBracketHint.textContent = `${formatRupiah(rate)} / hal (All Wahana/Stase)`;
           pageInfoForWa = `${pages} halaman`;
-          estimateTextForWa = formatRupiah(total);
-          subText = `Termasuk FREE formatting siap kumpul & konsultasi portofolio` +
-            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+          estimateTextForWa = formatRupiah(res.finalTotal);
+          subText =
+            `Termasuk FREE formatting siap kumpul & konsultasi portofolio` +
+            (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}` : '') +
+            (hasDiscount ? discountSubSuffix : '.');
 
-          animateTotalNumber(total);
+          animateTotalNumber(res.finalTotal);
         } else if (serviceType === 'flexible-choice') {
           serviceLabel = `Flexible Choice — ${selectedFlexObj.name}`;
 
           if (selectedFlexObj.type === 'per-page') {
             const subtotal = pages * selectedFlexObj.rate;
-            const total = subtotal + speedObj.extra;
+            const res = applySingleDiscount(subtotal);
 
             detailText = `${pages} hal × ${formatRupiah(selectedFlexObj.rate)}/hal`;
             activeBracketHint.textContent = `${formatRupiah(selectedFlexObj.rate)} / hal`;
             pageInfoForWa = `${pages} halaman`;
-            estimateTextForWa = formatRupiah(total);
-            subText = `Tarif menu Isi per BAB ${formatRupiah(selectedFlexObj.rate)}/hal` +
-              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+            estimateTextForWa = formatRupiah(res.finalTotal);
+            subText =
+              `Tarif menu Isi per BAB ${formatRupiah(selectedFlexObj.rate)}/hal` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}` : '') +
+              (hasDiscount ? discountSubSuffix : '.');
 
-            animateTotalNumber(total);
-} else if (selectedFlexObj.type === 'per-page-range') {
-            const minTotal = pages * selectedFlexObj.min + speedObj.extra;
-            const maxTotal = pages * selectedFlexObj.max + speedObj.extra;
-            const rangeDisplay = `${formatRupiah(minTotal)} – ${formatRupiah(maxTotal)}`;
+            animateTotalNumber(res.finalTotal);
+          } else if (selectedFlexObj.type === 'per-page-range') {
+            const res = applyRangeDiscount(
+              pages * selectedFlexObj.min,
+              pages * selectedFlexObj.max
+            );
 
             detailText = `${pages} hal × ${formatRupiah(selectedFlexObj.min)}–${formatRupiah(selectedFlexObj.max)}/hal`;
             activeBracketHint.textContent = `${formatRupiah(selectedFlexObj.min)} – ${formatRupiah(selectedFlexObj.max)} / hal`;
             pageInfoForWa = `${pages} halaman`;
-            estimateTextForWa = rangeDisplay;
-            subText = 'Tarif menyesuaikan tingkat revisi; estimasi final dikonfirmasi admin' +
-              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)}).` : '.');
+            estimateTextForWa = res.finalRange;
+            subText =
+              'Tarif menyesuaikan tingkat revisi; estimasi final dikonfirmasi admin' +
+              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)})` : '') +
+              (hasDiscount ? discountSubSuffix : '.');
 
             if (animFrameId) {
               cancelAnimationFrame(animFrameId);
               animFrameId = null;
             }
-            summaryTotalAmount.textContent = rangeDisplay;
+            summaryTotalAmount.textContent = res.finalRange;
             lastRenderedAmount = null;
           } else if (selectedFlexObj.type === 'range') {
-            const minTotal = selectedFlexObj.min + speedObj.extra;
-            const maxTotal = selectedFlexObj.max + speedObj.extra;
-            const rangeDisplay = `${formatRupiah(minTotal)} – ${formatRupiah(maxTotal)}`;
+            const res = applyRangeDiscount(selectedFlexObj.min, selectedFlexObj.max);
 
             detailText = 'Menyesuaikan tingkat kompleksitas tugas';
-            estimateTextForWa = rangeDisplay;
-            subText = 'Estimasi final dikonfirmasi admin setelah melihat brief/panduan' +
-              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)}).` : '.');
+            estimateTextForWa = res.finalRange;
+            subText =
+              'Estimasi final dikonfirmasi admin setelah melihat brief/panduan' +
+              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)})` : '') +
+              (hasDiscount ? discountSubSuffix : '.');
 
             if (animFrameId) {
               cancelAnimationFrame(animFrameId);
               animFrameId = null;
             }
-            summaryTotalAmount.textContent = rangeDisplay;
+            summaryTotalAmount.textContent = res.finalRange;
             lastRenderedAmount = null;
           } else {
-            const total = selectedFlexObj.price + speedObj.extra;
+            const res = applySingleDiscount(selectedFlexObj.price);
 
             detailText = 'Harga tetap per paket media';
-            estimateTextForWa = formatRupiah(total);
-            subText = `Paket ${selectedFlexObj.name}` +
-              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
+            estimateTextForWa = formatRupiah(res.finalTotal);
+            subText =
+              `Paket ${selectedFlexObj.name}` +
+              (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}` : '') +
+              (hasDiscount ? discountSubSuffix : '.');
 
-            animateTotalNumber(total);
+            animateTotalNumber(res.finalTotal);
           }
         }
 
@@ -4884,6 +5267,29 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
         summaryDetail.textContent = detailText;
         summaryDetailRow.style.display = 'flex';
         summarySpeed.textContent = speedObj.label;
+
+        if (summarySpeedRow) {
+          summarySpeedRow.classList.toggle('summary-row--last', !hasDiscount);
+        }
+        if (summaryDiscountRow && summaryDiscountLabel && summaryDiscountValue) {
+          if (hasDiscount) {
+            summaryDiscountLabel.textContent = discountLabelText;
+            summaryDiscountValue.textContent = `-${discountValueForWa}`;
+            summaryDiscountRow.style.display = 'flex';
+          } else {
+            summaryDiscountRow.style.display = 'none';
+          }
+        }
+        if (summaryTotalOriginal) {
+          if (hasDiscount) {
+            summaryTotalOriginal.textContent = originalTotalTextForWa;
+            summaryTotalOriginal.classList.add('is-visible');
+          } else {
+            summaryTotalOriginal.textContent = '';
+            summaryTotalOriginal.classList.remove('is-visible');
+          }
+        }
+
         summaryTotalSub.textContent = subText;
 
         // Susun pesan WhatsApp terformat rapi
@@ -4901,7 +5307,13 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
         if (pageInfoForWa) lines.push(`• Jumlah Halaman: ${pageInfoForWa}`);
         if (serviceType === 'formatting-choice') lines.push(`• Item Terpilih: ${detailText}`);
         lines.push(`• Kecepatan: ${speedObj.label}`);
-        lines.push(`• Estimasi Biaya: ${estimateTextForWa}`);
+        if (hasDiscount) {
+          lines.push(`• Harga Awal: ${originalTotalTextForWa}`);
+          lines.push(`• ${discountWaLabel}: Hemat ${discountValueForWa}`);
+          lines.push(`• Estimasi Total Akhir: ${estimateTextForWa}`);
+        } else {
+          lines.push(`• Estimasi Biaya: ${estimateTextForWa}`);
+        }
         if (customerNote) lines.push(`• Catatan: ${customerNote}`);
         lines.push('');
         lines.push('Mohon informasi ketersediaan slot & langkah selanjutnya. Terima kasih!');
@@ -4935,10 +5347,26 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
         calculateAndRender(true);
       });
 
-      // Pembaruan link WA real-time saat mengetik kolom opsional (tanpa pulse berlebih)
+ // Pembaruan link WA real-time saat mengetik kolom opsional (tanpa pulse berlebih)
       [customerNameInput, customerCampusInput, customerNoteInput].forEach((inputEl) => {
         inputEl.addEventListener('input', () => calculateAndRender(false));
       });
+
+      // Event listener kode promo
+      if (promoApplyBtn) {
+        promoApplyBtn.addEventListener('click', handleApplyPromo);
+      }
+      if (promoClearBtn) {
+        promoClearBtn.addEventListener('click', handleClearPromo);
+      }
+      if (promoCodeInput) {
+        promoCodeInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            handleApplyPromo();
+          }
+        });
+      }
 
       // Tombol CTA di dalam kartu pricelist otomatis memilih paket & scroll ke kalkulator
       document.querySelectorAll('[data-select-service]').forEach((btn) => {
@@ -5037,13 +5465,14 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       };
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
-      let selectedRating = 5;
+   let selectedRating = 5;
       let hoverRating = 0;
       let lastAddedId = null;
       let remoteTestimonials = [];
       let isLoadingRemote = true;
       let isSubmitting = false;
       let hasLoadError = false;
+      let lastSubmittedTestimonial = null;
 
       function escapeRegExp(str) {
         return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -5419,8 +5848,11 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
                 showError(`Maksimal ${MAX_CHARS} karakter. Kurangi sebagian teks sebelum menambahkan saran lain.`);
                 return;
               }
-              textInput.value = nextText;
+             textInput.value = nextText;
               clearError();
+            }
+            if (textInput.value.trim().length > 0) {
+              lastSubmittedTestimonial = null;
             }
             updateCharCounter();
             syncChipStates();
@@ -5431,24 +5863,41 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         });
       }
 
+    function getActiveWaPayload() {
+        const currentText = textInput.value.trim();
+        if (currentText.length === 0 && lastSubmittedTestimonial) {
+          return { isSubmitted: true, ...lastSubmittedTestimonial };
+        }
+        return {
+          isSubmitted: false,
+          name: nameInput.value.trim() || 'Shumon Cust',
+          campus: campusInput.value.trim(),
+          service: serviceSelect.value.trim(),
+          rating: selectedRating >= 1 && selectedRating <= 5 ? selectedRating : 0,
+          text: currentText
+        };
+      }
+
       function buildTestimonialWaMessage() {
-        const name = nameInput.value.trim() || 'Shumon Cust';
-        const campus = campusInput.value.trim();
-        const service = serviceSelect.value.trim();
-        const text = textInput.value.trim();
-        const ratingValue = selectedRating >= 1 && selectedRating <= 5 ? selectedRating : 0;
+        const data = getActiveWaPayload();
+        const opening = data.isSubmitted
+          ? 'Halo Admin SHUMON REVISION, saya sudah mengisi testimoni di website dan ingin konfirmasi untuk klaim diskon pesanan berikutnya:'
+          : 'Halo Admin SHUMON REVISION, saya ingin mengirim testimoni sekaligus konfirmasi untuk klaim diskon pesanan berikutnya:';
+        const closing = data.isSubmitted
+          ? 'Mohon konfirmasi ya, terima kasih!'
+          : 'Boleh ditampilkan di website SHUMON REVISION. Mohon info diskonnya ya, terima kasih!';
 
         const lines = [
-          'Halo Admin SHUMON REVISION, berikut testimoni saya untuk layanan Anda:',
+          opening,
           '',
-          `• Nama: ${name}`
+          `• Nama: ${data.name}`
         ];
-        if (campus) lines.push(`• Kampus / Stase: ${campus}`);
-        if (service) lines.push(`• Layanan: ${service}`);
-        lines.push(`• Rating: ${ratingValue}/5 love`);
-        lines.push(`• Testimoni: ${text}`);
+        if (data.campus) lines.push(`• Kampus / Stase: ${data.campus}`);
+        if (data.service) lines.push(`• Layanan: ${data.service}`);
+        lines.push(`• Rating: ${data.rating}/5 love`);
+        lines.push(`• Testimoni: ${data.text}`);
         lines.push('');
-        lines.push('Terima kasih! Boleh ditampilkan di website SHUMON REVISION.');
+        lines.push(closing);
         return lines.join('\n');
       }
 
@@ -5457,8 +5906,14 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         waBtn.setAttribute('href', buildWhatsAppUrl(buildTestimonialWaMessage()));
       }
 
-      function validateForm() {
+      function validateForm(options = {}) {
+        const allowLastSubmitted = Boolean(options.allowLastSubmitted);
         const text = textInput.value.trim();
+
+        if (allowLastSubmitted && text.length === 0 && lastSubmittedTestimonial) {
+          clearError();
+          return true;
+        }
         if (selectedRating < 1 || selectedRating > 5) {
           showError('Yuk pilih rating 1 sampai 5 love terlebih dahulu.');
           if (loveButtons[0]) loveButtons[0].focus();
@@ -5670,9 +6125,12 @@ function getAllTestimonials() {
       });
 
       // Sinkronisasi textarea, chip, karakter, & link WA
-      textInput.addEventListener('input', () => {
+    textInput.addEventListener('input', () => {
         if (textInput.value.length > MAX_CHARS) {
           textInput.value = textInput.value.slice(0, MAX_CHARS);
+        }
+        if (textInput.value.trim().length > 0) {
+          lastSubmittedTestimonial = null;
         }
         updateCharCounter();
         syncChipStates();
@@ -5688,10 +6146,10 @@ function getAllTestimonials() {
         el.addEventListener('change', updateWaLink);
       });
 
-      // Validasi saat klik Kirim ke Admin WA
+      // Validasi saat klik Kirim ke Admin WA (dukung ulasan terakhir yang baru dikirim)
       if (waBtn) {
         waBtn.addEventListener('click', (event) => {
-          if (!validateForm()) {
+          if (!validateForm({ allowLastSubmitted: true })) {
             event.preventDefault();
             return;
           }
@@ -5726,12 +6184,20 @@ function getAllTestimonials() {
             lastAddedId = savedItem.id;
           }
 
+lastSubmittedTestimonial = {
+            name: payload.name,
+            campus: payload.campus,
+            service: payload.service,
+            rating: payload.rating,
+            text: payload.text
+          };
+
           hasLoadError = false;
           isLoadingRemote = false;
           hideStatusBanner();
           renderTestimonials();
 
-          // Reset form & chip suggest ke kondisi awal bersih
+          // Reset form & chip suggest ke kondisi awal bersih (data WA tetap tersimpan sementara)
           form.reset();
           selectedRating = 5;
           hoverRating = 0;
@@ -5741,7 +6207,7 @@ function getAllTestimonials() {
           clearError();
           updateWaLink();
 
-          showToast('Terima kasih! Testimonimu berhasil disimpan & tampil untuk semua pengunjung.');
+          showToast('Terima kasih! Testimonimu tersimpan — klik "Kirim ke Admin WA" untuk klaim diskon.');
         } catch (err) {
           showError(
             err && err.message
