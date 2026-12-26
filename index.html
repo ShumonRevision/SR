@@ -2271,6 +2271,10 @@
        18B. SECTION TESTIMONI (#testimoni)
        Menggunakan tepat 6 warna brand & ikon love (hati) SVG inline.
        ========================================================= */
+    #testimoni {
+      scroll-margin-top: calc(var(--header-height) + 16px);
+    }
+
     .testimonial-stack {
       display: flex;
       flex-direction: column;
@@ -2673,11 +2677,114 @@
       color: var(--color-light-gray);
     }
 
-    /* Grid Kartu Testimoni */
+   /* Grid Kartu Testimoni & Progressive Disclosure */
+    .testimonial-disclosure {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .testimonial-disclosure[hidden],
+    .testimonial-fade-overlay[hidden],
+    .testimonial-collapse-row[hidden],
+    .testimonial-toggle-btn[hidden] {
+      display: none;
+    }
+
+    .testimonial-grid-fold {
+      position: relative;
+      margin: -6px -6px 0;
+      overflow: hidden;
+      transition: max-height 0.48s var(--ease-smooth);
+    }
+
     .testimonial-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
+      padding: 6px 6px 14px;
+    }
+
+    .testimonial-card.is-fold-hidden {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .testimonial-fade-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: 84px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 12px 2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(244, 246, 248, 0) 0%,
+        rgba(244, 246, 248, 0.24) 24%,
+        rgba(244, 246, 248, 0.72) 54%,
+        rgba(244, 246, 248, 0.96) 82%,
+        var(--color-mist) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .testimonial-collapse-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .testimonial-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      color: var(--color-slate-gray);
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      cursor: pointer;
+      pointer-events: auto;
+      transition:
+        opacity 0.2s ease,
+        transform 0.22s var(--ease-smooth);
+    }
+
+    .testimonial-toggle-btn:hover {
+      opacity: 0.72;
+    }
+
+    .testimonial-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .testimonial-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-smooth);
+    }
+
+    .testimonial-toggle-btn--more:hover svg {
+      transform: translateY(3px);
+    }
+
+    .testimonial-toggle-btn--less:hover svg {
+      transform: translateY(-3px);
     }
 
     .testimonial-card {
@@ -3532,11 +3639,17 @@
         transition-duration: 0.01ms !important;
       }
 
-      .reveal,
+    .reveal,
       .testimonial-card.is-new {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
+      }
+
+      .testimonial-grid-fold,
+      .testimonial-toggle-btn,
+      .testimonial-toggle-btn svg {
+        transition: none !important;
       }
 
       .promo-badge-dot,
@@ -4792,7 +4905,42 @@ Khusus Mahasiswa Profesi Apoteker
               <p id="testimonialEmptyText">Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!</p>
             </div>
 
-            <div class="testimonial-grid" id="testimonialGrid" aria-live="polite"></div>
+   <div class="testimonial-disclosure" id="testimonialDisclosure" hidden>
+              <div class="testimonial-grid-fold" id="testimonialGridFold">
+                <div class="testimonial-grid" id="testimonialGrid" aria-live="polite"></div>
+                <div class="testimonial-fade-overlay" id="testimonialFadeOverlay" aria-hidden="true" hidden>
+                  <button
+                    type="button"
+                    class="testimonial-toggle-btn testimonial-toggle-btn--more"
+                    id="testimonialMoreBtn"
+                    aria-expanded="false"
+                    aria-controls="testimonialGrid"
+                    hidden
+                  >
+                    <span id="testimonialMoreLabel">Lihat lebih banyak</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="testimonial-collapse-row" id="testimonialCollapseRow" hidden>
+                <button
+                  type="button"
+                  class="testimonial-toggle-btn testimonial-toggle-btn--less"
+                  id="testimonialLessBtn"
+                  aria-expanded="true"
+                  aria-controls="testimonialGrid"
+                  hidden
+                >
+                  <span id="testimonialLessLabel">Lihat lebih sedikit</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -5194,6 +5342,22 @@ Khusus Mahasiswa Profesi Apoteker
         // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' }
       ],
 
+      /* ---------------------------------------------------------
+         TAMPILAN BERTAHAP DAFTAR TESTIMONI (PROGRESSIVE DISCLOSURE)
+         - initialVisible: jumlah kartu penuh saat awal / tertutup.
+         - loadStep: tambahan kartu setiap klik "Lihat lebih banyak".
+         - peekRatio: proporsi kartu berikutnya yang mengintip (0.45–0.55).
+         - scrollOffsetPx: jarak tambahan di bawah sticky header (72px + 16px = 88px).
+         --------------------------------------------------------- */
+      testimonialDisplay: {
+        initialVisible: 2,
+        loadStep: 4,
+        peekRatio: 0.5,
+        expandLabel: 'Lihat lebih banyak',
+        collapseLabel: 'Lihat lebih sedikit',
+        scrollOffsetPx: 16
+      },
+      
       /* ---------------------------------------------------------
          KECEPATAN PENGERJAAN
          --------------------------------------------------------- */
@@ -6343,13 +6507,43 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       const totalCountEl = document.getElementById('testimonialTotalCount');
       const statusBannerEl = document.getElementById('testimonialStatusBanner');
       const statusBannerTextEl = document.getElementById('testimonialStatusBannerText');
+    const sectionEl = document.getElementById('testimoni');
       const loadingStateEl = document.getElementById('testimonialLoadingState');
       const emptyStateEl = document.getElementById('testimonialEmptyState');
       const emptyTextEl = document.getElementById('testimonialEmptyText');
+      const disclosureEl = document.getElementById('testimonialDisclosure');
+      const foldEl = document.getElementById('testimonialGridFold');
+      const fadeOverlayEl = document.getElementById('testimonialFadeOverlay');
+      const moreBtn = document.getElementById('testimonialMoreBtn');
+      const moreLabelEl = document.getElementById('testimonialMoreLabel');
+      const collapseRowEl = document.getElementById('testimonialCollapseRow');
+      const lessBtn = document.getElementById('testimonialLessBtn');
+      const lessLabelEl = document.getElementById('testimonialLessLabel');
       const gridEl = document.getElementById('testimonialGrid');
 
       if (!form || !loveGroup || !chipsContainer || !textInput || !gridEl) return;
 
+      const displayCfg =
+        SITE_CONFIG.testimonialDisplay && typeof SITE_CONFIG.testimonialDisplay === 'object'
+          ? SITE_CONFIG.testimonialDisplay
+          : {};
+      const INITIAL_VISIBLE = Math.max(1, parseInt(displayCfg.initialVisible, 10) || 2);
+      const LOAD_STEP = Math.max(1, parseInt(displayCfg.loadStep, 10) || 4);
+      const rawPeekRatio = Number(displayCfg.peekRatio);
+      const PEEK_RATIO = Number.isFinite(rawPeekRatio)
+        ? Math.min(0.9, Math.max(0.1, rawPeekRatio))
+        : 0.5;
+      const EXPAND_LABEL =
+        typeof displayCfg.expandLabel === 'string' && displayCfg.expandLabel.trim()
+          ? displayCfg.expandLabel.trim()
+          : 'Lihat lebih banyak';
+      const COLLAPSE_LABEL =
+        typeof displayCfg.collapseLabel === 'string' && displayCfg.collapseLabel.trim()
+          ? displayCfg.collapseLabel.trim()
+          : 'Lihat lebih sedikit';
+      const SCROLL_OFFSET_EXTRA_PX = Number.isFinite(Number(displayCfg.scrollOffsetPx))
+        ? Math.max(0, Number(displayCfg.scrollOffsetPx))
+        : 16;
       const MAX_CHARS = 300;
       const MIN_CHARS = 5;
       const API_TIMEOUT_MS = 12000;
@@ -6366,7 +6560,7 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       };
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
-   let selectedRating = 5;
+  let selectedRating = 5;
       let hoverRating = 0;
       let lastAddedId = null;
       let remoteTestimonials = [];
@@ -6374,6 +6568,9 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       let isSubmitting = false;
       let hasLoadError = false;
       let lastSubmittedTestimonial = null;
+      let visibleCount = INITIAL_VISIBLE;
+      let foldTransitionTimer = null;
+      let resizeDebounceTimer = null;
 
       function escapeRegExp(str) {
         return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -6857,6 +7054,152 @@ function getAllTestimonials() {
         });
       }
 
+     function syncScrollMarginTop() {
+        if (!sectionEl) return;
+        const headerEl = document.getElementById('siteHeader');
+        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 72;
+        sectionEl.style.scrollMarginTop = `${Math.round(headerHeight + SCROLL_OFFSET_EXTRA_PX)}px`;
+      }
+
+      function setCardFoldHidden(card, hidden) {
+        card.classList.toggle('is-fold-hidden', hidden);
+        if (hidden) {
+          card.setAttribute('aria-hidden', 'true');
+          card.setAttribute('inert', '');
+          if ('inert' in card) card.inert = true;
+        } else {
+          card.removeAttribute('aria-hidden');
+          card.removeAttribute('inert');
+          if ('inert' in card) card.inert = false;
+        }
+      }
+
+      function applyDisclosureLayout(options = {}) {
+        const animate = Boolean(options.animate);
+        if (!disclosureEl || !foldEl || !fadeOverlayEl || !moreBtn || !collapseRowEl || !lessBtn) {
+          return;
+        }
+
+        clearTimeout(foldTransitionTimer);
+        foldTransitionTimer = null;
+
+        const cards = Array.from(gridEl.querySelectorAll('.testimonial-card'));
+        const total = cards.length;
+
+        if (total === 0) {
+          disclosureEl.hidden = true;
+          foldEl.classList.remove('is-clipped');
+          foldEl.style.maxHeight = 'none';
+          fadeOverlayEl.hidden = true;
+          fadeOverlayEl.style.height = '';
+          moreBtn.hidden = true;
+          collapseRowEl.hidden = true;
+          lessBtn.hidden = true;
+          return;
+        }
+
+        disclosureEl.hidden = false;
+
+        // Kondisi (a): total <= initialVisible (2) — semua tampil penuh, tanpa gradasi & tombol
+        if (total <= INITIAL_VISIBLE) {
+          visibleCount = INITIAL_VISIBLE;
+          cards.forEach((card) => setCardFoldHidden(card, false));
+          foldEl.classList.remove('is-clipped');
+          foldEl.style.maxHeight = 'none';
+          fadeOverlayEl.hidden = true;
+          fadeOverlayEl.style.height = '';
+          moreBtn.hidden = true;
+          moreBtn.setAttribute('aria-expanded', 'false');
+          collapseRowEl.hidden = true;
+          lessBtn.hidden = true;
+          lessBtn.setAttribute('aria-expanded', 'false');
+          return;
+        }
+
+        // Kondisi (d): terbuka penuh — gradasi hilang, hanya "Lihat lebih sedikit"
+        if (visibleCount >= total) {
+          cards.forEach((card) => setCardFoldHidden(card, false));
+          foldEl.classList.remove('is-clipped');
+          fadeOverlayEl.hidden = true;
+          fadeOverlayEl.style.height = '';
+          moreBtn.hidden = true;
+          moreBtn.setAttribute('aria-expanded', 'false');
+          collapseRowEl.hidden = false;
+          lessBtn.hidden = false;
+          lessBtn.setAttribute('aria-expanded', 'true');
+
+          const targetFullHeight = Math.ceil(gridEl.scrollHeight);
+          if (animate && !prefersReducedMotion && foldEl.style.maxHeight && foldEl.style.maxHeight !== 'none') {
+            foldEl.style.maxHeight = `${targetFullHeight}px`;
+            foldTransitionTimer = setTimeout(() => {
+              if (visibleCount >= gridEl.querySelectorAll('.testimonial-card').length) {
+                foldEl.style.maxHeight = 'none';
+              }
+            }, 520);
+          } else {
+            foldEl.style.maxHeight = 'none';
+          }
+          return;
+        }
+
+        // Kondisi (b) & (c): masih ada kartu di balik gradasi mengintip
+        visibleCount = Math.max(INITIAL_VISIBLE, Math.min(visibleCount, total));
+        cards.forEach((card, idx) => setCardFoldHidden(card, idx >= visibleCount));
+
+        const gridRect = gridEl.getBoundingClientRect();
+        const gridStyle = window.getComputedStyle(gridEl);
+        const rowGap = parseFloat(gridStyle.rowGap) || parseFloat(gridStyle.gap) || 16;
+        const nextCard = cards[visibleCount];
+        const nextRect = nextCard.getBoundingClientRect();
+
+        // Pengaman bila container sedang tidak terukur (mis. tinggi 0)
+        if (nextRect.height <= 0) {
+          foldEl.classList.remove('is-clipped');
+          foldEl.style.maxHeight = 'none';
+          fadeOverlayEl.hidden = true;
+          return;
+        }
+
+        const nextRowTop = nextRect.top - gridRect.top;
+
+        // Ambil tinggi terbesar pada baris yang sama (desktop 2 kolom: kartu ke-3 & ke-4)
+        let nextRowHeight = nextRect.height;
+        cards.forEach((card, idx) => {
+          if (idx < visibleCount) return;
+          const rect = card.getBoundingClientRect();
+          if (Math.abs(rect.top - nextRect.top) < 4 && rect.height > nextRowHeight) {
+            nextRowHeight = rect.height;
+          }
+        });
+
+        const peekHeight = Math.round(nextRowHeight * PEEK_RATIO);
+        const targetMaxHeight = Math.max(0, Math.ceil(nextRowTop + peekHeight));
+        const fadeHeight = Math.max(84, Math.round(peekHeight + Math.min(rowGap * 0.5, 8)));
+
+        foldEl.classList.add('is-clipped');
+        fadeOverlayEl.hidden = false;
+        fadeOverlayEl.style.height = `${fadeHeight}px`;
+
+        moreBtn.hidden = false;
+        moreBtn.setAttribute('aria-expanded', 'false');
+
+        // Kondisi (c) tampilkan "Lihat lebih sedikit" terpisah di bawah gradasi; (b) sembunyikan
+        const showLess = visibleCount > INITIAL_VISIBLE;
+        collapseRowEl.hidden = !showLess;
+        lessBtn.hidden = !showLess;
+        lessBtn.setAttribute('aria-expanded', 'true');
+
+        if (animate && !prefersReducedMotion) {
+          if (!foldEl.style.maxHeight || foldEl.style.maxHeight === 'none') {
+            foldEl.style.maxHeight = `${Math.ceil(gridEl.scrollHeight)}px`;
+            void foldEl.offsetHeight;
+          }
+          foldEl.style.maxHeight = `${targetMaxHeight}px`;
+        } else {
+          foldEl.style.maxHeight = `${targetMaxHeight}px`;
+        }
+      }
+
       function renderTestimonials() {
         const items = getAllTestimonials();
         const total = items.length;
@@ -6871,8 +7214,9 @@ function getAllTestimonials() {
               summaryLovesEl.appendChild(createSmallLoveSvg(0, null));
             }
           }
-          gridEl.innerHTML = '';
+         gridEl.innerHTML = '';
           gridEl.style.display = 'none';
+          if (disclosureEl) disclosureEl.hidden = true;
           if (emptyStateEl) emptyStateEl.style.display = 'none';
           if (loadingStateEl) loadingStateEl.classList.add('is-visible');
           return;
@@ -6902,13 +7246,15 @@ function getAllTestimonials() {
               ? 'Daftar testimoni belum dapat ditampilkan saat ini. Kamu tetap bisa membagikan ulasan lewat WhatsApp admin.'
               : 'Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!';
           }
-          if (emptyStateEl) emptyStateEl.style.display = 'flex';
+       if (emptyStateEl) emptyStateEl.style.display = 'flex';
           gridEl.style.display = 'none';
+          if (disclosureEl) disclosureEl.hidden = true;
           lastAddedId = null;
           return;
         }
 
         if (emptyStateEl) emptyStateEl.style.display = 'none';
+        if (disclosureEl) disclosureEl.hidden = false;
         gridEl.style.display = 'grid';
 
         items.forEach((item) => {
@@ -6986,9 +7332,10 @@ function getAllTestimonials() {
           card.appendChild(topRow);
           card.appendChild(bodyText);
           card.appendChild(foot);
-          gridEl.appendChild(card);
+        gridEl.appendChild(card);
         });
 
+        applyDisclosureLayout({ animate: false });
         lastAddedId = null;
       }
 
@@ -7093,8 +7440,9 @@ lastSubmittedTestimonial = {
             text: payload.text
           };
 
-          hasLoadError = false;
+    hasLoadError = false;
           isLoadingRemote = false;
+          visibleCount = INITIAL_VISIBLE;
           hideStatusBanner();
           renderTestimonials();
 
@@ -7119,6 +7467,57 @@ lastSubmittedTestimonial = {
           setSubmittingState(false);
         }
       });
+
+  // Label tombol & scroll-margin-top dari SITE_CONFIG.testimonialDisplay
+      if (moreLabelEl) moreLabelEl.textContent = EXPAND_LABEL;
+      if (lessLabelEl) lessLabelEl.textContent = COLLAPSE_LABEL;
+      syncScrollMarginTop();
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          const total = gridEl.querySelectorAll('.testimonial-card').length;
+          visibleCount = Math.min(total, visibleCount + LOAD_STEP);
+          applyDisclosureLayout({ animate: true });
+
+          // Jaga fokus keyboard bila tombol "Lihat lebih banyak" disembunyikan saat terbuka penuh
+          if (moreBtn.hidden && lessBtn && !lessBtn.hidden) {
+            lessBtn.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      if (lessBtn) {
+        lessBtn.addEventListener('click', () => {
+          visibleCount = INITIAL_VISIBLE;
+          syncScrollMarginTop();
+          applyDisclosureLayout({ animate: true });
+
+          if (sectionEl) {
+            sectionEl.scrollIntoView({
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+              block: 'start'
+            });
+          }
+
+          if (moreBtn && !moreBtn.hidden) {
+            moreBtn.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeDebounceTimer);
+        resizeDebounceTimer = setTimeout(() => {
+          syncScrollMarginTop();
+          applyDisclosureLayout({ animate: false });
+        }, 120);
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          applyDisclosureLayout({ animate: false });
+        });
+      }
 
       // Inisialisasi awal & muat testimoni otomatis dari Google Sheets
       renderSuggestChips();
