@@ -101,9 +101,15 @@
       text-rendering: optimizeLegibility;
     }
 
-    body.drawer-open {
+   body.drawer-open {
       overflow: hidden;
     }
+
+    /* TAMBAHKAN MULAI SINI */
+    body.promo-open {
+      overflow: hidden;
+    }
+    /* SAMPAI SINI */
 
     h1, h2, h3, h4 {
       font-family: var(--font-heading);
@@ -2878,6 +2884,638 @@
     }
 
     /* =========================================================
+       18C. POP-UP PROMO OTOMATIS & TOMBOL NOTIFIKASI KIRI BAWAH
+       Menggunakan tepat 6 warna brand SHUMON REVISION.
+       ========================================================= */
+    .promo-fab {
+      position: fixed;
+      left: 18px;
+      bottom: 20px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 48px;
+      min-width: 48px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      border: 1.5px solid var(--color-light-gray);
+      box-shadow: var(--shadow-lg);
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      transition:
+        opacity 0.28s var(--ease-smooth),
+        visibility 0.28s var(--ease-smooth),
+        transform 0.28s var(--ease-smooth),
+        background-color 0.22s ease,
+        border-color 0.22s ease;
+    }
+
+    .promo-fab:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .promo-fab:active {
+      transform: scale(0.95);
+    }
+
+    .promo-fab[hidden] {
+      display: none !important;
+    }
+
+    body.drawer-open .promo-fab,
+    body.promo-open .promo-fab {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+    }
+
+    .promo-fab__icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .promo-fab__label {
+      display: none;
+      line-height: 1;
+    }
+
+    .promo-fab__badge {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      border: 2px solid var(--color-white);
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(82, 96, 109, 0.14);
+      animation: promoBadgePulse 2.4s ease-in-out infinite;
+    }
+
+    .promo-fab.is-seen .promo-fab__badge {
+      animation: none;
+      background-color: var(--color-powder-blue);
+      opacity: 0.82;
+    }
+
+    @keyframes promoBadgePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(167, 199, 231, 0.65);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 6px rgba(167, 199, 231, 0);
+      }
+    }
+
+    .promo-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background-color: rgba(82, 96, 109, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-smooth), visibility 0.28s var(--ease-smooth);
+    }
+
+    .promo-popup-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .promo-popup-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 1310;
+      width: min(500px, calc(100vw - 24px));
+      max-height: min(90vh, 720px);
+      max-height: min(90dvh, 720px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(82, 96, 109, 0.2);
+      transform: translate(-50%, -46%) scale(0.95);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.3s var(--ease-smooth),
+        transform 0.34s var(--ease-smooth),
+        visibility 0.3s var(--ease-smooth);
+    }
+
+    .promo-popup-dialog.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .promo-popup-head {
+      position: relative;
+      padding: 22px 20px 18px;
+      background-color: var(--color-white);
+      border-bottom: 1px solid rgba(203, 210, 217, 0.65);
+      overflow: hidden;
+    }
+
+    .promo-popup-head::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(200, 223, 242, 0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 223, 242, 0.32) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, var(--color-slate-gray) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, var(--color-slate-gray) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .promo-popup-blob {
+      position: absolute;
+      top: -64px;
+      right: -52px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 223, 242, 0.65) 0%, rgba(200, 223, 242, 0) 70%);
+      pointer-events: none;
+    }
+
+    .promo-popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .promo-popup-close:hover {
+      background-color: var(--color-mist);
+      border-color: var(--color-ice-blue);
+    }
+
+    .promo-popup-head__inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-inline: 22px;
+    }
+
+    .promo-popup-logo-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .promo-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-slate-gray);
+      animation: promoDotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes promoDotPulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    .promo-popup-title {
+      font-size: clamp(1.22rem, 3.8vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      color: var(--color-slate-gray);
+    }
+
+    .promo-popup-subtitle {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 390px;
+    }
+
+    .promo-popup-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .promo-voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .promo-voucher {
+      position: relative;
+      background-color: var(--color-mist);
+      border: 1px solid var(--color-light-gray);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .promo-voucher:hover {
+      border-color: var(--color-ice-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .promo-voucher[hidden] {
+      display: none !important;
+    }
+
+    .promo-voucher__top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px 12px;
+    }
+
+    .promo-voucher__pct {
+      min-width: 68px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      background-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+
+    .promo-voucher__pct--soft {
+      background-color: var(--color-powder-blue);
+    }
+
+    .promo-voucher__pct-val {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .promo-voucher__pct-off {
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .promo-voucher__info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .promo-voucher__title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-slate-gray);
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+
+    .promo-voucher__title svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .promo-voucher__desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .promo-voucher__divider {
+      position: relative;
+      height: 0;
+      border-top: 1px dashed var(--color-light-gray);
+      margin-inline: 12px;
+    }
+
+    .promo-voucher__divider::before,
+    .promo-voucher__divider::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--color-white);
+      border: 1px solid var(--color-light-gray);
+    }
+
+    .promo-voucher__divider::before {
+      left: -20px;
+    }
+
+    .promo-voucher__divider::after {
+      right: -20px;
+    }
+
+    .promo-voucher__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 12px;
+    }
+
+    .promo-code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background-color: var(--color-white);
+      border: 1px dashed var(--color-slate-gray);
+      max-width: 100%;
+    }
+
+    .promo-code-text {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--color-slate-gray);
+      text-transform: uppercase;
+    }
+
+    .promo-voucher__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .promo-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .promo-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .promo-action-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .promo-action-btn--copy {
+      background-color: var(--color-white);
+      color: var(--color-slate-gray);
+      border: 1px solid var(--color-light-gray);
+    }
+
+    .promo-action-btn--copy:hover {
+      background-color: var(--color-powder-blue);
+      border-color: var(--color-ice-blue);
+    }
+
+    .promo-action-btn--primary {
+      background-color: var(--color-ice-blue);
+      color: var(--color-slate-gray);
+      border: 1px solid var(--color-ice-blue);
+    }
+
+    .promo-action-btn--primary:hover {
+      background-color: var(--color-powder-blue);
+    }
+
+    .promo-action-btn--soft {
+      background-color: var(--color-powder-blue);
+      color: var(--color-slate-gray);
+      border: 1px solid transparent;
+    }
+
+    .promo-action-btn--soft:hover {
+      background-color: var(--color-ice-blue);
+    }
+
+    .promo-combo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background-color: rgba(200, 223, 242, 0.34);
+      border: 1px dashed var(--color-ice-blue);
+    }
+
+    .promo-combo[hidden] {
+      display: none !important;
+    }
+
+    .promo-combo__main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .promo-combo__label {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--color-slate-gray);
+      line-height: 1.3;
+    }
+
+    .promo-combo__desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .promo-combo__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .promo-trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      padding-top: 2px;
+    }
+
+    .promo-trust__chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-mist);
+      border: 1px solid rgba(203, 210, 217, 0.75);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-slate-gray);
+      line-height: 1.2;
+    }
+
+    .promo-trust__chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .promo-popup-foot {
+      text-align: center;
+      padding-top: 2px;
+    }
+
+    .promo-later-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .promo-later-btn:hover {
+      background-color: var(--color-mist);
+      color: var(--color-slate-gray);
+    }
+
+    .toast {
+      bottom: 84px;
+    }
+
+    body.promo-open .toast {
+      bottom: 24px;
+    }
+
+    @media (min-width: 520px) {
+      .promo-fab {
+        padding: 0 16px;
+      }
+
+      .promo-fab__label {
+        display: inline;
+      }
+
+      .promo-popup-body {
+        padding: 18px 22px 20px;
+      }
+
+      .promo-popup-head {
+        padding: 24px 26px 20px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .toast {
+        bottom: 28px;
+      }
+    }
+
+    @media print {
+      .promo-fab,
+      .promo-popup-overlay,
+      .promo-popup-dialog {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================
        19. AKSESIBILITAS: PREFERS-REDUCED-MOTION
        Mematikan animasi bagi pengguna yang sensitif terhadap gerak.
        ========================================================= */
@@ -2900,7 +3538,17 @@
         transform: none !important;
         animation: none !important;
       }
+
+      .promo-badge-dot,
+      .promo-fab__badge,
+      .promo-popup-overlay,
+      .promo-popup-dialog,
+      .promo-fab {
+        animation: none !important;
+        transition: none !important;
+      }
     }
+    
  .footer-contact-group {
       display: inline-grid;
       grid-template-columns: minmax(0, max-content);
@@ -4246,6 +4894,224 @@ Khusus Mahasiswa Profesi Apoteker
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
       </svg>
     </a>
+ </div>
+
+  <!-- =========================================================
+       L. TOMBOL NOTIFIKASI & POP-UP PROMO OTOMATIS
+       ========================================================= -->
+  <button
+    type="button"
+    class="promo-fab"
+    id="promoFab"
+    aria-label="Lihat promo spesial SHUMON REVISION"
+    aria-haspopup="dialog"
+    aria-controls="promoPopupDialog"
+    aria-expanded="false"
+  >
+    <svg class="promo-fab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 12 20 22 4 22 4 12"></polyline>
+      <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+      <line x1="12" y1="22" x2="12" y2="7"></line>
+      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+    </svg>
+    <span class="promo-fab__label" id="promoFabLabel">Promo</span>
+    <span class="promo-fab__badge" id="promoFabBadge" aria-label="2 promo aktif">2</span>
+  </button>
+
+  <div class="promo-popup-overlay" id="promoPopupOverlay" aria-hidden="true"></div>
+
+  <div
+    class="promo-popup-dialog"
+    id="promoPopupDialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="promoPopupTitle"
+    aria-describedby="promoPopupSubtitle"
+    aria-hidden="true"
+  >
+    <div class="promo-popup-head">
+      <div class="promo-popup-blob" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="promo-popup-close"
+        id="promoPopupClose"
+        aria-label="Tutup promo"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="promo-popup-head__inner">
+        <div class="promo-popup-logo-row">
+          <span class="brand-logo-wrap" data-logo-wrap>
+            <img
+              src="logo.png"
+              alt="Logo SHUMON REVISION"
+              class="brand-logo"
+              width="40"
+              height="40"
+            />
+            <span class="brand-logo-fallback" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12.5" cy="14" r="8.5"></circle>
+                <circle cx="10" cy="12.8" r="1.2"></circle>
+                <circle cx="15" cy="12.8" r="1.2"></circle>
+                <path d="M9.8 17c1.4 1.2 4 1.2 5.4 0"></path>
+                <path d="M20.5 7.5l4-2.5 1.5 2.4-4.5 11.6-3.2 2.2.2-3.8z"></path>
+              </svg>
+            </span>
+          </span>
+          <span class="promo-badge">
+            <span class="promo-badge-dot" aria-hidden="true"></span>
+            <span id="promoPopupBadgeText">Promo Spesial</span>
+          </span>
+        </div>
+
+        <h2 class="promo-popup-title" id="promoPopupTitle">Hemat Lebih Banyak di Orderanmu!</h2>
+        <p class="promo-popup-subtitle" id="promoPopupSubtitle">
+          Khusus mahasiswa Profesi Apoteker &amp; PKPA — gunakan voucher di kalkulator atau kirim testimoni.
+        </p>
+      </div>
+    </div>
+
+    <div class="promo-popup-body">
+      <div class="promo-voucher-list">
+        <!-- Kartu Voucher 1: First-Time Order (SRC10) -->
+        <article class="promo-voucher" id="promoVoucherFirstCard">
+          <div class="promo-voucher__top">
+            <div class="promo-voucher__pct">
+              <span class="promo-voucher__pct-val" id="promoFirstPct">10%</span>
+              <span class="promo-voucher__pct-off" id="promoFirstSuffix">OFF</span>
+            </div>
+            <div class="promo-voucher__info">
+              <h3 class="promo-voucher__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+                <span id="promoFirstTitle">First-Time Order</span>
+              </h3>
+              <p class="promo-voucher__desc" id="promoFirstDesc">
+                Khusus pemesanan pertamamu di SHUMON REVISION.
+              </p>
+            </div>
+          </div>
+
+          <div class="promo-voucher__divider" aria-hidden="true"></div>
+
+          <div class="promo-voucher__bottom">
+            <span class="promo-code-box">
+              <span class="promo-code-text" id="promoFirstCodeText">SRC10</span>
+            </span>
+            <div class="promo-voucher__actions">
+              <button type="button" class="promo-action-btn promo-action-btn--copy" id="promoCopyFirstBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin</span>
+              </button>
+              <button type="button" class="promo-action-btn promo-action-btn--primary" id="promoApplyFirstBtn">
+                <span>Pakai di Kalkulator</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu Voucher 2: Testimoni di Website (TESTI5) — Ikon LOVE SVG Inline -->
+        <article class="promo-voucher" id="promoVoucherTestiCard">
+          <div class="promo-voucher__top">
+            <div class="promo-voucher__pct promo-voucher__pct--soft">
+              <span class="promo-voucher__pct-val" id="promoTestiPct">5%</span>
+              <span class="promo-voucher__pct-off" id="promoTestiSuffix">OFF</span>
+            </div>
+            <div class="promo-voucher__info">
+              <h3 class="promo-voucher__title">
+                <svg viewBox="0 0 24 24" fill="#A7C7E7" stroke="#52606D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span id="promoTestiTitle">Testimoni di Website</span>
+              </h3>
+              <p class="promo-voucher__desc" id="promoTestiDesc">
+                Tulis ulasan pengalamanmu di web &amp; konfirmasi ke WA admin.
+              </p>
+            </div>
+          </div>
+
+          <div class="promo-voucher__divider" aria-hidden="true"></div>
+
+          <div class="promo-voucher__bottom">
+            <span class="promo-code-box">
+              <span class="promo-code-text" id="promoTestiCodeText">TESTI5</span>
+            </span>
+            <div class="promo-voucher__actions">
+              <button type="button" class="promo-action-btn promo-action-btn--copy" id="promoCopyTestiBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin</span>
+              </button>
+              <button type="button" class="promo-action-btn promo-action-btn--soft" id="promoGoTestiBtn">
+                <span>Tulis Testimoni</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Strip Opsional Bonus Gabungan (TSTSRC15) — dikontrol via SITE_CONFIG.promoPopup.showComboPromo -->
+      <div class="promo-combo" id="promoComboStrip" hidden>
+        <div class="promo-combo__main">
+          <span class="promo-combo__label" id="promoComboLabel">Bonus Gabungan: Hemat 15% (TSTSRC15)</span>
+          <span class="promo-combo__desc" id="promoComboDesc">Order pertama sekaligus kirim testimoni di website.</span>
+        </div>
+        <div class="promo-combo__actions">
+          <button type="button" class="promo-action-btn promo-action-btn--copy" id="promoCopyComboBtn">
+            <span>Salin</span>
+          </button>
+          <button type="button" class="promo-action-btn promo-action-btn--primary" id="promoApplyComboBtn">
+            <span>Pakai</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strip Kepercayaan Mini -->
+      <div class="promo-trust" aria-label="Keunggulan layanan">
+        <span class="promo-trust__chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 19v2"></path>
+          </svg>
+          <span>Bayar di Akhir via QRIS</span>
+        </span>
+        <span class="promo-trust__chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <polyline points="9 15 11 17 15 13"></polyline>
+          </svg>
+          <span>Strict Pedoman Kampus</span>
+        </span>
+        <span class="promo-trust__chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Gratis Revisi Minor s.d. ACC</span>
+        </span>
+      </div>
+
+      <div class="promo-popup-foot">
+        <button type="button" class="promo-later-btn" id="promoPopupLaterBtn">Lihat nanti saja</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast Notifikasi Ringan -->
@@ -4345,12 +5211,50 @@ Khusus Mahasiswa Profesi Apoteker
          - Dihitung dari subtotal layanan (sebelum Ekspres) & dibulatkan
            ke bawah ke kelipatan Rp 500.
          --------------------------------------------------------- */
-      discounts: {
+ discounts: {
         globalPercent: 0, // Ganti dengan 5, 10, atau 15 untuk mengaktifkan diskon otomatis
         promoCodes: {
           'TESTI5': 5,    // Diskon 5% (testimoni)
           'SRC10': 10,    // Diskon 10% (order pertama)
           'TSTSRC15': 15  // Diskon 15% (first order & testimoni)
+        }
+      },
+
+      /* ---------------------------------------------------------
+         POP-UP PROMO OTOMATIS & TOMBOL NOTIFIKASI
+         - enabled: true/false untuk menyalakan atau mematikan pop-up & tombol promo.
+         - storageMode: 'session' (1x per sesi/tab) atau 'local' (1x per TTL jam/browser).
+         - showComboPromo: true/false untuk menampilkan/menyembunyikan strip TSTSRC15.
+         - Nilai persen otomatis dibaca dari SITE_CONFIG.discounts.promoCodes di atas.
+         --------------------------------------------------------- */
+      promoPopup: {
+        enabled: true,
+        delayMs: 700,
+        storageMode: 'session', // 'session' atau 'local'
+        localTtlHours: 24,
+        showComboPromo: true,
+        badgeText: 'Promo Spesial',
+        title: 'Hemat Lebih Banyak di Orderanmu!',
+        subtitle:
+          'Khusus mahasiswa Profesi Apoteker & PKPA — gunakan voucher di kalkulator atau kirim testimoni.',
+        fabLabel: 'Promo',
+        laterLabel: 'Lihat nanti saja',
+        firstOrder: {
+          code: 'SRC10',
+          badgeSuffix: 'OFF',
+          title: 'First-Time Order',
+          desc: 'Khusus pemesanan pertamamu di SHUMON REVISION.'
+        },
+        testimonial: {
+          code: 'TESTI5',
+          badgeSuffix: 'OFF',
+          title: 'Testimoni di Website',
+          desc: 'Tulis ulasan pengalamanmu di web & konfirmasi ke WA admin.'
+        },
+        combo: {
+          code: 'TSTSRC15',
+          label: 'Bonus Gabungan',
+          desc: 'Order pertama sekaligus kirim testimoni di website.'
         }
       },
       
@@ -6260,9 +7164,358 @@ lastSubmittedTestimonial = {
     }
 
     /* =========================================================
+       10. POP-UP PROMO OTOMATIS & TOMBOL NOTIFIKASI KIRI BAWAH
+       Terhubung langsung ke SITE_CONFIG.discounts.promoCodes,
+       #kalkulator (#promoCodeInput / #promoApplyBtn), #testimoni, & showToast().
+       ========================================================= */
+    function initPromoPopup() {
+      const fab = document.getElementById('promoFab');
+      const overlay = document.getElementById('promoPopupOverlay');
+      const dialog = document.getElementById('promoPopupDialog');
+      const closeBtn = document.getElementById('promoPopupClose');
+      const laterBtn = document.getElementById('promoPopupLaterBtn');
+
+      if (!fab || !overlay || !dialog || !closeBtn) return;
+
+      const cfg =
+        SITE_CONFIG.promoPopup && typeof SITE_CONFIG.promoPopup === 'object'
+          ? SITE_CONFIG.promoPopup
+          : {};
+
+      if (cfg.enabled === false) {
+        fab.hidden = true;
+        return;
+      }
+
+      const STORAGE_KEY = 'shumon_promo_popup_seen_v1';
+      const storageMode = cfg.storageMode === 'local' ? 'local' : 'session';
+      const localTtlMs = Math.max(1, Number(cfg.localTtlHours) || 24) * 60 * 60 * 1000;
+      const autoDelayMs = Math.max(0, Number.isFinite(Number(cfg.delayMs)) ? Number(cfg.delayMs) : 700);
+      const navDrawer = document.getElementById('navDrawer');
+
+      const fabLabelEl = document.getElementById('promoFabLabel');
+      const fabBadgeEl = document.getElementById('promoFabBadge');
+      const badgeTextEl = document.getElementById('promoPopupBadgeText');
+      const titleEl = document.getElementById('promoPopupTitle');
+      const subtitleEl = document.getElementById('promoPopupSubtitle');
+
+      const firstCardEl = document.getElementById('promoVoucherFirstCard');
+      const firstPctEl = document.getElementById('promoFirstPct');
+      const firstSuffixEl = document.getElementById('promoFirstSuffix');
+      const firstTitleEl = document.getElementById('promoFirstTitle');
+      const firstDescEl = document.getElementById('promoFirstDesc');
+      const firstCodeEl = document.getElementById('promoFirstCodeText');
+      const copyFirstBtn = document.getElementById('promoCopyFirstBtn');
+      const applyFirstBtn = document.getElementById('promoApplyFirstBtn');
+
+      const testiCardEl = document.getElementById('promoVoucherTestiCard');
+      const testiPctEl = document.getElementById('promoTestiPct');
+      const testiSuffixEl = document.getElementById('promoTestiSuffix');
+      const testiTitleEl = document.getElementById('promoTestiTitle');
+      const testiDescEl = document.getElementById('promoTestiDesc');
+      const testiCodeEl = document.getElementById('promoTestiCodeText');
+      const copyTestiBtn = document.getElementById('promoCopyTestiBtn');
+      const goTestiBtn = document.getElementById('promoGoTestiBtn');
+
+      const comboStripEl = document.getElementById('promoComboStrip');
+      const comboLabelEl = document.getElementById('promoComboLabel');
+      const comboDescEl = document.getElementById('promoComboDesc');
+      const copyComboBtn = document.getElementById('promoCopyComboBtn');
+      const applyComboBtn = document.getElementById('promoApplyComboBtn');
+
+      let autoOpenTimer = null;
+      let hasRuntimeError = false;
+
+      window.addEventListener('error', () => {
+        hasRuntimeError = true;
+      });
+
+      function getStorage() {
+        try {
+          return storageMode === 'local' ? window.localStorage : window.sessionStorage;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function hasSeenPopup() {
+        const store = getStorage();
+        if (!store) return false;
+        try {
+          const raw = store.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          if (storageMode === 'local') {
+            const parsed = Number(raw);
+            if (!Number.isFinite(parsed)) return false;
+            return Date.now() - parsed < localTtlMs;
+          }
+          return raw === '1';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function markSeenPopup() {
+        const store = getStorage();
+        if (store) {
+          try {
+            store.setItem(STORAGE_KEY, storageMode === 'local' ? String(Date.now()) : '1');
+          } catch (err) {
+            // Abaikan jika browser memblokir storage (mode privasi ketat)
+          }
+        }
+        fab.classList.add('is-seen');
+      }
+
+      function syncVoucherTexts() {
+        if (fabLabelEl && cfg.fabLabel) fabLabelEl.textContent = String(cfg.fabLabel);
+        if (badgeTextEl && cfg.badgeText) badgeTextEl.textContent = String(cfg.badgeText);
+        if (titleEl && cfg.title) titleEl.textContent = String(cfg.title);
+        if (subtitleEl && cfg.subtitle) subtitleEl.textContent = String(cfg.subtitle);
+        if (laterBtn && cfg.laterLabel) laterBtn.textContent = String(cfg.laterLabel);
+
+        let activeCount = 0;
+
+        // Voucher 1: First-Time Order (SRC10)
+        const firstCfg = cfg.firstOrder || {};
+        const firstInfo = findPromoCodePercent(firstCfg.code || 'SRC10');
+        if (firstCardEl) firstCardEl.hidden = !firstInfo.found;
+        if (firstInfo.found) {
+          activeCount += 1;
+          if (firstPctEl) firstPctEl.textContent = `${formatPercentLabel(firstInfo.percent)}%`;
+          if (firstSuffixEl && firstCfg.badgeSuffix) firstSuffixEl.textContent = String(firstCfg.badgeSuffix);
+          if (firstTitleEl && firstCfg.title) firstTitleEl.textContent = String(firstCfg.title);
+          if (firstDescEl && firstCfg.desc) firstDescEl.textContent = String(firstCfg.desc);
+          if (firstCodeEl) firstCodeEl.textContent = firstInfo.code;
+        }
+
+        // Voucher 2: Testimoni di Website (TESTI5)
+        const testiCfg = cfg.testimonial || {};
+        const testiInfo = findPromoCodePercent(testiCfg.code || 'TESTI5');
+        if (testiCardEl) testiCardEl.hidden = !testiInfo.found;
+        if (testiInfo.found) {
+          activeCount += 1;
+          if (testiPctEl) testiPctEl.textContent = `${formatPercentLabel(testiInfo.percent)}%`;
+          if (testiSuffixEl && testiCfg.badgeSuffix) testiSuffixEl.textContent = String(testiCfg.badgeSuffix);
+          if (testiTitleEl && testiCfg.title) testiTitleEl.textContent = String(testiCfg.title);
+          if (testiDescEl && testiCfg.desc) testiDescEl.textContent = String(testiCfg.desc);
+          if (testiCodeEl) testiCodeEl.textContent = testiInfo.code;
+        }
+
+        // Update badge jumlah promo aktif pada tombol notifikasi
+        if (fabBadgeEl) {
+          fabBadgeEl.textContent = String(activeCount);
+          fabBadgeEl.setAttribute('aria-label', `${activeCount} promo aktif`);
+          fabBadgeEl.hidden = activeCount === 0;
+        }
+
+        // Strip Opsional Bonus Gabungan (TSTSRC15)
+        const comboCfg = cfg.combo || {};
+        const comboInfo = findPromoCodePercent(comboCfg.code || 'TSTSRC15');
+        const showCombo = cfg.showComboPromo === true && comboInfo.found;
+        if (comboStripEl) comboStripEl.hidden = !showCombo;
+        if (showCombo) {
+          const pctLabel = formatPercentLabel(comboInfo.percent);
+          const prefix = comboCfg.label ? String(comboCfg.label) : 'Bonus Gabungan';
+          if (comboLabelEl) comboLabelEl.textContent = `${prefix}: Hemat ${pctLabel}% (${comboInfo.code})`;
+          if (comboDescEl && comboCfg.desc) comboDescEl.textContent = String(comboCfg.desc);
+        }
+
+        if (activeCount === 0 && !showCombo) {
+          fab.hidden = true;
+        }
+
+        return { firstCode: firstInfo.code, testiCode: testiInfo.code, comboCode: comboInfo.code };
+      }
+
+      const codes = syncVoucherTexts();
+      if (hasSeenPopup()) {
+        fab.classList.add('is-seen');
+      }
+
+      function isOpen() {
+        return dialog.classList.contains('is-open');
+      }
+
+      function isPrintMode() {
+        return Boolean(window.matchMedia && window.matchMedia('print').matches);
+      }
+
+      function openPopup() {
+        if (fab.hidden || isPrintMode()) return;
+        if (navDrawer && navDrawer.classList.contains('is-open')) return;
+
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        dialog.classList.add('is-open');
+        dialog.setAttribute('aria-hidden', 'false');
+
+        fab.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('promo-open');
+
+        markSeenPopup();
+        closeBtn.focus({ preventScroll: true });
+      }
+
+      function closePopup(restoreFocusToFab = true) {
+        if (!isOpen()) return;
+
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+
+        dialog.classList.remove('is-open');
+        dialog.setAttribute('aria-hidden', 'true');
+
+        fab.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('promo-open');
+
+        if (restoreFocusToFab && (!navDrawer || !navDrawer.classList.contains('is-open'))) {
+          fab.focus({ preventScroll: true });
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function flashCopiedState(btn) {
+        if (!btn) return;
+        const label = btn.querySelector('span');
+        if (!label) return;
+        if (!btn.dataset.origLabel) btn.dataset.origLabel = label.textContent;
+        label.textContent = 'Disalin';
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          label.textContent = btn.dataset.origLabel || 'Salin';
+        }, 1600);
+      }
+
+      function copyPromoCode(code, btn) {
+        const cleanCode = String(code || '').trim().toUpperCase();
+        if (!cleanCode) return;
+
+        const notifySuccess = () => {
+          flashCopiedState(btn);
+          showToast(`Kode ${cleanCode} disalin! Tempel di kalkulator untuk dapat diskon.`);
+        };
+
+        const notifyFail = () => {
+          showToast(`Gagal menyalin otomatis. Ketik kode ${cleanCode} langsung di kalkulator.`);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(cleanCode)
+            .then(notifySuccess)
+            .catch(() => {
+              if (fallbackCopyText(cleanCode)) {
+                notifySuccess();
+              } else {
+                notifyFail();
+              }
+            });
+          return;
+        }
+
+        if (fallbackCopyText(cleanCode)) {
+          notifySuccess();
+        } else {
+          notifyFail();
+        }
+      }
+
+      function applyPromoToCalculator(code) {
+        const cleanCode = String(code || '').trim().toUpperCase();
+        const promoInput = document.getElementById('promoCodeInput');
+        const promoApply = document.getElementById('promoApplyBtn');
+        const calcSection = document.getElementById('kalkulator');
+
+        if (!cleanCode || !promoInput || !promoApply || !calcSection) {
+          closePopup(true);
+          showToast('Kalkulator promo belum siap. Coba muat ulang halaman.');
+          return;
+        }
+
+        closePopup(false);
+        promoInput.value = cleanCode;
+        promoApply.click();
+        calcSection.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+        showToast(`Kode ${cleanCode} diterapkan di kalkulator!`);
+      }
+
+      function scrollToTestimonials() {
+        const section = document.getElementById('testimoni');
+        closePopup(false);
+        if (section) {
+          section.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+        showToast('Tulis testimonimu & konfirmasi ke WA admin untuk klaim diskon.');
+      }
+
+      // Event listener buka & tutup
+      fab.addEventListener('click', openPopup);
+      closeBtn.addEventListener('click', () => closePopup(true));
+      if (laterBtn) laterBtn.addEventListener('click', () => closePopup(true));
+      overlay.addEventListener('click', () => closePopup(true));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) {
+          closePopup(true);
+        }
+      });
+
+      // Event listener tombol voucher
+      if (copyFirstBtn) copyFirstBtn.addEventListener('click', () => copyPromoCode(codes.firstCode, copyFirstBtn));
+      if (applyFirstBtn) applyFirstBtn.addEventListener('click', () => applyPromoToCalculator(codes.firstCode));
+      if (copyTestiBtn) copyTestiBtn.addEventListener('click', () => copyPromoCode(codes.testiCode, copyTestiBtn));
+      if (goTestiBtn) goTestiBtn.addEventListener('click', scrollToTestimonials);
+      if (copyComboBtn) copyComboBtn.addEventListener('click', () => copyPromoCode(codes.comboCode, copyComboBtn));
+      if (applyComboBtn) applyComboBtn.addEventListener('click', () => applyPromoToCalculator(codes.comboCode));
+
+      // Muncul otomatis 1x pada kunjungan pertama sesi (atau TTL local)
+      if (!hasSeenPopup()) {
+        autoOpenTimer = setTimeout(() => {
+          try {
+            if (hasRuntimeError || isPrintMode()) return;
+            if (navDrawer && navDrawer.classList.contains('is-open')) return;
+            openPopup();
+          } catch (err) {
+            // Abaikan error agar tidak mengganggu halaman utama
+          }
+        }, autoDelayMs);
+      }
+
+      window.addEventListener('beforeprint', () => {
+        clearTimeout(autoOpenTimer);
+        closePopup(false);
+      });
+    }
+
+    /* =========================================================
        INISIALISASI SAAT DOKUMEN SIAP
        ========================================================= */
-    document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', () => {
       renderStaticConfig();
       initBrandLogos();
       initScrollEffects();
@@ -6272,6 +7525,7 @@ lastSubmittedTestimonial = {
       initFaq();
       initTestimonials();
       initScrollReveal();
+      initPromoPopup();
     });
   </script>
 </body>
