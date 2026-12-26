@@ -739,12 +739,12 @@
     .hero-watermark {
       position: absolute;
       z-index: 1;
-      width: clamp(140px, 40vw, 180px);
+      width: clamp(96px, 26vw, 128px);
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
-      right: -22px;
-      bottom: 16px;
+      right: -30px;
+      bottom: 10px;
       opacity: var(--hero-logo-opacity-mobile);
       transform: none;
       pointer-events: none;
@@ -2194,10 +2194,10 @@
         padding-inline: 32px;
       }
 
-     .hero-watermark {
-        width: clamp(210px, 26vw, 280px);
-        right: -20px;
-        bottom: 20px;
+  .hero-watermark {
+        width: clamp(150px, 21vw, 200px);
+        right: -42px;
+        bottom: 14px;
         opacity: var(--hero-logo-opacity-tablet);
       }
 
@@ -2266,14 +2266,15 @@
       }
     }
 
-  @media (min-width: 1024px) {
+@media (min-width: 1024px) {
       .hero-watermark {
-        /* Disesuaikan agar di lebar 1280px–1366px tetap lega dari ujung kanan tombol/teks */
-        width: min(var(--hero-logo-width), 27vw);
-        right: -28px;
-        bottom: clamp(20px, 7vh, 68px);
+        /* Disesuaikan agar maks 240–280px, lebih turun, dan tidak melewati S pada "Tuntas" */
+        width: clamp(195px, 19vw, 275px);
+        right: -56px;
+        bottom: clamp(12px, 4vh, 36px);
         opacity: var(--hero-logo-opacity);
       }
+    }
 
       .hero-accent-left {
         width: clamp(140px, 14vw, 210px);
@@ -2283,10 +2284,10 @@
       }
     }
 
-    @media (min-width: 1400px) {
+   @media (min-width: 1400px) {
       .hero-watermark {
-        width: var(--hero-logo-width);
-        right: clamp(-24px, 2vw, 40px);
+        width: clamp(240px, 19vw, 280px);
+        right: clamp(-48px, 1vw, -16px);
       }
     }
     
