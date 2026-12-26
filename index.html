@@ -2741,25 +2741,68 @@
       color: var(--color-slate-gray);
     }
 
-    .testimonial-delete-btn {
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-soft);
-      background-color: var(--color-mist);
-      color: var(--text-secondary);
-      font-size: 0.74rem;
-      font-weight: 600;
-      line-height: 1.3;
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+    #testimonialSubmitBtn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
     }
 
-    .testimonial-delete-btn:hover {
+    .testimonial-loading {
       background-color: var(--color-white);
-      border-color: var(--color-slate-gray);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px 22px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-loading.is-visible {
+      display: flex;
+    }
+
+    .testimonial-spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2.5px solid var(--color-powder-blue);
+      border-top-color: var(--color-slate-gray);
+      animation: testimonialSpin 0.8s linear infinite;
+    }
+
+    @keyframes testimonialSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .testimonial-status-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-ice-blue);
       color: var(--color-slate-gray);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .testimonial-status-banner.is-visible {
+      display: flex;
+    }
+
+    .testimonial-status-banner svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .testimonial-card__text {
@@ -4005,8 +4048,8 @@
                 </a>
               </div>
 
-              <p class="testimonial-disclaimer">
-                Testimoni yang dikirim langsung tampil di perangkat ini. Klik 'Kirim ke Admin WA' agar ulasanmu juga bisa ditampilkan untuk semua pengunjung.
+             <p class="testimonial-disclaimer">
+                Testimoni yang kamu kirim akan disimpan ke database dan tampil otomatis untuk semua pengunjung di berbagai perangkat. Tombol 'Kirim ke Admin WA' bersifat opsional bila ingin menyapa admin langsung.
               </p>
             </form>
           </div>
@@ -4021,11 +4064,25 @@
               <span class="summary-review-count" id="testimonialTotalCount">0 ulasan</span>
             </div>
 
-            <div class="testimonial-empty" id="testimonialEmptyState">
+          <div class="testimonial-status-banner" id="testimonialStatusBanner" role="status" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="testimonialStatusBannerText"></span>
+            </div>
+
+            <div class="testimonial-loading is-visible" id="testimonialLoadingState" role="status" aria-live="polite">
+              <span class="testimonial-spinner" aria-hidden="true"></span>
+              <p>Memuat testimoni terbaru...</p>
+            </div>
+
+            <div class="testimonial-empty" id="testimonialEmptyState" style="display: none;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
               </svg>
-              <p>Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!</p>
+              <p id="testimonialEmptyText">Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!</p>
             </div>
 
             <div class="testimonial-grid" id="testimonialGrid" aria-live="polite"></div>
@@ -4219,13 +4276,18 @@
       ],
 
       /* ---------------------------------------------------------
-         TESTIMONI PERMANEN (Mudah Diedit Langsung di GitHub)
-         Tambahkan ulasan asli agar tampil untuk semua pengunjung.
+         URL WEB APP GOOGLE APPS SCRIPT (Sinkronisasi Lintas Device)
+         Tempel URL deployment berakhiran /exec dari Apps Script di bawah ini.
+         --------------------------------------------------------- */
+      testimonialApiUrl: 'https://script.google.com/macros/s/AKfycbyJY0ynTaLIauoRhnBurza_iA-cQzQyYfrSPlpE5WtyZc3JZgumeTB1pR11PKWk-lH4/exec',
+
+      /* ---------------------------------------------------------
+         TESTIMONI STATIS CADANGAN / FALLBACK OPSIONAL (Edit di GitHub)
+         Digabung otomatis tanpa duplikat dengan data dari Google Sheets.
          Pilihan service: 'Shumon Anti-Stres Pack' | 'Formatting Choice' | 'Shumon Full-Draft Pack' | 'Flexible Choice'
          Format date: 'YYYY-MM-DD'
          --------------------------------------------------------- */
       testimonials: [
-        // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' },
         // { name: '...', campus: '...', service: '...', rating: 5, text: '...', date: '2026-12-25' }
       ],
 
@@ -5132,19 +5194,25 @@ if (socialList) {
       const serviceSelect = document.getElementById('testimonialService');
       const errorBox = document.getElementById('testimonialError');
       const errorText = document.getElementById('testimonialErrorText');
+const submitBtn = document.getElementById('testimonialSubmitBtn');
+      const submitBtnLabel = submitBtn ? submitBtn.querySelector('span') : null;
       const waBtn = document.getElementById('testimonialWaBtn');
 
       const avgScoreEl = document.getElementById('testimonialAvgScore');
       const summaryLovesEl = document.getElementById('testimonialSummaryLoves');
       const totalCountEl = document.getElementById('testimonialTotalCount');
+      const statusBannerEl = document.getElementById('testimonialStatusBanner');
+      const statusBannerTextEl = document.getElementById('testimonialStatusBannerText');
+      const loadingStateEl = document.getElementById('testimonialLoadingState');
       const emptyStateEl = document.getElementById('testimonialEmptyState');
+      const emptyTextEl = document.getElementById('testimonialEmptyText');
       const gridEl = document.getElementById('testimonialGrid');
 
       if (!form || !loveGroup || !chipsContainer || !textInput || !gridEl) return;
 
-      const STORAGE_KEY = 'shumon_revision_testimonials_v1';
       const MAX_CHARS = 300;
       const MIN_CHARS = 5;
+      const API_TIMEOUT_MS = 12000;
       const LOVE_PATH_D =
         'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
       const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -5161,7 +5229,10 @@ if (socialList) {
       let selectedRating = 5;
       let hoverRating = 0;
       let lastAddedId = null;
-      let localTestimonials = loadLocalTestimonials();
+      let remoteTestimonials = [];
+      let isLoadingRemote = true;
+      let isSubmitting = false;
+      let hasLoadError = false;
 
       function escapeRegExp(str) {
         return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -5188,8 +5259,12 @@ if (socialList) {
       }
 
       function getSortTimestamp(item) {
-        if (typeof item.createdAt === 'number' && Number.isFinite(item.createdAt)) {
+        if (typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) && item.createdAt > 0) {
           return item.createdAt;
+        }
+        if (typeof item.timestamp === 'string' && item.timestamp.trim()) {
+          const parsedTs = Date.parse(item.timestamp.trim());
+          if (Number.isFinite(parsedTs)) return parsedTs;
         }
         if (typeof item.date === 'string') {
           const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.date.trim());
@@ -5206,36 +5281,155 @@ if (socialList) {
         return Math.min(5, Math.max(1, num));
       }
 
-      function loadLocalTestimonials() {
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return [];
-          return parsed
-            .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
-            .map((item, idx) => ({
-              id: typeof item.id === 'string' && item.id ? item.id : `local_legacy_${idx}`,
-              name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
-              campus: typeof item.campus === 'string' ? item.campus.trim() : '',
-              service: typeof item.service === 'string' ? item.service.trim() : '',
-              rating: sanitizeRating(item.rating) || 5,
-              text: item.text.trim(),
-              date: typeof item.date === 'string' && item.date.trim() ? item.date.trim() : getTodayIsoDate(),
-              createdAt: typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) ? item.createdAt : getSortTimestamp(item)
-            }));
-        } catch (err) {
-          return [];
+      function getConfiguredApiUrl() {
+        const raw = typeof SITE_CONFIG.testimonialApiUrl === 'string'
+          ? SITE_CONFIG.testimonialApiUrl.trim()
+          : '';
+        if (!raw || raw.includes('TEMPEL_URL_WEB_APP')) return '';
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(raw)) return '';
+        return raw;
+      }
+
+      function showStatusBanner(message) {
+        if (!statusBannerEl || !statusBannerTextEl) return;
+        statusBannerTextEl.textContent = message;
+        statusBannerEl.classList.add('is-visible');
+      }
+
+      function hideStatusBanner() {
+        if (!statusBannerEl || !statusBannerTextEl) return;
+        statusBannerTextEl.textContent = '';
+        statusBannerEl.classList.remove('is-visible');
+      }
+
+      function setSubmittingState(submitting) {
+        isSubmitting = submitting;
+        if (submitBtn) {
+          submitBtn.disabled = submitting;
+          submitBtn.setAttribute('aria-busy', String(submitting));
+        }
+        if (submitBtnLabel) {
+          submitBtnLabel.textContent = submitting ? 'Mengirim...' : 'Kirim Testimoni';
         }
       }
 
-      function saveLocalTestimonials(list) {
+      function normalizeTestimonialItem(item, fallbackId, source) {
+        if (!item || typeof item !== 'object' || typeof item.text !== 'string') return null;
+        const cleanText = item.text.trim();
+        if (!cleanText) return null;
+
+        const cleanDate = typeof item.date === 'string' && item.date.trim()
+          ? item.date.trim()
+          : '';
+
+        return {
+          id: typeof item.id === 'string' && item.id.trim() ? item.id.trim() : fallbackId,
+          name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
+          campus: typeof item.campus === 'string' ? item.campus.trim() : '',
+          service: typeof item.service === 'string' ? item.service.trim() : '',
+          rating: sanitizeRating(item.rating) || 5,
+          text: cleanText,
+          date: cleanDate,
+          timestamp: typeof item.timestamp === 'string' ? item.timestamp.trim() : '',
+          source: source,
+          sortKey: getSortTimestamp(item)
+        };
+      }
+
+      function buildDedupContentKey(item) {
+        const norm = (val) => String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        return `${norm(item.name)}|${item.rating}|${norm(item.text)}|${norm(item.date)}`;
+      }
+
+      async function fetchWithTimeout(url, options = {}) {
+        const hasAbort = typeof AbortController === 'function';
+        const controller = hasAbort ? new AbortController() : null;
+        const timerId = hasAbort
+          ? setTimeout(() => controller.abort(), API_TIMEOUT_MS)
+          : null;
+
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-          return true;
-        } catch (err) {
-          return false;
+          return await fetch(url, {
+            ...options,
+            signal: controller ? controller.signal : undefined
+          });
+        } finally {
+          if (timerId) clearTimeout(timerId);
         }
+      }
+
+      async function fetchRemoteTestimonials() {
+        const apiUrl = getConfiguredApiUrl();
+        if (!apiUrl) {
+          isLoadingRemote = false;
+          hasLoadError = true;
+          showStatusBanner('Daftar testimoni online belum terhubung. Kamu tetap bisa mengirim ulasan lewat tombol "Kirim ke Admin WA".');
+          renderTestimonials();
+          return;
+        }
+
+        isLoadingRemote = true;
+        hasLoadError = false;
+        hideStatusBanner();
+        renderTestimonials();
+
+        try {
+          const response = await fetchWithTimeout(apiUrl, {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'no-store'
+          });
+          if (!response.ok) {
+            throw new Error('HTTP_ERROR');
+          }
+          const result = await response.json();
+          if (!result || result.ok !== true || !Array.isArray(result.data)) {
+            throw new Error('INVALID_PAYLOAD');
+          }
+
+          remoteTestimonials = result.data
+            .map((entry, idx) => normalizeTestimonialItem(entry, `remote_${idx}`, 'remote'))
+            .filter(Boolean);
+          hasLoadError = false;
+          hideStatusBanner();
+        } catch (err) {
+          hasLoadError = true;
+          showStatusBanner('Testimoni terbaru sedang tidak dapat dimuat. Periksa koneksimu lalu muat ulang halaman beberapa saat lagi.');
+        } finally {
+          isLoadingRemote = false;
+          renderTestimonials();
+        }
+      }
+
+      async function postTestimonialToApi(payload) {
+        const apiUrl = getConfiguredApiUrl();
+        if (!apiUrl) {
+          throw new Error('Sistem penyimpanan testimoni belum diaktifkan. Sementara ini kamu bisa kirim melalui tombol "Kirim ke Admin WA".');
+        }
+
+        const response = await fetchWithTimeout(apiUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Testimoni belum berhasil dikirim karena gangguan jaringan. Silakan coba lagi.');
+        }
+
+        const result = await response.json();
+        if (!result || result.ok !== true || !result.data) {
+          throw new Error((result && result.error) || 'Testimoni belum dapat disimpan saat ini. Silakan coba lagi.');
+        }
+
+        return normalizeTestimonialItem(
+          result.data,
+          `remote_${Date.now()}`,
+          'remote'
+        );
       }
 
       function showError(message) {
@@ -5468,38 +5662,29 @@ if (socialList) {
         return true;
       }
 
-      function getAllTestimonials() {
+function getAllTestimonials() {
         const configItems = Array.isArray(SITE_CONFIG.testimonials)
           ? SITE_CONFIG.testimonials
-              .filter((item) => item && typeof item === 'object' && typeof item.text === 'string' && item.text.trim().length > 0)
-              .map((item, idx) => ({
-                id: `config_${idx}`,
-                name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : 'Shumon Cust',
-                campus: typeof item.campus === 'string' ? item.campus.trim() : '',
-                service: typeof item.service === 'string' ? item.service.trim() : '',
-                rating: sanitizeRating(item.rating) || 5,
-                text: item.text.trim(),
-                date: typeof item.date === 'string' ? item.date.trim() : '',
-                source: 'config',
-                sortKey: getSortTimestamp(item),
-                orderTie: idx
-              }))
+              .map((item, idx) => normalizeTestimonialItem(item, `config_${idx}`, 'config'))
+              .filter(Boolean)
           : [];
 
-        const localItems = localTestimonials.map((item, idx) => ({
-          id: item.id,
-          name: item.name,
-          campus: item.campus,
-          service: item.service,
-          rating: item.rating,
-          text: item.text,
-          date: item.date,
-          source: 'local',
-          sortKey: getSortTimestamp(item),
-          orderTie: 100000 + idx
-        }));
+        const merged = [];
+        const seenIds = new Set();
+        const seenContentKeys = new Set();
 
-        return [...localItems, ...configItems].sort((a, b) => {
+        [...remoteTestimonials, ...configItems].forEach((item, idx) => {
+          const contentKey = buildDedupContentKey(item);
+          if (seenIds.has(item.id) || seenContentKeys.has(contentKey)) return;
+          seenIds.add(item.id);
+          seenContentKeys.add(contentKey);
+          merged.push({
+            ...item,
+            orderTie: item.source === 'remote' ? 100000 - idx : idx
+          });
+        });
+
+        return merged.sort((a, b) => {
           if (b.sortKey !== a.sortKey) return b.sortKey - a.sortKey;
           return b.orderTie - a.orderTie;
         });
@@ -5509,6 +5694,24 @@ if (socialList) {
         const items = getAllTestimonials();
         const total = items.length;
         const avg = total > 0 ? items.reduce((sum, item) => sum + item.rating, 0) / total : 0;
+
+        if (isLoadingRemote && total === 0) {
+          if (avgScoreEl) avgScoreEl.textContent = '— / 5';
+          if (totalCountEl) totalCountEl.textContent = 'Memuat...';
+          if (summaryLovesEl) {
+            summaryLovesEl.innerHTML = '';
+            for (let i = 1; i <= 5; i += 1) {
+              summaryLovesEl.appendChild(createSmallLoveSvg(0, null));
+            }
+          }
+          gridEl.innerHTML = '';
+          gridEl.style.display = 'none';
+          if (emptyStateEl) emptyStateEl.style.display = 'none';
+          if (loadingStateEl) loadingStateEl.classList.add('is-visible');
+          return;
+        }
+
+        if (loadingStateEl) loadingStateEl.classList.remove('is-visible');
 
         if (avgScoreEl) {
           avgScoreEl.textContent = total > 0 ? `${avg.toFixed(1)} / 5` : '0.0 / 5';
@@ -5527,6 +5730,11 @@ if (socialList) {
         gridEl.innerHTML = '';
 
         if (total === 0) {
+          if (emptyTextEl) {
+            emptyTextEl.textContent = hasLoadError
+              ? 'Daftar testimoni belum dapat ditampilkan saat ini. Kamu tetap bisa membagikan ulasan lewat WhatsApp admin.'
+              : 'Belum ada testimoni yang tampil. Jadilah yang pertama berbagi pengalamanmu!';
+          }
           if (emptyStateEl) emptyStateEl.style.display = 'flex';
           gridEl.style.display = 'none';
           lastAddedId = null;
@@ -5540,7 +5748,7 @@ if (socialList) {
           const card = document.createElement('article');
           card.className = 'testimonial-card' + (item.id === lastAddedId ? ' is-new' : '');
 
-          // Baris atas: 5 ikon love + label X/5 + tombol hapus khusus data localStorage
+          // Baris atas: 5 ikon love SVG inline + label X/5 (tanpa tombol Hapus publik)
           const topRow = document.createElement('div');
           topRow.className = 'testimonial-card__top';
 
@@ -5562,21 +5770,6 @@ if (socialList) {
           ratingWrap.appendChild(loveRow);
           ratingWrap.appendChild(ratingText);
           topRow.appendChild(ratingWrap);
-
-          if (item.source === 'local') {
-            const deleteBtn = document.createElement('button');
-            deleteBtn.type = 'button';
-            deleteBtn.className = 'testimonial-delete-btn';
-            deleteBtn.setAttribute('aria-label', 'Hapus testimoni ini dari perangkat');
-            deleteBtn.textContent = 'Hapus';
-            deleteBtn.addEventListener('click', () => {
-              localTestimonials = localTestimonials.filter((entry) => entry.id !== item.id);
-              saveLocalTestimonials(localTestimonials);
-              renderTestimonials();
-              showToast('Testimoni dihapus dari perangkat ini.');
-            });
-            topRow.appendChild(deleteBtn);
-          }
 
           // Isi testimoni (aman dari XSS via textContent)
           const bodyText = document.createElement('p');
@@ -5695,47 +5888,67 @@ if (socialList) {
         });
       }
 
-      // Submit Form Testimoni -> simpan ke localStorage & tampilkan di urutan teratas
-      form.addEventListener('submit', (event) => {
+// Submit Form Testimoni -> kirim ke Google Sheets via Apps Script (Web App API)
+      form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (isSubmitting) return;
         if (!validateForm()) return;
 
-        const newItem = {
-          id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        const payload = {
           name: nameInput.value.trim() || 'Shumon Cust',
           campus: campusInput.value.trim(),
           service: serviceSelect.value.trim(),
           rating: selectedRating,
-          text: textInput.value.trim(),
-          date: getTodayIsoDate(),
-          createdAt: Date.now()
+          text: textInput.value.trim()
         };
 
-        localTestimonials = [newItem, ...localTestimonials];
-        saveLocalTestimonials(localTestimonials);
-        lastAddedId = newItem.id;
-        renderTestimonials();
-
-        // Reset form ke kondisi awal bersih
-        form.reset();
-        selectedRating = 5;
-        hoverRating = 0;
-        updateLoveUi(0);
-        updateCharCounter();
-        syncChipStates();
         clearError();
-        updateWaLink();
+        setSubmittingState(true);
 
-        showToast('Terima kasih! Testimonimu berhasil ditambahkan.');
+        try {
+          const savedItem = await postTestimonialToApi(payload);
+          if (savedItem) {
+            remoteTestimonials = [
+              savedItem,
+              ...remoteTestimonials.filter((entry) => entry.id !== savedItem.id)
+            ];
+            lastAddedId = savedItem.id;
+          }
+
+          hasLoadError = false;
+          isLoadingRemote = false;
+          hideStatusBanner();
+          renderTestimonials();
+
+          // Reset form & chip suggest ke kondisi awal bersih
+          form.reset();
+          selectedRating = 5;
+          hoverRating = 0;
+          updateLoveUi(0);
+          updateCharCounter();
+          syncChipStates();
+          clearError();
+          updateWaLink();
+
+          showToast('Terima kasih! Testimonimu berhasil disimpan & tampil untuk semua pengunjung.');
+        } catch (err) {
+          showError(
+            err && err.message
+              ? err.message
+              : 'Testimoni belum berhasil dikirim. Periksa koneksimu lalu coba lagi, atau gunakan tombol "Kirim ke Admin WA".'
+          );
+        } finally {
+          setSubmittingState(false);
+        }
       });
 
-      // Inisialisasi awal
+      // Inisialisasi awal & muat testimoni otomatis dari Google Sheets
       renderSuggestChips();
       updateLoveUi(0);
       updateCharCounter();
       syncChipStates();
       updateWaLink();
-      renderTestimonials();
+      fetchRemoteTestimonials();
     }
 
     /* =========================================================
