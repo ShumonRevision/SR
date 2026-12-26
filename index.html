@@ -2390,7 +2390,16 @@
       color: var(--text-secondary);
     }
 
-    /* Rating 1-5 Ikon Love (Hati SVG Inline) */
+   /* Defs SVG tersembunyi untuk gradasi & clipPath setengah love */
+    .love-svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Rating 0.5-5.0 Ikon Love (Kelipatan 0,5) */
     .love-rating-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -2404,52 +2413,63 @@
       gap: 4px;
     }
 
-    .love-btn {
+    .love-star-slot {
+      position: relative;
       width: 44px;
       height: 44px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: transparent;
+      touch-action: manipulation;
       transition: background-color 0.18s ease, transform 0.18s var(--ease-smooth);
     }
 
-    .love-btn:hover {
+    .love-star-slot:hover {
       background-color: rgba(200, 223, 242, 0.28);
     }
 
-    .love-btn:active {
+    .love-star-slot:active {
       transform: scale(0.92);
     }
 
-    .love-btn svg {
+    .love-star-slot svg {
       width: 28px;
       height: 28px;
-      fill: none;
-      stroke: rgba(82, 96, 109, 0.4);
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition:
-        fill 0.18s var(--ease-smooth),
-        stroke 0.18s var(--ease-smooth),
-        transform 0.22s var(--ease-smooth);
+      pointer-events: none;
+      transition: transform 0.22s var(--ease-smooth);
     }
 
-    .love-rating-group.is-hovering .love-btn svg {
-      fill: none;
-      stroke: rgba(82, 96, 109, 0.4);
-    }
-
-    .love-rating-group.is-hovering .love-btn.is-hover svg,
-    .love-rating-group:not(.is-hovering) .love-btn.is-active svg {
-      fill: var(--color-ice-blue);
-      stroke: var(--color-slate-gray);
-    }
-
-    .love-btn.is-pop svg {
+    .love-star-slot.is-pop svg {
       animation: lovePop 0.28s var(--ease-smooth);
+    }
+
+    .love-half-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .love-half-zone--left {
+      left: 0;
+      border-radius: 12px 0 0 12px;
+    }
+
+    .love-half-zone--right {
+      right: 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .love-half-zone:focus-visible {
+      outline: 2px solid var(--color-slate-gray);
+      outline-offset: -2px;
     }
 
     @keyframes lovePop {
@@ -4762,7 +4782,18 @@ Khusus Mahasiswa Profesi Apoteker
          I. SECTION TESTIMONI (#testimoni)
          Konfigurasi suggest & testimoni permanen berada di SITE_CONFIG.
          ======================================================= -->
-    <section class="section section--mist" id="testimoni">
+   <section class="section section--mist" id="testimoni">
+      <svg class="love-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="shumonLoveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#A7C7E7"></stop>
+            <stop offset="100%" stop-color="#52606D"></stop>
+          </linearGradient>
+          <clipPath id="shumonLoveHalfClip">
+            <rect x="0" y="0" width="12" height="24"></rect>
+          </clipPath>
+        </defs>
+      </svg>
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Testimoni</span>
@@ -4796,46 +4827,20 @@ Khusus Mahasiswa Profesi Apoteker
                 </p>
               </div>
 
-              <!-- Rating 1-5 Ikon LOVE (Hati SVG Inline) -->
+ <!-- Rating 0.5-5.0 Ikon LOVE (Kelipatan 0,5) -->
               <div>
                 <div class="testimonial-field-label">
                   <span>Rating Pengalaman</span>
-                  <span class="testimonial-field-hint">Wajib pilih 1–5 love</span>
+                  <span class="testimonial-field-hint">Pilih 0.5 – 5.0 love (ketuk sisi kiri untuk setengah)</span>
                 </div>
                 <div class="love-rating-wrap">
                   <div
                     class="love-rating-group"
                     id="loveRatingGroup"
                     role="radiogroup"
-                    aria-label="Beri rating 1 sampai 5 love"
-                  >
-                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="1 love" data-love-value="1">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="2 love" data-love-value="2">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="3 love" data-love-value="3">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="love-btn is-active" role="radio" aria-checked="false" aria-label="4 love" data-love-value="4">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
-                    <button type="button" class="love-btn is-active" role="radio" aria-checked="true" aria-label="5 love" data-love-value="5">
-                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                    </button>
-                  </div>
-                  <span class="love-rating-label" id="loveRatingLabel" aria-live="polite">5/5 — Puas banget!</span>
+                    aria-label="Beri rating 0.5 sampai 5.0 love"
+                  ></div>
+                  <span class="love-rating-label" id="loveRatingLabel" aria-live="polite">5.0 / 5.0 — Puas Banget!</span>
                 </div>
               </div>
 
@@ -6562,7 +6567,8 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
     function initTestimonials() {
       const form = document.getElementById('testimonialForm');
       const loveGroup = document.getElementById('loveRatingGroup');
-      const loveButtons = Array.from(document.querySelectorAll('#loveRatingGroup .love-btn'));
+      let loveZoneButtons = [];
+      let loveSlots = [];
       const loveLabel = document.getElementById('loveRatingLabel');
       const chipsContainer = document.getElementById('testimonialSuggestChips');
       const textInput = document.getElementById('testimonialText');
@@ -6624,18 +6630,26 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       const LOVE_PATH_D =
         'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
       const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      const RATING_LABELS = {
-        0: 'Pilih rating (1–5 love)',
-        1: '1/5 — Kurang puas',
-        2: '2/5 — Perlu peningkatan',
-        3: '3/5 — Cukup baik',
-        4: '4/5 — Sangat baik',
-        5: '5/5 — Puas banget!'
-      };
-      const SVG_NS = 'http://www.w3.org/2000/svg';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  let selectedRating = 5;
+      let selectedRating = 5.0;
       let hoverRating = 0;
+
+      function getRatingDescriptor(val) {
+        const safe = sanitizeRating(val);
+        if (safe <= 0) return '';
+        if (safe <= 1.5) return 'Kurang';
+        if (safe <= 3.0) return 'Cukup';
+        if (safe <= 4.0) return 'Baik';
+        return 'Puas Banget!';
+      }
+
+      function formatRatingLabel(val) {
+        const safe = sanitizeRating(val);
+        if (safe < 0.5) return 'Pilih rating (0.5 – 5.0 love)';
+        return `${safe.toFixed(1)} / 5.0 — ${getRatingDescriptor(safe)}`;
+      }
+      
       let lastAddedId = null;
       let remoteTestimonials = [];
       let isLoadingRemote = true;
@@ -6687,10 +6701,16 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         return 0;
       }
 
-      function sanitizeRating(val) {
-        const num = parseInt(val, 10);
-        if (!Number.isFinite(num)) return 0;
-        return Math.min(5, Math.max(1, num));
+function sanitizeRating(val) {
+        const num = parseFloat(val);
+        if (!Number.isFinite(num) || num <= 0) return 0;
+        const clamped = Math.min(5.0, Math.max(0.5, num));
+        return Math.round(clamped * 2) / 2;
+      }
+
+      function isValidHalfStepRating(val) {
+        const num = parseFloat(val);
+        return Number.isFinite(num) && num >= 0.5 && num <= 5.0 && Math.abs((num * 2) % 1) < 1e-9;
       }
 
       function getConfiguredApiUrl() {
@@ -6863,93 +6883,130 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         charCounter.classList.toggle('is-limit', len >= MAX_CHARS);
       }
 
+// Buat elemen SVG love dengan status kosong (#CBD2D9), setengah (clipPath 50%), atau penuh (gradasi)
+      function createLoveIconSvg(fillFraction, sizePx, extraClass) {
+        const clamped = Math.max(0, Math.min(1, fillFraction));
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', String(sizePx));
+        svg.setAttribute('height', String(sizePx));
+        if (extraClass) svg.setAttribute('class', extraClass);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+
+        // Layer dasar: abu-abu muda (#CBD2D9)
+        const basePath = document.createElementNS(SVG_NS, 'path');
+        basePath.setAttribute('d', LOVE_PATH_D);
+        basePath.setAttribute('fill', clamped >= 0.75 ? 'url(#shumonLoveGrad)' : '#CBD2D9');
+        basePath.setAttribute('stroke', clamped > 0.25 ? '#52606D' : '#CBD2D9');
+        basePath.setAttribute('stroke-width', '1.6');
+        basePath.setAttribute('stroke-linecap', 'round');
+        basePath.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(basePath);
+
+        // Layer setengah kiri (0.25 s.d. 0.74) menggunakan clipPath vertikal 50%
+        if (clamped >= 0.25 && clamped < 0.75) {
+          const halfPath = document.createElementNS(SVG_NS, 'path');
+          halfPath.setAttribute('d', LOVE_PATH_D);
+          halfPath.setAttribute('fill', 'url(#shumonLoveGrad)');
+          halfPath.setAttribute('stroke', '#52606D');
+          halfPath.setAttribute('stroke-width', '1.6');
+          halfPath.setAttribute('stroke-linecap', 'round');
+          halfPath.setAttribute('stroke-linejoin', 'round');
+          halfPath.setAttribute('clip-path', 'url(#shumonLoveHalfClip)');
+          svg.appendChild(halfPath);
+        }
+
+        return svg;
+      }
+
+      function createSmallLoveSvg(fillFraction) {
+        return createLoveIconSvg(fillFraction, 17, 'love-svg-sm');
+      }
+
+      function buildInteractiveLoveSelector() {
+        loveGroup.innerHTML = '';
+        loveZoneButtons = [];
+        loveSlots = [];
+
+        for (let i = 1; i <= 5; i += 1) {
+          const slot = document.createElement('div');
+          slot.className = 'love-star-slot';
+          slot.dataset.slotIndex = String(i);
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'love-slot-icon';
+          iconWrap.appendChild(createLoveIconSvg(1, 28, ''));
+          slot.appendChild(iconWrap);
+
+          const leftVal = i - 0.5;
+          const rightVal = i;
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.className = 'love-half-zone love-half-zone--left';
+          leftBtn.setAttribute('role', 'radio');
+          leftBtn.setAttribute('aria-checked', 'false');
+          leftBtn.setAttribute('aria-label', `Beri rating ${leftVal.toFixed(1)} dari 5`);
+          leftBtn.dataset.loveValue = String(leftVal);
+
+          const rightBtn = document.createElement('button');
+          rightBtn.type = 'button';
+          rightBtn.className = 'love-half-zone love-half-zone--right';
+          rightBtn.setAttribute('role', 'radio');
+          rightBtn.setAttribute('aria-checked', 'false');
+          rightBtn.setAttribute('aria-label', `Beri rating ${rightVal.toFixed(1)} dari 5`);
+          rightBtn.dataset.loveValue = String(rightVal);
+
+          slot.appendChild(leftBtn);
+          slot.appendChild(rightBtn);
+          loveGroup.appendChild(slot);
+
+          loveSlots.push({ index: i, slot, iconWrap });
+          loveZoneButtons.push(leftBtn, rightBtn);
+        }
+      }
+
       function updateLoveUi(popTargetValue = 0) {
-        const isHovering = hoverRating > 0;
-        const activeLabelValue = isHovering ? hoverRating : selectedRating;
+        const displayValue = hoverRating > 0 ? hoverRating : selectedRating;
 
-        loveGroup.classList.toggle('is-hovering', isHovering);
+        loveSlots.forEach(({ index, slot, iconWrap }) => {
+          const fraction = displayValue - (index - 1);
+          iconWrap.innerHTML = '';
+          iconWrap.appendChild(createLoveIconSvg(fraction, 28, ''));
 
-        loveButtons.forEach((btn) => {
-          const val = parseInt(btn.dataset.loveValue, 10);
-          btn.classList.toggle('is-active', val <= selectedRating);
-          btn.classList.toggle('is-hover', isHovering && val <= hoverRating);
-          btn.setAttribute('aria-checked', String(val === selectedRating));
-
-          if (popTargetValue > 0 && val === popTargetValue && !prefersReducedMotion) {
-            btn.classList.remove('is-pop');
-            void btn.offsetWidth;
-            btn.classList.add('is-pop');
+          if (
+            popTargetValue > 0 &&
+            Math.ceil(popTargetValue) === index &&
+            !prefersReducedMotion
+          ) {
+            slot.classList.remove('is-pop');
+            void slot.offsetWidth;
+            slot.classList.add('is-pop');
           }
         });
 
+        loveZoneButtons.forEach((btn) => {
+          const val = parseFloat(btn.dataset.loveValue);
+          btn.setAttribute('aria-checked', String(Math.abs(val - selectedRating) < 1e-9));
+        });
+
         if (loveLabel) {
-          loveLabel.textContent = RATING_LABELS[activeLabelValue] || RATING_LABELS[0];
+          loveLabel.textContent = formatRatingLabel(displayValue);
         }
       }
 
       function setRating(value, withPop = false) {
-        selectedRating = Math.min(5, Math.max(0, parseInt(value, 10) || 0));
+        const safe = sanitizeRating(value);
+        selectedRating = safe >= 0.5 ? safe : 5.0;
+        hoverRating = 0;
         updateLoveUi(withPop ? selectedRating : 0);
-        if (selectedRating >= 1 && textInput.value.trim().length >= MIN_CHARS) {
+        if (isValidHalfStepRating(selectedRating) && textInput.value.trim().length >= MIN_CHARS) {
           clearError();
         }
         updateWaLink();
       }
-
-      // Render ikon love kecil (penuh, sebagian untuk rata-rata, atau outline)
-      function createSmallLoveSvg(fillFraction, gradientId) {
-        const pct = Math.round(Math.max(0, Math.min(1, fillFraction)) * 100);
-        const svg = document.createElementNS(SVG_NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('width', '17');
-        svg.setAttribute('height', '17');
-        svg.setAttribute('class', 'love-svg-sm');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('focusable', 'false');
-
-        const path = document.createElementNS(SVG_NS, 'path');
-        path.setAttribute('d', LOVE_PATH_D);
-        path.setAttribute('stroke-width', '1.9');
-        path.setAttribute('stroke-linecap', 'round');
-        path.setAttribute('stroke-linejoin', 'round');
-
-        if (pct >= 98) {
-          path.setAttribute('fill', '#A7C7E7');
-          path.setAttribute('stroke', '#52606D');
-        } else if (pct <= 2 || !gradientId) {
-          path.setAttribute('fill', 'none');
-          path.setAttribute('stroke', 'rgba(82, 96, 109, 0.4)');
-        } else {
-          const defs = document.createElementNS(SVG_NS, 'defs');
-          const grad = document.createElementNS(SVG_NS, 'linearGradient');
-          grad.setAttribute('id', gradientId);
-          grad.setAttribute('x1', '0%');
-          grad.setAttribute('y1', '0%');
-          grad.setAttribute('x2', '100%');
-          grad.setAttribute('y2', '0%');
-
-          const stop1 = document.createElementNS(SVG_NS, 'stop');
-          stop1.setAttribute('offset', `${pct}%`);
-          stop1.setAttribute('stop-color', '#A7C7E7');
-
-          const stop2 = document.createElementNS(SVG_NS, 'stop');
-          stop2.setAttribute('offset', `${pct}%`);
-          stop2.setAttribute('stop-color', '#FFFFFF');
-          stop2.setAttribute('stop-opacity', '0');
-
-          grad.appendChild(stop1);
-          grad.appendChild(stop2);
-          defs.appendChild(grad);
-          svg.appendChild(defs);
-
-          path.setAttribute('fill', `url(#${gradientId})`);
-          path.setAttribute('stroke', '#52606D');
-        }
-
-        svg.appendChild(path);
-        return svg;
-      }
-
+      
       // Suggest Chips: Deteksi, Tambah & Hapus Kalimat Cepat Tanpa Merusak Teks Manual
       function hasPhrase(text, phrase) {
         const pattern = new RegExp(`(^|[\\s,;.!?()])${escapeRegExp(phrase)}($|[\\s,;.!?()])`, 'i');
@@ -7035,7 +7092,7 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         });
       }
 
-    function getActiveWaPayload() {
+function getActiveWaPayload() {
         const currentText = textInput.value.trim();
         if (currentText.length === 0 && lastSubmittedTestimonial) {
           return { isSubmitted: true, ...lastSubmittedTestimonial };
@@ -7045,13 +7102,16 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
           name: nameInput.value.trim() || 'Shumon Cust',
           campus: campusInput.value.trim(),
           service: serviceSelect.value.trim(),
-          rating: selectedRating >= 1 && selectedRating <= 5 ? selectedRating : 0,
+          rating: isValidHalfStepRating(selectedRating) ? selectedRating : 0,
           text: currentText
         };
       }
 
       function buildTestimonialWaMessage() {
         const data = getActiveWaPayload();
+        const ratingFormatted = data.rating >= 0.5
+          ? `${data.rating.toFixed(1)} / 5.0 (${getRatingDescriptor(data.rating)})`
+          : 'Belum dipilih';
         const opening = data.isSubmitted
           ? 'Halo Admin SHUMON REVISION, saya sudah mengisi testimoni di website dan ingin konfirmasi untuk klaim diskon:'
           : 'Halo Admin SHUMON REVISION, saya ingin mengirim testimoni sekaligus konfirmasi untuk klaim diskon:';
@@ -7066,7 +7126,7 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
         ];
         if (data.campus) lines.push(`• Kampus / Stase: ${data.campus}`);
         if (data.service) lines.push(`• Layanan: ${data.service}`);
-        lines.push(`• Rating: ${data.rating}/5 love`);
+        lines.push(`• Rating: ${ratingFormatted}`);
         lines.push(`• Testimoni: ${data.text}`);
         lines.push('');
         lines.push(closing);
@@ -7086,9 +7146,9 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
           clearError();
           return true;
         }
-        if (selectedRating < 1 || selectedRating > 5) {
-          showError('Yuk pilih rating 1 sampai 5 love terlebih dahulu.');
-          if (loveButtons[0]) loveButtons[0].focus();
+        if (!isValidHalfStepRating(selectedRating)) {
+          showError('Yuk pilih rating antara 0.5 sampai 5.0 love (kelipatan 0.5).');
+          if (loveZoneButtons[0]) loveZoneButtons[0].focus();
           return false;
         }
         if (text.length < MIN_CHARS) {
@@ -7298,8 +7358,8 @@ function getAllTestimonials() {
 
         if (loadingStateEl) loadingStateEl.classList.remove('is-visible');
 
-        if (avgScoreEl) {
-          avgScoreEl.textContent = total > 0 ? `${avg.toFixed(1)} / 5` : '0.0 / 5';
+if (avgScoreEl) {
+          avgScoreEl.textContent = total > 0 ? `${avg.toFixed(1)} / 5.0` : '0.0 / 5.0';
         }
         if (totalCountEl) {
           totalCountEl.textContent = `${total} ulasan`;
@@ -7308,7 +7368,7 @@ function getAllTestimonials() {
           summaryLovesEl.innerHTML = '';
           for (let i = 1; i <= 5; i += 1) {
             const fraction = total > 0 ? avg - (i - 1) : 0;
-            summaryLovesEl.appendChild(createSmallLoveSvg(fraction, `summaryLoveGrad${i}`));
+            summaryLovesEl.appendChild(createSmallLoveSvg(fraction));
           }
         }
 
@@ -7339,20 +7399,20 @@ function getAllTestimonials() {
           const topRow = document.createElement('div');
           topRow.className = 'testimonial-card__top';
 
-          const ratingWrap = document.createElement('div');
+const ratingWrap = document.createElement('div');
           ratingWrap.className = 'testimonial-card__rating';
-          ratingWrap.setAttribute('aria-label', `Rating ${item.rating} dari 5 love`);
+          ratingWrap.setAttribute('aria-label', `Rating ${item.rating.toFixed(1)} dari 5.0 love`);
 
           const loveRow = document.createElement('span');
           loveRow.className = 'card-love-row';
           loveRow.setAttribute('aria-hidden', 'true');
           for (let i = 1; i <= 5; i += 1) {
-            loveRow.appendChild(createSmallLoveSvg(i <= item.rating ? 1 : 0, null));
+            loveRow.appendChild(createSmallLoveSvg(item.rating - (i - 1)));
           }
 
           const ratingText = document.createElement('span');
           ratingText.className = 'card-rating-text';
-          ratingText.textContent = `${item.rating}/5`;
+          ratingText.textContent = `${item.rating.toFixed(1)} / 5.0`;
 
           ratingWrap.appendChild(loveRow);
           ratingWrap.appendChild(ratingText);
@@ -7413,30 +7473,35 @@ function getAllTestimonials() {
         lastAddedId = null;
       }
 
-      // Event listener rating love interaktif (klik, hover, keyboard panah)
-      loveButtons.forEach((btn, idx) => {
-        const val = parseInt(btn.dataset.loveValue, 10);
+ // Render 5 ikon love dengan 10 zona interaktif (0.5 s.d. 5.0)
+      buildInteractiveLoveSelector();
+
+      // Event listener rating love interaktif (hover/mousemove, klik/tap kiri-kanan, keyboard)
+      loveZoneButtons.forEach((btn, idx) => {
+        const val = parseFloat(btn.dataset.loveValue);
 
         btn.addEventListener('click', () => {
           setRating(val, true);
         });
 
-        btn.addEventListener('mouseenter', () => {
-          hoverRating = val;
-          updateLoveUi(0);
+        btn.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            hoverRating = val;
+            updateLoveUi(0);
+          }
         });
 
         btn.addEventListener('keydown', (event) => {
           if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
             event.preventDefault();
-            const nextIdx = Math.min(loveButtons.length - 1, idx + 1);
-            setRating(nextIdx + 1, true);
-            loveButtons[nextIdx].focus();
+            const nextIdx = Math.min(loveZoneButtons.length - 1, idx + 1);
+            setRating(parseFloat(loveZoneButtons[nextIdx].dataset.loveValue), true);
+            loveZoneButtons[nextIdx].focus();
           } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
             event.preventDefault();
             const prevIdx = Math.max(0, idx - 1);
-            setRating(prevIdx + 1, true);
-            loveButtons[prevIdx].focus();
+            setRating(parseFloat(loveZoneButtons[prevIdx].dataset.loveValue), true);
+            loveZoneButtons[prevIdx].focus();
           }
         });
       });
@@ -7456,7 +7521,7 @@ function getAllTestimonials() {
         }
         updateCharCounter();
         syncChipStates();
-        if (textInput.value.trim().length >= MIN_CHARS && selectedRating >= 1) {
+        if (textInput.value.trim().length >= MIN_CHARS && isValidHalfStepRating(selectedRating)) {
           clearError();
         }
         updateWaLink();
@@ -7522,7 +7587,7 @@ lastSubmittedTestimonial = {
 
           // Reset form & chip suggest ke kondisi awal bersih (data WA tetap tersimpan sementara)
           form.reset();
-          selectedRating = 5;
+          selectedRating = 5.0;
           hoverRating = 0;
           updateLoveUi(0);
           updateCharCounter();
