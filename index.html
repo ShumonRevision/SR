@@ -2274,7 +2274,6 @@
         bottom: clamp(12px, 4vh, 36px);
         opacity: var(--hero-logo-opacity);
       }
-    }
 
       .hero-accent-left {
         width: clamp(140px, 14vw, 210px);
@@ -2483,15 +2482,9 @@
       border-radius: 0 12px 12px 0;
     }
 
-    .love-half-zone:focus-visible {
+  .love-half-zone:focus-visible {
       outline: 2px solid var(--color-slate-gray);
       outline-offset: -2px;
-    }
-
-    @keyframes lovePop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.24); }
-      100% { transform: scale(1); }
     }
 
     .love-rating-label {
@@ -3682,6 +3675,105 @@
       }
     }
 
+/* Mockup Visual Before/After Minimalis */
+    .ba-wrap {
+      margin-top: 32px;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ba-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .ba-head h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .ba-head p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .ba-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ba-card {
+      background-color: var(--color-mist);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .ba-card--after {
+      border-color: var(--color-ice-blue);
+      background-color: rgba(200, 223, 242, 0.2);
+    }
+
+    .ba-label {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-white);
+      border: 1px solid var(--border-soft);
+      color: var(--color-slate-gray);
+    }
+
+    .ba-card--after .ba-label {
+      background-color: var(--color-ice-blue);
+      border-color: var(--color-ice-blue);
+    }
+
+    .ba-doc {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-light-gray);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      filter: blur(0.4px);
+    }
+
+    .ba-doc--messy p {
+      margin-bottom: 6px;
+    }
+
+    .ba-doc--clean p {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(203, 210, 217, 0.75);
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+      color: var(--color-slate-gray);
+      font-weight: 500;
+    }
+
+    .ba-doc--clean p:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    
     /* =========================================================
        19. AKSESIBILITAS: PREFERS-REDUCED-MOTION
        Mematikan animasi bagi pengguna yang sensitif terhadap gerak.
@@ -3930,7 +4022,16 @@
         </g>
       </svg>
 
-      <img src="logo.png" class="hero-watermark" alt="" aria-hidden="true" draggable="false" loading="eager" decoding="async">
+      <img
+        src="logo.png"
+        class="hero-watermark"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        loading="eager"
+        decoding="async"
+        onerror="this.style.display='none'"
+      >
 
       <div class="container hero-content">
         <span class="hero-badge reveal">
@@ -3947,8 +4048,8 @@ Khusus Mahasiswa Profesi Apoteker
         </p>
 
         <p class="hero-subtitle reveal" data-delay="160">
-          Solusi perapian dokumen akademik dan penyusunan draf laporan wahana/stase
-          yang disesuaikan ketat dengan buku panduan resmi kampus.
+          Solusi perapian dokumen akademik dan penyusunan draf laporan wahana/stase PKPA
+          yang ditangani dengan pemahaman istilah kefarmasian serta disesuaikan ketat dengan buku panduan resmi kampus.
         </p>
 
         <div class="hero-actions reveal" data-delay="220">
@@ -4073,6 +4174,33 @@ Khusus Mahasiswa Profesi Apoteker
             </div>
           </article>
         </div>
+        <!-- Bukti Visual Before / After (Ganti dengan screenshot asli terblur kapan saja) -->
+        <div class="ba-wrap reveal" data-delay="120">
+          <div class="ba-head">
+            <h3>Contoh Perbedaan Sebelum &amp; Sesudah Perapian</h3>
+            <p>Simulasi ringkas struktur daftar isi &amp; penomoran otomatis sesuai buku panduan kampus.</p>
+          </div>
+          <div class="ba-grid">
+            <div class="ba-card">
+              <span class="ba-label">Before — Berantakan</span>
+              <div class="ba-doc ba-doc--messy" aria-hidden="true">
+                <p>BAB I PENDAHULUAN .......... hal 3?</p>
+                <p>&nbsp;&nbsp;1.1 latar belakang .......... 4</p>
+                <p>BAB 2 Tinjauan pustaka.. 8 (spasi tidak rata)</p>
+                <p>daftar gambar — penomoran manual lompat</p>
+              </div>
+            </div>
+            <div class="ba-card ba-card--after">
+              <span class="ba-label">After — Rapi &amp; Otomatis</span>
+              <div class="ba-doc ba-doc--clean" aria-hidden="true">
+                <p><span>BAB I PENDAHULUAN</span><span>1</span></p>
+                <p><span>1.1 Latar Belakang</span><span>1</span></p>
+                <p><span>BAB II TINJAUAN PUSTAKA</span><span>4</span></p>
+                <p><span>Daftar Gambar (Otomatis)</span><span>vii</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4085,9 +4213,9 @@ Khusus Mahasiswa Profesi Apoteker
         <div class="section-header reveal">
           <span class="section-eyebrow">Pricelist Transparan</span>
           <h2 class="section-title">Pilih Layanan Sesuai Kebutuhanmu</h2>
-          <p class="section-subtitle">
-            Tersedia paket perapian dokumen siap kumpul maupun pendampingan penyusunan draf
-            dari data mentah. Semua harga jelas di awal tanpa biaya tersembunyi.
+         <p class="section-subtitle">
+            Ditangani oleh pihak yang paham alur PKPA (Apotek, RS, Industri, PBF, &amp; Pemerintahan)
+            untuk laporan stase, tugas khusus, hingga leaflet edukasi.
           </p>
         </div>
 
@@ -4137,6 +4265,9 @@ Khusus Mahasiswa Profesi Apoteker
               <h3 class="price-card__title">Shumon Anti-Stres Pack</h3>
               <p class="price-card__desc">
                 Paket lengkap perapian dokumen Word (.docx) agar langsung siap kumpul dan sesuai panduan.
+              </p>
+              <p class="price-note" style="margin-top: -12px; margin-bottom: 16px; font-style: normal;">
+                <strong>Cocok untuk:</strong> Laporan stase/skripsi utuh yang isinya sudah selesai dan tinggal dirapikan.
               </p>
 
               <!-- Diisi otomatis dari SITE_CONFIG.pricing.antiStresBrackets -->
@@ -4196,6 +4327,9 @@ Khusus Mahasiswa Profesi Apoteker
               <p class="price-card__desc">
                 Pilih bagian tertentu saja yang ingin dirapikan pada file dokumenmu.
               </p>
+              <p class="price-note" style="margin-top: -12px; margin-bottom: 16px; font-style: normal;">
+                <strong>Cocok untuk:</strong> Perbaikan cepat bagian spesifik (mis. hanya daftar isi atau penomoran).
+              </p>
 
               <!-- Diisi otomatis dari SITE_CONFIG.pricing.formattingChoice -->
               <ul class="alacarte-list" id="formattingChoiceList" aria-label="Daftar harga Formatting Choice"></ul>
@@ -4226,6 +4360,9 @@ Khusus Mahasiswa Profesi Apoteker
               <h3 class="price-card__title">Shumon Full-Draft Pack</h3>
               <p class="price-card__desc">
                 Pendampingan penyusunan draf laporan utuh dari data mentah hingga siap kumpul.
+              </p>
+              <p class="price-note" style="margin-top: -12px; margin-bottom: 16px; font-style: normal;">
+                <strong>Cocok untuk:</strong> Mahasiswa yang baru punya data mentah/catatan wahana dan butuh draf lengkap.
               </p>
 
               <div class="hero-price-box">
@@ -4289,6 +4426,9 @@ Khusus Mahasiswa Profesi Apoteker
               <h3 class="price-card__title">Flexible Choice</h3>
               <p class="price-card__desc">
                 Solusi terukur untuk BAB tertentu, tugas khusus wahana, atau media edukasi farmasi.
+              </p>
+              <p class="price-note" style="margin-top: -12px; margin-bottom: 16px; font-style: normal;">
+                <strong>Cocok untuk:</strong> Kebutuhan terpisah seperti pembahasan 1 BAB, tugas khusus, atau leaflet edukasi.
               </p>
 
               <!-- Diisi otomatis dari SITE_CONFIG.pricing.flexibleChoice -->
@@ -4630,6 +4770,10 @@ Khusus Mahasiswa Profesi Apoteker
                 <span class="snk-dot" aria-hidden="true"></span>
                 <span>Wajib mengirimkan dokumen dalam bentuk file Word (<strong>.docx</strong>) yang bisa diedit.</span>
               </li>
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span><strong>Kerahasiaan Terjamin:</strong> File laporan &amp; data wahana/pasien tidak disebarluaskan ke pihak ketiga.</span>
+              </li>
             </ul>
             <p class="snk-footnote">
               *Untuk layanan Penyusunan Draf dari nol / Leaflet, dapat dimulai dengan mengirim data mentah atau brief melalui WhatsApp.
@@ -4653,11 +4797,11 @@ Khusus Mahasiswa Profesi Apoteker
               </li>
               <li>
                 <span class="snk-dot" aria-hidden="true"></span>
-                <span>Ekspres (3–6 jam): <strong>+Rp 10.000 (+10K)</strong>.</span>
+                <span>Ekspres (3–6 jam): <strong>+Rp 10.000 (+10K)</strong> &bull; <em>cutoff</em> order <strong>08.00–21.00 WIB</strong>.</span>
               </li>
             </ul>
             <p class="snk-footnote">
-              *Estimasi berlaku sesuai ketersediaan antrean; untuk Full-Draft Pack / Tugas Khusus akan dikonfirmasi saat pemesanan.
+              *Order ekspres di atas pukul 21.00 WIB diproses mulai pagi hari berikutnya (atau sesuai konfirmasi admin). Estimasi Full-Draft / Tugas Khusus menyesuaikan slot &amp; kompleksitas.
             </p>
           </article>
 
@@ -4748,9 +4892,10 @@ Khusus Mahasiswa Profesi Apoteker
             </button>
             <div class="faq-panel" id="faq-ans-3" role="region">
               <div class="faq-panel__inner">
-                <p class="faq-answer">
-                  Artinya kamu bebas mengajukan perbaikan minor terkait kerapian format, salah ketik, spasi, italic istilah medis/asing,
+               <p class="faq-answer">
+                  Kamu bebas mengajukan perbaikan minor terkait kerapian format, salah ketik, spasi, italic istilah medis/asing,
                   maupun penyesuaian kecil penulisan berdasarkan catatan dosen/preseptor tanpa biaya tambahan hingga ACC.
+                  Perbaikan <strong>mayor</strong> (seperti penambahan BAB baru, perubahan topik/data total, atau perombakan struktur dari ulang) tidak termasuk revisi minor dan akan dikonfirmasi biayanya secara transparan terlebih dahulu.
                 </p>
               </div>
             </div>
@@ -5488,7 +5633,7 @@ Khusus Mahasiswa Profesi Apoteker
          --------------------------------------------------------- */
       promoPopup: {
         enabled: true,
-        delayMs: 700,
+        delayMs: 3500,
         storageMode: 'session', // 'session' atau 'local'
         localTtlHours: 24,
         showComboPromo: true,
@@ -6643,6 +6788,36 @@ const submitBtn = document.getElementById('testimonialSubmitBtn');
       const MAX_CHARS = 300;
       const MIN_CHARS = 5;
       const API_TIMEOUT_MS = 12000;
+      const TESTIMONIAL_CACHE_KEY = 'shumon_testimonials_cache_v1';
+      const TESTIMONIAL_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 jam
+
+      function readTestimonialCache() {
+        try {
+          const raw = window.localStorage.getItem(TESTIMONIAL_CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.items)) return null;
+          if (!Number.isFinite(parsed.savedAt) || Date.now() - parsed.savedAt > TESTIMONIAL_CACHE_TTL_MS) {
+            return null;
+          }
+          return parsed.items
+            .map((entry, idx) => normalizeTestimonialItem(entry, `cache_${idx}`, 'remote'))
+            .filter(Boolean);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function writeTestimonialCache(items) {
+        try {
+          window.localStorage.setItem(
+            TESTIMONIAL_CACHE_KEY,
+            JSON.stringify({ savedAt: Date.now(), items: items })
+          );
+        } catch (err) {
+          // Abaikan jika browser memblokir storage
+        }
+      }
       const LOVE_PATH_D =
         'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z';
       const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -6816,10 +6991,19 @@ function sanitizeRating(val) {
           return;
         }
 
-        isLoadingRemote = true;
-        hasLoadError = false;
-        hideStatusBanner();
-        renderTestimonials();
+const cachedItems = readTestimonialCache();
+        if (cachedItems && cachedItems.length > 0) {
+          remoteTestimonials = cachedItems;
+          isLoadingRemote = false;
+          hasLoadError = false;
+          hideStatusBanner();
+          renderTestimonials();
+        } else {
+          isLoadingRemote = true;
+          hasLoadError = false;
+          hideStatusBanner();
+          renderTestimonials();
+        }
 
         try {
           const response = await fetchWithTimeout(apiUrl, {
@@ -6838,11 +7022,14 @@ function sanitizeRating(val) {
           remoteTestimonials = result.data
             .map((entry, idx) => normalizeTestimonialItem(entry, `remote_${idx}`, 'remote'))
             .filter(Boolean);
+          writeTestimonialCache(remoteTestimonials);
           hasLoadError = false;
           hideStatusBanner();
         } catch (err) {
-          hasLoadError = true;
-          showStatusBanner('Testimoni terbaru sedang tidak dapat dimuat. Periksa koneksimu lalu muat ulang halaman beberapa saat lagi.');
+          if (!cachedItems || cachedItems.length === 0) {
+            hasLoadError = true;
+            showStatusBanner('Testimoni terbaru sedang tidak dapat dimuat. Periksa koneksimu lalu muat ulang halaman beberapa saat lagi.');
+          }
         } finally {
           isLoadingRemote = false;
           renderTestimonials();
@@ -7612,6 +7799,7 @@ const ratingWrap = document.createElement('div');
               ...remoteTestimonials.filter((entry) => entry.id !== savedItem.id)
             ];
             lastAddedId = savedItem.id;
+            writeTestimonialCache(remoteTestimonials);
           }
 
 lastSubmittedTestimonial = {
