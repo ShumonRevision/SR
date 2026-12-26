@@ -2800,6 +2800,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  color: var(--color-slate-gray);
+  font-size: 0.875rem;
+}
+
+#footerSocialLinks a.btn--soft:hover {
+  color: var(--color-slate-gray);
+  background-color: var(--color-ice-blue);
+  transform: translateY(-2px);
 }
 
   </style>
@@ -4330,12 +4338,12 @@ if (socialList) {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = s.href;
-    a.className = 'btn btn--soft'; 
+  a.className = 'btn btn--soft btn--sm';
 
   const icon = (s.label.toLowerCase().includes('instagram') || (s.href && s.href.toLowerCase().includes('instagram.com')))
-      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>`
       : '';
-
+    
     a.innerHTML = `${icon}<span>${s.label}</span>`;
 
     if (s.external) {
