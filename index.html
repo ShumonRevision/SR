@@ -2433,15 +2433,31 @@
       transform: scale(0.92);
     }
 
-    .love-star-slot svg {
+.love-star-slot svg {
       width: 28px;
       height: 28px;
       pointer-events: none;
+      transform-origin: center center;
       transition: transform 0.22s var(--ease-smooth);
     }
 
     .love-star-slot.is-pop svg {
-      animation: lovePop 0.28s var(--ease-smooth);
+      animation: lovePop 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--beat-delay, 0ms) 1 both;
+      will-change: transform;
+    }
+
+    @keyframes lovePop {
+      0%   { transform: scale(1); }
+      28%  { transform: scale(1.18); }
+      55%  { transform: scale(0.96); }
+      78%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .love-star-slot.is-pop svg {
+        animation: none !important;
+      }
     }
 
     .love-half-zone {
@@ -6967,24 +6983,51 @@ function sanitizeRating(val) {
         }
       }
 
+let loveWaveCleanupTimer = null;
+      const LOVE_BEAT_STEP_MS = 60;
+      const LOVE_BEAT_DURATION_MS = 520;
+
+      function clearLoveWaveClasses() {
+        loveSlots.forEach(({ slot }) => {
+          slot.classList.remove('is-pop');
+          slot.style.removeProperty('--beat-delay');
+        });
+      }
+
       function updateLoveUi(popTargetValue = 0) {
         const displayValue = hoverRating > 0 ? hoverRating : selectedRating;
+        const targetCount = popTargetValue > 0 ? Math.min(5, Math.ceil(popTargetValue)) : 0;
+
+        // Bersihkan class animasi lama dari SEMUA slot agar tidak ada animasi menempel di ikon ke-5
+        if (loveWaveCleanupTimer) {
+          clearTimeout(loveWaveCleanupTimer);
+          loveWaveCleanupTimer = null;
+        }
+        clearLoveWaveClasses();
 
         loveSlots.forEach(({ index, slot, iconWrap }) => {
           const fraction = displayValue - (index - 1);
           iconWrap.innerHTML = '';
           iconWrap.appendChild(createLoveIconSvg(fraction, 28, ''));
-
-          if (
-            popTargetValue > 0 &&
-            Math.ceil(popTargetValue) === index &&
-            !prefersReducedMotion
-          ) {
-            slot.classList.remove('is-pop');
-            void slot.offsetWidth;
-            slot.classList.add('is-pop');
-          }
         });
+
+        // Picu animasi gelombang berurutan (1..N) hanya saat klik/tap & reduced motion nonaktif
+        if (targetCount > 0 && !prefersReducedMotion) {
+          loveSlots.forEach(({ index, slot }) => {
+            if (index <= targetCount) {
+              const delayMs = (index - 1) * LOVE_BEAT_STEP_MS;
+              slot.style.setProperty('--beat-delay', `${delayMs}ms`);
+              void slot.offsetWidth;
+              slot.classList.add('is-pop');
+            }
+          });
+
+          const totalWaveMs = (targetCount - 1) * LOVE_BEAT_STEP_MS + LOVE_BEAT_DURATION_MS + 40;
+          loveWaveCleanupTimer = setTimeout(() => {
+            clearLoveWaveClasses();
+            loveWaveCleanupTimer = null;
+          }, totalWaveMs);
+        }
 
         loveZoneButtons.forEach((btn) => {
           const val = parseFloat(btn.dataset.loveValue);
