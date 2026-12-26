@@ -23,8 +23,8 @@
     property="og:description"
     content="Formatting • Revisi • Penyusunan Draf khusus mahasiswa Profesi Apoteker. Sesuai buku panduan resmi kampus, pembayaran praktis di akhir via QRIS."
   />
-  <!-- Ganti jika sudah mengunggah banner pratinjau -->
-  <meta property="og:image" content="logo.png" />
+ <!-- Ganti dengan URL lengkap hosting/GitHub Pages setelah website online -->
+  <meta property="og:image" content="https://domain-hosting-kamu.com/logo.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans (Heading) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -101,8 +101,7 @@
       text-rendering: optimizeLegibility;
     }
 
-    body.drawer-open,
-    body.modal-open {
+    body.drawer-open {
       overflow: hidden;
     }
 
@@ -2036,129 +2035,6 @@
       height: 26px;
     }
 
-    /* =========================================================
-       16. LIGHTBOX MODAL GAMBAR PRICELIST ASLI
-       ========================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1300;
-      background-color: rgba(82, 96, 109, 0.45);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.26s ease, visibility 0.26s ease;
-    }
-
-    .modal-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      background-color: var(--color-white);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transform: scale(0.95);
-      transition: transform 0.28s var(--ease-smooth);
-    }
-
-    .modal-backdrop.is-open .modal-dialog {
-      transform: scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .modal-header h3 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .modal-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 20px 0;
-    }
-
-    .modal-tab-btn {
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--border-soft);
-      color: var(--text-secondary);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .modal-tab-btn.is-active {
-      background-color: var(--color-ice-blue);
-      border-color: var(--color-ice-blue);
-      color: var(--color-slate-gray);
-      font-weight: 700;
-    }
-
-    .modal-body {
-      padding: 16px 20px 22px;
-      overflow-y: auto;
-    }
-
-    .lightbox-stage {
-      background-color: var(--color-mist);
-      border: 1px dashed var(--color-light-gray);
-      border-radius: var(--radius-md);
-      min-height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .lightbox-stage img {
-      max-height: 60vh;
-      width: auto;
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .lightbox-placeholder {
-      max-width: 380px;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    .lightbox-placeholder code {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background-color: var(--color-white);
-      border: 1px solid var(--border-soft);
-      font-size: 0.8rem;
-      color: var(--color-slate-gray);
-    }
-
     /* Toast Notifikasi Halus untuk Placeholder Menu */
     .toast {
       position: fixed;
@@ -2945,7 +2821,7 @@
     <div class="container header-inner">
       <a href="#hero" class="brand" aria-label="SHUMON REVISION — Beranda">
         <span class="brand-logo-wrap" data-logo-wrap>
-          <!-- Simpan logo di folder logo.png -->
+<!-- Simpan file logo di folder yang sama dengan index.html (logo.png) -->
           <img
             src="logo.png"
             alt="Logo SHUMON REVISION"
@@ -2953,7 +2829,7 @@
             width="40"
             height="40"
           />
-          <!-- Fallback SVG minimalis bila file assets/logo.png belum tersedia -->
+<!-- Fallback SVG minimalis bila file logo.png belum tersedia -->
           <span class="brand-logo-fallback" aria-hidden="true">
             <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12.5" cy="14" r="8.5"></circle>
@@ -4247,7 +4123,7 @@
         { label: 'Syarat & Ketentuan', href: '#snk' },
         { label: 'FAQ', href: '#faq' },
         { label: 'Testimoni', href: '#testimoni' },
-        { label: 'Kritik & Saran', href: 'mailto:shumonrevision@gmail.com', placeholder: false, external: true }
+        { label: 'Kritik & Saran', href: 'mailto:shumonrevision@gmail.com', placeholder: false }
       ],
 
       /* ---------------------------------------------------------
@@ -4292,17 +4168,6 @@
       ],
 
       /* ---------------------------------------------------------
-         GAMBAR PRICELIST ASLI (Untuk Modal Lightbox)
-         Taruh file gambar asli di folder assets/ atau hapus entri yang tidak dipakai.
-         --------------------------------------------------------- */
-      pricelistGallery: [
-        { label: 'Anti-Stres Pack', src: 'assets/pricelist-anti-stres.jpg' },
-        { label: 'Formatting Choice', src: 'assets/pricelist-formatting-choice.jpg' },
-        { label: 'Full-Draft Pack', src: 'assets/pricelist-full-draft.jpg' },
-        { label: 'Flexible Choice', src: 'assets/pricelist-flexible-choice.jpg' }
-      ],
-
-      /* ---------------------------------------------------------
          KECEPATAN PENGERJAAN
          --------------------------------------------------------- */
       speeds: {
@@ -4339,7 +4204,7 @@
         // Flexible Choice (Penyusunan Draf Satuan)
         flexibleChoice: [
   { id: 'isi-per-bab', name: 'Isi per BAB', type: 'per-page', rate: 6000, display: 'Rp 6.000 / Hal' },
-  { id: 'revisi-isi', name: 'Revisi Isi', type: 'range', min: 2000, max: 6000, display: 'Rp 2.000 – Rp 6.000 / Hal' },
+  { id: 'revisi-isi', name: 'Revisi Isi', type: 'range-per-page', min: 2000, max: 6000, display: 'Rp 2.000 – Rp 6.000 / Hal' },
   { id: 'tugas-khusus', name: 'Tugas Khusus', type: 'range', min: 50000, max: 100000, display: 'Rp 50.000 – Rp 100.000' },
   { id: 'leaflet-saja', name: 'Leaflet/Poster saja', type: 'fixed', price: 30000, display: 'Rp 30.000' },
   { id: 'leaflet-materi', name: 'Leaflet/Poster + Materi', type: 'fixed', price: 50000, display: 'Rp 50.000' }
@@ -4375,7 +4240,7 @@
 
     /* =========================================================
        1. LOGO LOADER DENGAN FALLBACK ELEGAN
-       Menghindari tampilan ikon gambar rusak sebelum assets/logo.png tersedia.
+Menghindari tampilan ikon gambar rusak sebelum logo.png tersedia.
        ========================================================= */
     function initBrandLogos() {
       const wraps = document.querySelectorAll('[data-logo-wrap]');
@@ -4877,11 +4742,12 @@ if (socialList) {
           lbl.classList.toggle('is-checked', rb.checked);
         });
 
-        // Aktifkan input halaman hanya untuk layanan per halaman
+// Aktifkan input halaman hanya untuk layanan per halaman
         const needsPageInput =
           serviceType === 'anti-stres' ||
           serviceType === 'full-draft' ||
-          (serviceType === 'flexible-choice' && selectedFlexObj.type === 'per-page');
+          (serviceType === 'flexible-choice' &&
+            (selectedFlexObj.type === 'per-page' || selectedFlexObj.type === 'per-page-range'));
         pageCountWrap.classList.toggle('is-visible', needsPageInput);
 
         // Variabel output
@@ -4959,6 +4825,24 @@ if (socialList) {
               (speedObj.extra > 0 ? ` + Ekspres ${formatRupiah(speedObj.extra)}.` : '.');
 
             animateTotalNumber(total);
+} else if (selectedFlexObj.type === 'per-page-range') {
+            const minTotal = pages * selectedFlexObj.min + speedObj.extra;
+            const maxTotal = pages * selectedFlexObj.max + speedObj.extra;
+            const rangeDisplay = `${formatRupiah(minTotal)} – ${formatRupiah(maxTotal)}`;
+
+            detailText = `${pages} hal × ${formatRupiah(selectedFlexObj.min)}–${formatRupiah(selectedFlexObj.max)}/hal`;
+            activeBracketHint.textContent = `${formatRupiah(selectedFlexObj.min)} – ${formatRupiah(selectedFlexObj.max)} / hal`;
+            pageInfoForWa = `${pages} halaman`;
+            estimateTextForWa = rangeDisplay;
+            subText = 'Tarif menyesuaikan tingkat revisi; estimasi final dikonfirmasi admin' +
+              (speedObj.extra > 0 ? ` (sudah termasuk Ekspres +${formatRupiah(speedObj.extra)}).` : '.');
+
+            if (animFrameId) {
+              cancelAnimationFrame(animFrameId);
+              animFrameId = null;
+            }
+            summaryTotalAmount.textContent = rangeDisplay;
+            lastRenderedAmount = null;
           } else if (selectedFlexObj.type === 'range') {
             const minTotal = selectedFlexObj.min + speedObj.extra;
             const maxTotal = selectedFlexObj.max + speedObj.extra;
@@ -5093,87 +4977,6 @@ if (socialList) {
           item.classList.toggle('is-open', !isOpen);
           trigger.setAttribute('aria-expanded', String(!isOpen));
         });
-      });
-    }
-
-    /* =========================================================
-       8. LIGHTBOX MODAL GAMBAR PRICELIST ASLI
-       ========================================================= */
-    function initLightbox() {
-      const openBtn = document.getElementById('openLightboxBtn');
-      const modal = document.getElementById('lightboxModal');
-      const closeBtn = document.getElementById('closeLightboxBtn');
-      const tabsContainer = document.getElementById('lightboxTabs');
-      const stage = document.getElementById('lightboxStage');
-
-      if (!openBtn || !modal || !closeBtn || !tabsContainer || !stage) return;
-
-      let activeIndex = 0;
-
-      const renderStage = (idx) => {
-        activeIndex = idx;
-        const item = SITE_CONFIG.pricelistGallery[idx];
-        if (!item) return;
-
-        tabsContainer.querySelectorAll('.modal-tab-btn').forEach((btn, i) => {
-          const active = i === idx;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
-
-        stage.innerHTML = '';
-
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = `Gambar pricelist asli ${item.label} — SHUMON REVISION`;
-
-        img.addEventListener('error', () => {
-          stage.innerHTML = `
-            <div class="lightbox-placeholder">
-              <strong>Gambar belum ditambahkan.</strong><br />
-              Simpan file pricelist asli untuk <em>${item.label}</em> di path berikut agar tampil otomatis:
-              <br />
-              <code>${item.src}</code>
-            </div>
-          `;
-        });
-
-        stage.appendChild(img);
-      };
-
-      // Bangun tab gambar pricelist
-      tabsContainer.innerHTML = '';
-      SITE_CONFIG.pricelistGallery.forEach((entry, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.role = 'tab';
-        btn.className = 'modal-tab-btn' + (idx === 0 ? ' is-active' : '');
-        btn.textContent = entry.label;
-        btn.addEventListener('click', () => renderStage(idx));
-        tabsContainer.appendChild(btn);
-      });
-
-      const setOpen = (isOpen) => {
-        modal.classList.toggle('is-open', isOpen);
-        modal.setAttribute('aria-hidden', String(!isOpen));
-        document.body.classList.toggle('modal-open', isOpen);
-        if (isOpen) {
-          renderStage(activeIndex);
-          closeBtn.focus({ preventScroll: true });
-        } else {
-          openBtn.focus({ preventScroll: true });
-        }
-      };
-
-      openBtn.addEventListener('click', () => setOpen(true));
-      closeBtn.addEventListener('click', () => setOpen(false));
-      modal.addEventListener('click', (event) => {
-        if (event.target === modal) setOpen(false);
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
-          setOpen(false);
-        }
       });
     }
 
@@ -5996,7 +5799,6 @@ function getAllTestimonials() {
       initPricelistTabs();
       initCalculator();
       initFaq();
-      initLightbox();
       initTestimonials();
       initScrollReveal();
     });
