@@ -3856,59 +3856,7 @@
     }
     
   </style>
-  <script data-goatcounter="https://shumonrevision.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
 </head>
-
-### B. Event Statis pada Tombol WA Drawer (`#navDrawer`)
-      <a
-        href="https://wa.me/6281385503574"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn--primary btn--block"
-        data-wa-quick
-        data-goatcounter-click="klik-wa-drawer"
-      >
-
-### C. Event Statis pada Tombol CTA & WA di Hero (`#hero`)
-        <div class="hero-actions reveal" data-delay="220">
-          <a href="#pricelist" class="btn btn--primary" data-goatcounter-click="klik-hero-cta">
-            <span>Lihat Pricelist</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
-          </a>
-
-          <a
-            href="https://wa.me/6281385503574"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--outline"
-            data-wa-quick
-            data-goatcounter-click="klik-hero-wa"
-          >
-
-### D. Event Statis pada Tombol WA Footer
-            <a
-              href="https://wa.me/6281385503574"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--soft btn--sm"
-              data-wa-quick
-              data-goatcounter-click="klik-wa-footer"
-            >
-
-### E. Event Statis pada Floating WA & Floating Promo (`#waFloat`, `#promoFab`)
-    <a
-      href="https://wa.me/6281385503574"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="wa-float__btn"
-      data-wa-quick
-      data-goatcounter-click="klik-wa-mengambang"
-      aria-label="Chat Admin SHUMON REVISION via WhatsApp"
-    >
 <body>
   <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
@@ -5347,7 +5295,6 @@ Khusus Mahasiswa Profesi Apoteker
     aria-haspopup="dialog"
     aria-controls="promoPopupDialog"
     aria-expanded="false"
-    data-goatcounter-click="klik-promo-mengambang"
   >
     <svg class="promo-fab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="20 12 20 22 4 22 4 12"></polyline>
@@ -5836,16 +5783,6 @@ Khusus Mahasiswa Profesi Apoteker
       return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
     }
 
-    function trackEvent(eventName, title) {
-      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-        window.goatcounter.count({
-          path: eventName,
-          title: title || eventName,
-          event: true
-        });
-      }
-    }
-
     let toastTimer = null;
     function showToast(text) {
       const toast = document.getElementById('toastNotice');
@@ -6179,15 +6116,7 @@ if (socialList) {
       };
 
       tabButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetTab = btn.dataset.tab;
-          switchTab(targetTab);
-          if (targetTab === 'draft') {
-            trackEvent('tab-penyusunan-draf', 'Tab Pricelist - Penyusunan Draf');
-          } else {
-            trackEvent('tab-formatting', 'Tab Pricelist - Formatting Dokumen');
-          }
-        });
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
       const recalcIndicator = () => {
@@ -6700,21 +6629,6 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
       }
 
       // Event listener kalkulator
-      if (waEstimateBtn) {
-        waEstimateBtn.addEventListener('click', () => {
-          const serviceType =
-            (form.querySelector('input[name="serviceType"]:checked') || {}).value || 'anti-stres';
-          const isDraftCategory =
-            serviceType === 'full-draft' || serviceType === 'flexible-choice';
-          trackEvent(
-            isDraftCategory ? 'klik-wa-kalkulator-draf' : 'klik-wa-kalkulator-formatting',
-            isDraftCategory
-              ? 'Klik WA Kalkulator - Penyusunan Draf'
-              : 'Klik WA Kalkulator - Formatting'
-          );
-        });
-      }
-
       form.addEventListener('change', () => calculateAndRender(true));
       pageCountInput.addEventListener('input', () => {
         if (pageCountInput.value !== '') {
@@ -7857,7 +7771,6 @@ const ratingWrap = document.createElement('div');
             return;
           }
           updateWaLink();
-          trackEvent('klik-wa-testimoni', 'Klik WA Testimoni');
         });
       }
 
@@ -7913,8 +7826,6 @@ lastSubmittedTestimonial = {
           clearError();
           updateWaLink();
 
-          trackEvent('kirim-testimoni', 'Submit Testimoni');
-          trackEvent('kirim-testimoni', 'Submit Testimoni');
           showToast('Terima kasih! Testimonimu tersimpan — klik "Kirim ke Admin WA" untuk klaim diskon.');
         } catch (err) {
           showError(
