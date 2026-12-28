@@ -2674,7 +2674,61 @@
     .testimonial-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .testimonial-action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .testimonial-btn-helper {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--color-slate-gray);
+      margin: 0;
+      padding-left: 2px;
+    }
+
+    .testimonial-btn-guide {
+      font-family: var(--font-body);
+      font-size: 0.765rem; /* ~12.2px */
+      line-height: 1.55;
+      color: var(--color-slate-gray);
+      background-color: var(--color-mist);
+      border: 1px solid var(--color-light-gray);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .testimonial-btn-guide ul {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .testimonial-btn-guide li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .testimonial-btn-guide li::before {
+      content: '•';
+      position: absolute;
+      left: 2px;
+      color: var(--color-slate-gray);
+      font-weight: 700;
+    }
+
+    .testimonial-btn-guide strong {
+      font-weight: 600;
+      color: var(--color-slate-gray);
     }
 
     .testimonial-disclaimer {
@@ -3061,7 +3115,7 @@
       .testimonial-actions {
         flex-direction: row;
         flex-wrap: wrap;
-        align-items: center;
+        align-items: flex-start;
       }
     }
 
@@ -5157,7 +5211,7 @@ Khusus Mahasiswa Profesi Apoteker
                 <span id="testimonialErrorText"></span>
               </div>
 
-              <!-- Tombol Aksi -->
+  <!-- Tombol Aksi -->
               <div class="testimonial-actions">
                 <button type="submit" class="btn btn--primary" id="testimonialSubmitBtn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5167,21 +5221,31 @@ Khusus Mahasiswa Profesi Apoteker
                   <span>Kirim Testimoni</span>
                 </button>
 
-                <a
-                  href="https://wa.me/6281385503574"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn--outline"
-                  id="testimonialWaBtn"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                  </svg>
-                  <span>Kirim ke Admin WA</span>
-                </a>
+                <div class="testimonial-action-item">
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    id="testimonialWaBtn"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    <span>Simpan &amp; Kirim ke WA</span>
+                  </button>
+                  <p class="testimonial-btn-helper">
+                    1 klik otomatis menyimpan testimoni ke website sekaligus membuka WhatsApp.
+                  </p>
+                </div>
               </div>
 
-  <p class="testimonial-disclaimer">
+              <div class="testimonial-btn-guide" role="note">
+                <ul>
+                  <li><strong>Kirim Testimoni:</strong> langsung menyimpan ulasan ke daftar testimoni di website.</li>
+                  <li><strong>Simpan &amp; Kirim ke WA:</strong> 1 klik untuk langsung menyimpan ulasan ke website sekaligus membuka WhatsApp guna konfirmasi ke admin.</li>
+                </ul>
+              </div>
+
+              <p class="testimonial-disclaimer">
                 Testimoni yang kamu kirim akan disimpan ke database dan tampil otomatis untuk semua pengunjung di berbagai perangkat. Klik tombol 'Kirim ke Admin WA' setelah mengisi testimoni untuk konfirmasi ke admin dan klaim diskon.
               </p>
             </form>
@@ -7417,34 +7481,33 @@ function getActiveWaPayload() {
         };
       }
 
-      function buildTestimonialWaMessage() {
-        const data = getActiveWaPayload();
-        const ratingFormatted = data.rating >= 0.5
-          ? `${data.rating.toFixed(1)} / 5.0 (${getRatingDescriptor(data.rating)})`
-          : 'Belum dipilih';
-        const opening = data.isSubmitted
-          ? 'Halo Admin SHUMON REVISION, saya sudah mengisi testimoni di website dan ingin konfirmasi untuk klaim diskon:'
-          : 'Halo Admin SHUMON REVISION, saya ingin mengirim testimoni sekaligus konfirmasi untuk klaim diskon:';
-        const closing = data.isSubmitted
-          ? 'Mohon konfirmasi ya, terima kasih!'
-          : 'Boleh ditampilkan di website SHUMON REVISION. Mohon info diskonnya ya, terima kasih!';
+function buildTestimonialWaMessage(dataOverride) {
+        const data = dataOverride || getActiveWaPayload();
+        const ratingNum = sanitizeRating(data.rating);
+        const ratingText = ratingNum >= 0.5 ? `${ratingNum.toFixed(1)} / 5.0 Love` : '-';
+        const cleanText = typeof data.text === 'string' ? data.text.trim() : '';
+        const cleanName = typeof data.name === 'string' && data.name.trim() ? data.name.trim() : 'Shumon Cust';
+        const cleanCampus = typeof data.campus === 'string' ? data.campus.trim() : '';
+        const cleanService = typeof data.service === 'string' ? data.service.trim() : '';
 
         const lines = [
-          opening,
+          'Halo Kak, aku mau konfirmasi sudah mengisi testimoni di website SHUMON REVISION.',
           '',
-          `• Nama: ${data.name}`
+          `Rating: ${ratingText}`,
+          `Testimoni: "${cleanText}"`,
+          `Nama: ${cleanName}`
         ];
-        if (data.campus) lines.push(`• Kampus / Stase: ${data.campus}`);
-        if (data.service) lines.push(`• Layanan: ${data.service}`);
-        lines.push(`• Rating: ${ratingFormatted}`);
-        lines.push(`• Testimoni: ${data.text}`);
+
+        if (cleanCampus) lines.push(`Kampus / Stase: ${cleanCampus}`);
+        if (cleanService) lines.push(`Layanan: ${cleanService}`);
+
         lines.push('');
-        lines.push(closing);
+        lines.push('Sekalian aku mau klaim promo testimoni untuk order berikutnya ya, Kak. Terima kasih.');
         return lines.join('\n');
       }
 
       function updateWaLink() {
-        if (!waBtn) return;
+        if (!waBtn || waBtn.tagName !== 'A') return;
         waBtn.setAttribute('href', buildWhatsAppUrl(buildTestimonialWaMessage()));
       }
 
@@ -7843,78 +7906,106 @@ const ratingWrap = document.createElement('div');
         el.addEventListener('change', updateWaLink);
       });
 
-      // Validasi saat klik Kirim ke Admin WA (dukung ulasan terakhir yang baru dikirim)
-      if (waBtn) {
-        waBtn.addEventListener('click', (event) => {
-          if (!validateForm({ allowLastSubmitted: true })) {
-            event.preventDefault();
-            return;
-          }
-          updateWaLink();
-        });
-      }
-
-// Submit Form Testimoni -> kirim ke Google Sheets via Apps Script (Web App API)
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (isSubmitting) return;
-        if (!validateForm()) return;
-
-        const payload = {
+function captureTestimonialPayload() {
+        return {
           name: nameInput.value.trim() || 'Shumon Cust',
           campus: campusInput.value.trim(),
           service: serviceSelect.value.trim(),
           rating: selectedRating,
           text: textInput.value.trim()
         };
+      }
 
+      function resetTestimonialForm() {
+        form.reset();
+        selectedRating = 5.0;
+        hoverRating = 0;
+        updateLoveUi(0);
+        updateCharCounter();
+        syncChipStates();
+        clearError();
+        updateWaLink();
+      }
+
+      function saveTestimonialRecord(payload, options = {}) {
+        const showSavedToast = options.showSavedToast !== false;
         clearError();
         setSubmittingState(true);
 
-        try {
-          const savedItem = await postTestimonialToApi(payload);
-          if (savedItem) {
-            remoteTestimonials = [
-              savedItem,
-              ...remoteTestimonials.filter((entry) => entry.id !== savedItem.id)
-            ];
-            lastAddedId = savedItem.id;
-            writeTestimonialCache(remoteTestimonials);
-          }
+        return postTestimonialToApi(payload)
+          .then((savedItem) => {
+            if (savedItem) {
+              remoteTestimonials = [
+                savedItem,
+                ...remoteTestimonials.filter((entry) => entry.id !== savedItem.id)
+              ];
+              lastAddedId = savedItem.id;
+              writeTestimonialCache(remoteTestimonials);
+            }
 
-lastSubmittedTestimonial = {
-            name: payload.name,
-            campus: payload.campus,
-            service: payload.service,
-            rating: payload.rating,
-            text: payload.text
-          };
+            lastSubmittedTestimonial = {
+              name: payload.name,
+              campus: payload.campus,
+              service: payload.service,
+              rating: payload.rating,
+              text: payload.text
+            };
 
-    hasLoadError = false;
-          isLoadingRemote = false;
-          visibleCount = INITIAL_VISIBLE;
-          hideStatusBanner();
-          renderTestimonials();
+            hasLoadError = false;
+            isLoadingRemote = false;
+            visibleCount = INITIAL_VISIBLE;
+            hideStatusBanner();
+            renderTestimonials();
 
-          // Reset form & chip suggest ke kondisi awal bersih (data WA tetap tersimpan sementara)
-          form.reset();
-          selectedRating = 5.0;
-          hoverRating = 0;
-          updateLoveUi(0);
-          updateCharCounter();
-          syncChipStates();
-          clearError();
-          updateWaLink();
+            if (showSavedToast) {
+              showToast('Terima kasih! Testimonimu berhasil disimpan ke website.');
+            }
+            return true;
+          })
+          .catch((err) => {
+            showError(
+              err && err.message
+                ? err.message
+                : 'Testimoni belum berhasil disimpan. Periksa koneksimu lalu coba lagi.'
+            );
+            return false;
+          })
+          .finally(() => {
+            setSubmittingState(false);
+          });
+      }
 
-          showToast('Terima kasih! Testimonimu tersimpan — klik "Kirim ke Admin WA" untuk klaim diskon.');
-        } catch (err) {
-          showError(
-            err && err.message
-              ? err.message
-              : 'Testimoni belum berhasil dikirim. Periksa koneksimu lalu coba lagi, atau gunakan tombol "Kirim ke Admin WA".'
-          );
-        } finally {
-          setSubmittingState(false);
+      // Tombol 2: Simpan & Kirim ke WA (dual-action 1 klik, window.open sinkron)
+      if (waBtn) {
+        waBtn.addEventListener('click', () => {
+          if (isSubmitting) return;
+          if (!validateForm()) return;
+
+          const payload = captureTestimonialPayload();
+          const waUrl = buildWhatsAppUrl(buildTestimonialWaMessage(payload));
+
+          // Mulai simpan ke website dengan helper bersama (tanpa menahan popup WA)
+          saveTestimonialRecord(payload, { showSavedToast: false });
+
+          // Buka WhatsApp secara sinkron langsung di dalam click handler
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+          // Langsung reset form & tampilkan notifikasi singkat
+          resetTestimonialForm();
+          showToast('Testimoni berhasil disimpan dan WhatsApp admin dibuka.');
+        });
+      }
+
+      // Tombol 1: Kirim Testimoni (tetap simpan ke web -> update daftar -> reset form)
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isSubmitting) return;
+        if (!validateForm()) return;
+
+        const payload = captureTestimonialPayload();
+        const isSaved = await saveTestimonialRecord(payload, { showSavedToast: true });
+        if (isSaved) {
+          resetTestimonialForm();
         }
       });
 
