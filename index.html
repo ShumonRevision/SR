@@ -1131,6 +1131,41 @@
       margin-bottom: 20px;
     }
 
+    /* Catatan disclaimer perhitungan halaman (/hal) */
+    .page-disclaimer {
+      margin: 0 0 18px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--color-mist);
+      border: 1px solid var(--color-light-gray);
+      border-left: 3px solid var(--color-ice-blue);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--color-slate-gray);
+    }
+
+    .page-disclaimer--calc {
+      margin: 12px 0 0;
+      background-color: var(--color-white);
+    }
+
+    .summary-total-note {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--color-slate-gray);
+      padding: 5px 9px;
+      border-radius: 8px;
+      background-color: var(--color-mist);
+      border-left: 3px solid var(--color-ice-blue);
+      display: none;
+    }
+
+    .summary-total-note.is-visible {
+      display: block;
+    }
+
     .price-subhead {
       font-family: var(--font-heading);
       font-size: 0.78rem;
@@ -4277,6 +4312,10 @@ Khusus Mahasiswa Profesi Apoteker
                 Lebih hemat dibanding ambil satuan.
               </p>
 
+              <p class="page-disclaimer">
+                *Khusus tarif per halaman (<strong>/hal</strong>): jumlah halaman yang dihitung adalah <strong>total halaman setelah pengerjaan selesai</strong> (bukan file awal). Menu satuan <em>Formatting Choice</em> bertarif tetap dan tidak terpengaruh catatan ini.
+              </p>
+
               <p class="price-subhead">Apa saja yang didapat:</p>
               <ul class="check-list">
                 <li>
@@ -4377,6 +4416,10 @@ Khusus Mahasiswa Profesi Apoteker
                 Lebih hemat Rp 1.000/hal dibanding menu Isi per BAB.
               </p>
 
+              <p class="page-disclaimer">
+                *Khusus tarif per halaman (<strong>/hal</strong>): jumlah halaman yang dihitung adalah <strong>total halaman setelah pengerjaan selesai</strong> (bukan file awal).
+              </p>
+
               <p class="price-subhead">Apa saja yang didapat:</p>
               <ul class="check-list">
                 <li>
@@ -4433,6 +4476,10 @@ Khusus Mahasiswa Profesi Apoteker
 
               <!-- Diisi otomatis dari SITE_CONFIG.pricing.flexibleChoice -->
               <ul class="alacarte-list" id="flexibleChoiceList" aria-label="Daftar harga Flexible Choice"></ul>
+
+              <p class="page-disclaimer">
+                *Catatan untuk menu bertarif <strong>/hal</strong> (<em>Isi per BAB</em>): jumlah halaman yang dihitung adalah total halaman setelah pengerjaan selesai. Layanan tarif tetap seperti <em>Tugas Khusus</em> dan <em>Leaflet/Poster</em> tidak terpengaruh catatan ini.
+              </p>
 
               <div class="price-card__foot">
                 <button type="button" class="btn btn--outline btn--block" data-select-service="flexible-choice">
@@ -4548,6 +4595,9 @@ Khusus Mahasiswa Profesi Apoteker
                 />
                 <button type="button" class="stepper-btn" id="pagePlusBtn" aria-label="Tambah halaman">+</button>
               </div>
+              <p class="page-disclaimer page-disclaimer--calc">
+                Catatan: Untuk tarif <strong>/hal</strong>, masukkan perkiraan jumlah halaman. Perhitungan tagihan akhir mengacu pada total halaman setelah pengerjaan selesai.
+              </p>
             </div>
 
             <!-- 3. Kecepatan Pengerjaan -->
@@ -4659,11 +4709,13 @@ Khusus Mahasiswa Profesi Apoteker
                 <div class="summary-total-label">Estimasi Total Biaya</div>
                 <div class="summary-total-original" id="summaryTotalOriginal"></div>
                 <div class="summary-total-amount" id="summaryTotalAmount">Rp 48.000</div>
+                <p class="summary-total-note is-visible" id="summaryTotalNote">
+                  Estimasi awal &bull; total akhir menyesuaikan jumlah halaman setelah pengerjaan selesai.
+                </p>
                 <p class="summary-total-sub" id="summaryTotalSub">
                   Tarif otomatis Rp 800/hal (ketentuan &le; 100 halaman).
                 </p>
               </div>
-            </div>
 
             <div>
               <a
@@ -4773,6 +4825,10 @@ Khusus Mahasiswa Profesi Apoteker
               <li>
                 <span class="snk-dot" aria-hidden="true"></span>
                 <span><strong>Kerahasiaan Terjamin:</strong> File laporan &amp; data wahana/pasien tidak disebarluaskan ke pihak ketiga.</span>
+              </li>
+              <li>
+                <span class="snk-dot" aria-hidden="true"></span>
+                <span><strong>Perhitungan Jumlah Halaman:</strong> Khusus layanan bertarif per halaman (<strong>/hal</strong>), seperti <em>Shumon Anti-Stres Pack</em>, <em>Shumon Full-Draft Pack</em>, dan <em>Isi per BAB</em>, jumlah halaman yang ditagihkan adalah total halaman setelah pengerjaan selesai (mengikuti hasil akhir penyesuaian format/penyusunan sesuai pedoman kampus), bukan jumlah halaman file awal.</span>
               </li>
             </ul>
             <p class="snk-footnote">
@@ -4931,6 +4987,24 @@ Khusus Mahasiswa Profesi Apoteker
                 <p class="faq-answer">
                   Slot kami batasi setiap periodenya agar kualitas kajian literatur, kerapian dokumen, dan pendampingan portofolio
                   tetap maksimal. Kamu dapat langsung mengecek ketersediaan slot lewat tombol WhatsApp atau kalkulator di atas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" data-delay="300">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-6">
+              <span>Untuk harga per halaman (/hal), yang dihitung halaman sebelum atau sesudah dikerjakan?</span>
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-panel" id="faq-ans-6" role="region">
+              <div class="faq-panel__inner">
+                <p class="faq-answer">
+                  Yang dihitung adalah <strong>total halaman setelah pengerjaan selesai</strong>, karena penyesuaian margin, spasi,
+                  gambar/tabel, dan susunan bab sesuai pedoman kampus dapat mengubah jumlah halaman. Jumlah halaman akhir akan
+                  dikonfirmasi kembali sebelum pembayaran di akhir via QRIS.
                 </p>
               </div>
             </div>
@@ -6178,9 +6252,9 @@ if (socialList) {
       const summaryTotalOriginal = document.getElementById('summaryTotalOriginal');
       const summaryTotalBox = document.getElementById('summaryTotalBox');
       const summaryTotalAmount = document.getElementById('summaryTotalAmount');
+      const summaryTotalNote = document.getElementById('summaryTotalNote');
       const summaryTotalSub = document.getElementById('summaryTotalSub');
       const waEstimateBtn = document.getElementById('waEstimateBtn');
-
       let appliedPromoCode = '';
 
       // Render Checklist 7 Item Formatting Choice
@@ -6385,7 +6459,10 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
           (serviceType === 'flexible-choice' &&
             (selectedFlexObj.type === 'per-page' || selectedFlexObj.type === 'per-page-range'));
         pageCountWrap.classList.toggle('is-visible', needsPageInput);
-
+        if (summaryTotalNote) {
+          summaryTotalNote.classList.toggle('is-visible', needsPageInput);
+        }
+        
 // Resolusi diskon aktif (Opsi D: pakai persentase paling besar)
         const activeDiscount = resolveActiveDiscount(appliedPromoCode);
         const pctLabel = formatPercentLabel(activeDiscount.percent);
@@ -6620,11 +6697,14 @@ if (prefersReducedMotion || !Number.isFinite(lastRenderedAmount) || lastRendered
           lines.push(`• Estimasi Biaya: ${estimateTextForWa}`);
         }
         if (customerNote) lines.push(`• Catatan: ${customerNote}`);
+        if (needsPageInput) {
+          lines.push('(Catatan: estimasi untuk layanan /hal akan disesuaikan dengan jumlah halaman akhir setelah pengerjaan.)');
+        }
         lines.push('');
         lines.push('Mohon informasi ketersediaan slot & langkah selanjutnya. Terima kasih!');
 
         waEstimateBtn.setAttribute('href', buildWhatsAppUrl(lines.join('\n')));
-
+        
         if (shouldPulse) pulseSummaryBox();
       }
 
