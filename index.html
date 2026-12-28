@@ -5368,7 +5368,7 @@ Khusus Mahasiswa Profesi Apoteker
 
     <div class="promo-popup-body">
       <div class="promo-voucher-list">
-        <!-- Kartu Voucher 1: First-Time Order (SRC10) -->
+        <!-- Kartu Voucher 1: First-Time Order (FIRST10) -->
         <article class="promo-voucher" id="promoVoucherFirstCard">
           <div class="promo-voucher__top">
             <div class="promo-voucher__pct">
@@ -5393,7 +5393,7 @@ Khusus Mahasiswa Profesi Apoteker
 
           <div class="promo-voucher__bottom">
             <span class="promo-code-box">
-              <span class="promo-code-text" id="promoFirstCodeText">SRC10</span>
+              <span class="promo-code-text" id="promoFirstCodeText">FIRST10</span>
             </span>
             <div class="promo-voucher__actions">
               <button type="button" class="promo-action-btn promo-action-btn--copy" id="promoCopyFirstBtn">
@@ -5452,10 +5452,10 @@ Khusus Mahasiswa Profesi Apoteker
         </article>
       </div>
 
-      <!-- Strip Opsional Bonus Gabungan (TSTSRC15) — dikontrol via SITE_CONFIG.promoPopup.showComboPromo -->
+      <!-- Strip Opsional Bonus Gabungan (BUNDLE15) — dikontrol via SITE_CONFIG.promoPopup.showComboPromo -->
       <div class="promo-combo" id="promoComboStrip" hidden>
         <div class="promo-combo__main">
-          <span class="promo-combo__label" id="promoComboLabel">Bonus Gabungan: Hemat 15% (TSTSRC15)</span>
+          <span class="promo-combo__label" id="promoComboLabel">Bonus Gabungan: Hemat 15% (BUNDLE15)</span>
           <span class="promo-combo__desc" id="promoComboDesc">Order pertama sekaligus kirim testimoni di website.</span>
         </div>
         <div class="promo-combo__actions">
@@ -5619,8 +5619,8 @@ Khusus Mahasiswa Profesi Apoteker
         globalPercent: 0, // Ganti dengan 5, 10, atau 15 untuk mengaktifkan diskon otomatis
         promoCodes: {
           'TESTI5': 5,    // Diskon 5% (testimoni)
-          'SRC10': 10,    // Diskon 10% (order pertama)
-          'TSTSRC15': 15  // Diskon 15% (first order & testimoni)
+          'FIRST10': 10,    // Diskon 10% (order pertama)
+          'BUNDLE15': 15  // Diskon 15% (first order & testimoni)
         }
       },
 
@@ -5628,7 +5628,7 @@ Khusus Mahasiswa Profesi Apoteker
          POP-UP PROMO OTOMATIS & TOMBOL NOTIFIKASI
          - enabled: true/false untuk menyalakan atau mematikan pop-up & tombol promo.
          - storageMode: 'session' (1x per sesi/tab) atau 'local' (1x per TTL jam/browser).
-         - showComboPromo: true/false untuk menampilkan/menyembunyikan strip TSTSRC15.
+         - showComboPromo: true/false untuk menampilkan/menyembunyikan strip BUNDLE15.
          - Nilai persen otomatis dibaca dari SITE_CONFIG.discounts.promoCodes di atas.
          --------------------------------------------------------- */
       promoPopup: {
@@ -5644,7 +5644,7 @@ Khusus Mahasiswa Profesi Apoteker
         fabLabel: 'Promo',
         laterLabel: 'Lihat nanti saja',
         firstOrder: {
-          code: 'SRC10',
+          code: 'FIRST10',
           badgeSuffix: 'OFF',
           title: 'First-Time Order',
           desc: 'Khusus pemesanan pertamamu di SHUMON REVISION.'
@@ -5656,7 +5656,7 @@ Khusus Mahasiswa Profesi Apoteker
           desc: 'Tulis ulasan pengalamanmu di web & konfirmasi ke WA admin.'
         },
         combo: {
-          code: 'TSTSRC15',
+          code: 'BUNDLE15',
           label: 'Bonus Gabungan',
           desc: 'Order pertama sekaligus kirim testimoni di website.'
         }
@@ -8045,9 +8045,9 @@ lastSubmittedTestimonial = {
 
         let activeCount = 0;
 
-        // Voucher 1: First-Time Order (SRC10)
+        // Voucher 1: First-Time Order (FIRST10)
         const firstCfg = cfg.firstOrder || {};
-        const firstInfo = findPromoCodePercent(firstCfg.code || 'SRC10');
+        const firstInfo = findPromoCodePercent(firstCfg.code || 'FIRST10');
         if (firstCardEl) firstCardEl.hidden = !firstInfo.found;
         if (firstInfo.found) {
           activeCount += 1;
@@ -8078,9 +8078,9 @@ lastSubmittedTestimonial = {
           fabBadgeEl.hidden = activeCount === 0;
         }
 
-        // Strip Opsional Bonus Gabungan (TSTSRC15)
+        // Strip Opsional Bonus Gabungan (BUNDLE15)
         const comboCfg = cfg.combo || {};
-        const comboInfo = findPromoCodePercent(comboCfg.code || 'TSTSRC15');
+        const comboInfo = findPromoCodePercent(comboCfg.code || 'BUNDLE15');
         const showCombo = cfg.showComboPromo === true && comboInfo.found;
         if (comboStripEl) comboStripEl.hidden = !showCombo;
         if (showCombo) {
