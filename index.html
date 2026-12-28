@@ -7326,13 +7326,15 @@ let loveWaveCleanupTimer = null;
         const displayValue = hoverRating > 0 ? hoverRating : selectedRating;
         const targetCount = popTargetValue > 0 ? Math.min(5, Math.ceil(popTargetValue)) : 0;
 
-        // Bersihkan class animasi lama dari SEMUA slot agar tidak ada animasi menempel di ikon ke-5
-        if (loveWaveCleanupTimer) {
-          clearTimeout(loveWaveCleanupTimer);
-          loveWaveCleanupTimer = null;
+        // Hanya reset gelombang animasi saat user klik ulang (bukan saat mouse hanya lewat/hover)
+        if (targetCount > 0) {
+          if (loveWaveCleanupTimer) {
+            clearTimeout(loveWaveCleanupTimer);
+            loveWaveCleanupTimer = null;
+          }
+          clearLoveWaveClasses();
         }
-        clearLoveWaveClasses();
-
+        
         loveSlots.forEach(({ index, slot, iconWrap }) => {
           const fraction = displayValue - (index - 1);
           iconWrap.innerHTML = '';
